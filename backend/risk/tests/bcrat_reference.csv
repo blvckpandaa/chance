@@ -1,18 +1,20 @@
 case,T1,AgeMen,Age1st,N_Rels,N_Biop,HypPlas,expected_5yr,expected_lifetime
 #  Inputs use BCRA coding: 99 = unknown, Age1st 98 = no live births, Race = 1 (White).
-#  expected_* must come from the official tool (https://bcrisktool.cancer.gov) or the
-#  CRAN BCRA package (scripts/bcrat_reference.R), in percent, as printed (0.1 precision).
-baseline_40,40,14,22,0,0,99,,
-baseline_50,50,14,22,0,0,99,,
-baseline_60,60,14,22,0,0,99,,
-all_unknown_45,45,99,99,99,99,99,,
-early_menarche_nullip_45,45,11,98,0,0,99,,
-late_first_birth_38,38,13,32,0,0,99,,
-one_relative_42,42,12,25,1,0,99,,
-two_relatives_55,55,12,28,2,0,99,,
-biopsy_no_hyp_48,48,13,24,0,1,0,,
-biopsy_hyp_52,52,13,24,1,2,1,,
-biopsy_hyp_unknown_65,65,12,30,1,1,99,,
-high_all_factors_47,47,11,98,2,2,1,,
-age_35_min,35,13,23,0,0,99,,
-age_85_cap,85,14,20,1,0,99,,
+#  expected_* were read from the official NCI calculator (https://bcrisktool.cancer.gov,
+#  race White) on 2026-12-14, in percent as printed (0.1 precision).
+#  The web form has no "unknown" for age at menarche: all_unknown_45 was entered as
+#  "14 or older", which is the same BCRA category (0) as unknown.
+baseline_40,40,14,22,0,0,99,0.5,8.3
+baseline_50,50,14,22,0,0,99,0.8,7.4
+baseline_60,60,14,22,0,0,99,1.2,6.0
+all_unknown_45,45,99,99,99,99,99,0.5,6.4
+early_menarche_nullip_45,45,11,98,0,0,99,1.0,11.6
+late_first_birth_38,38,13,32,0,0,99,0.6,13.7
+one_relative_42,42,12,25,1,0,99,1.3,18.5
+two_relatives_55,55,12,28,2,0,99,4.1,25.7
+biopsy_no_hyp_48,48,13,24,0,1,0,1.1,9.8
+biopsy_hyp_52,52,13,24,1,2,1,5.8,39.2
+biopsy_hyp_unknown_65,65,12,30,1,1,99,4.2,15.3
+high_all_factors_47,47,11,98,2,2,1,13.5,66.0
+age_35_min,35,13,23,0,0,99,0.3,9.2
+age_85_cap,85,14,20,1,0,99,2.2,2.2

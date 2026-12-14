@@ -120,6 +120,7 @@ def test_matches_nci_bcrat_reference(row):
         hyperplasia=int(row["HypPlas"]),
     )
     result = gail.calculate(inp)
-    # NCI prints risks rounded to 0.1 percentage point.
-    assert round(result.five_year, 1) == pytest.approx(float(row["expected_5yr"]), abs=0.051)
-    assert round(result.lifetime, 1) == pytest.approx(float(row["expected_lifetime"]), abs=0.051)
+    # NCI prints risks rounded to 0.1 percentage point, so the exact value must lie within
+    # half a step of the printed one (compare unrounded: Python's round() is half-to-even).
+    assert abs(result.five_year - float(row["expected_5yr"])) <= 0.05 + 1e-9
+    assert abs(result.lifetime - float(row["expected_lifetime"])) <= 0.05 + 1e-9

@@ -43,6 +43,63 @@
     "saved": "Saqlandi",
     "fillFirst": "Xavfni baholashdan oʻtish uchun profilni toʻldiring va maʼlumotlarni qayta ishlashga rozilik bering."
   },
+  "risk": {
+    "title": "Koʻkrak saratoni xavfini baholash",
+    "intro": "8 ta savol, taxminan 3 daqiqa. Javobini bilmasangiz, «Bilmayman» ni belgilang.",
+    "yes": "Ha",
+    "no": "Yoʻq",
+    "unknown": "Bilmayman",
+    "dontKnow": "Bilmayman",
+    "q": {
+      "history": "Sizda koʻkrak saratoni, in situ karsinoma (DCIS/LCIS) boʻlganmi yoki koʻkrak qafasi nurlantirilganmi?",
+      "brca": "Sizda BRCA1/BRCA2 genlari mutatsiyasi yoki saraton bilan bogʻliq irsiy sindrom bormi?",
+      "menarche": "Birinchi hayz necha yoshingizda boshlangan?",
+      "firstBirth": "Birinchi tugʻruq",
+      "firstBirthAge": "Birinchi tugʻruqdagi yoshingiz",
+      "relatives": "Yaqin qarindoshlaringizdan (ona, opa-singil, qiz) nechtasi koʻkrak saratoni bilan ogʻrigan?",
+      "biopsies": "Koʻkrakdan necha marta biopsiya olingan?",
+      "hyperplasia": "Biopsiya natijasida atipik giperplaziya aniqlanganmi?"
+    },
+    "firstBirthAge": "Boʻlgan, yoshini koʻrsataman",
+    "noBirths": "Tugʻruq boʻlmagan",
+    "ageFromProfile": "Yosh profildagi tugʻilgan sanadan olinadi.",
+    "calculate": "Xavfni hisoblash",
+    "yourLevel": "Sizning xavf darajangiz",
+    "level": {
+      "low": "past",
+      "medium": "oʻrtacha",
+      "high": "yuqori",
+      "refer": "shifokor maslahati kerak"
+    },
+    "fiveYear": "5 yillik xavf",
+    "lifetime": "90 yoshgacha xavf",
+    "average": "Sizning yoshingizdagi ayolda oʻrtacha: {{value}}%",
+    "explain": {
+      "low": "Keyingi 5 yilda kasallanish ehtimoli {{five}}%: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu oʻrtachadan yuqori emas. Shunga qaramay, muntazam mammografiya muhim.",
+      "medium": "Keyingi 5 yilda kasallanish ehtimoli {{five}}%: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yoshingiz uchun oʻrtachadan yuqori. Mammografiyani kechiktirmang.",
+      "high": "Keyingi 5 yilda kasallanish ehtimoli {{five}}%: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yuqori xavf. Tekshiruv rejasini shifokor bilan muhokama qiling."
+    },
+    "refer": {
+      "under_35": "Model 35 yoshdan katta ayollar uchun moʻljallangan, shuning uchun raqam koʻrsatmaymiz. Biror narsa bezovta qilsa, shifokorga murojaat qiling.",
+      "over_90": "Model bu yosh uchun moʻljallanmagan. Shifokorga murojaat qiling.",
+      "history": "Agar sizda koʻkrak saratoni, in situ karsinoma boʻlgan yoki koʻkrak nurlantirilgan boʻlsa, model mos kelmaydi. Shifokorga murojaat qiling: sizga individual kuzatuv rejasi kerak.",
+      "brca": "BRCA mutatsiyasi yoki irsiy sindromda model xavfni past koʻrsatadi. Mammolog yoki genetik shifokorga murojaat qiling."
+    },
+    "recommendationTitle": "Mammografiyani qachon qilish kerak",
+    "rec": {
+      "see_doctor": "Shifokor qabuliga yoziling: u tekshiruvni individual tanlaydi.",
+      "discuss_with_doctor": "75 yoshdan keyin mammografiya jadvali shifokor bilan belgilanadi.",
+      "annual_and_doctor": "Har yili mammografiya va qoʻshimcha tekshiruvlar boʻyicha shifokor maslahati.",
+      "start_at_40": "Birinchi mammografiya — 40 yoshda, keyin jadval boʻyicha. Koʻkrakda har qanday oʻzgarish boʻlsa, darhol shifokorga.",
+      "annual": "Har yili mammografiya.",
+      "biennial": "Har 2 yilda bir marta mammografiya."
+    },
+    "modelNote": "Hisob Gail modeli (NCI BCRAT) boʻyicha. Model AQSh maʼlumotlarida yaratilgan va Oʻzbekiston ayollarida tekshirilmagan, shuning uchun bu tashxis emas, balki moʻljal.",
+    "history": "Baholashlar tarixi",
+    "date": "Sana",
+    "levelCol": "Daraja",
+    "back": "← Kabinetga"
+  },
   "pages": {
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   }

@@ -78,6 +78,13 @@ th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line)
 .ok { color: var(--ok); }
 .linklike { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
 form .btn { margin-top: 1rem; }
+.row.tight { margin-top: 0; align-items: center; flex-wrap: nowrap; }
+.row.tight input[type="number"] { max-width: 8rem; }
+.check.inline { display: inline-flex; margin: 0.25rem 1rem 0.25rem 0; }
+fieldset.choice { border: 0; padding: 0; margin: 1rem 0 0; }
+fieldset.choice legend { font-weight: 500; margin-bottom: 0.25rem; padding: 0; }
+.stats { margin: 1rem 0; }
+.stat { font-size: 2rem; font-weight: 700; }
 
 @media (max-width: 600px) {
   .content { padding: 0.75rem; }

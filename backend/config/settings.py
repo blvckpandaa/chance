@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "core",
     "clinics",
     "accounts",
+    "risk",
 ]
 
 AUTH_USER_MODEL = "accounts.User"

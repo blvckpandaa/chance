@@ -1,0 +1,18 @@
+case,T1,AgeMen,Age1st,N_Rels,N_Biop,HypPlas,expected_5yr,expected_lifetime
+#  Inputs use BCRA coding: 99 = unknown, Age1st 98 = no live births, Race = 1 (White).
+#  expected_* must come from the official tool (https://bcrisktool.cancer.gov) or the
+#  CRAN BCRA package (scripts/bcrat_reference.R), in percent, as printed (0.1 precision).
+baseline_40,40,14,22,0,0,99,,
+baseline_50,50,14,22,0,0,99,,
+baseline_60,60,14,22,0,0,99,,
+all_unknown_45,45,99,99,99,99,99,,
+early_menarche_nullip_45,45,11,98,0,0,99,,
+late_first_birth_38,38,13,32,0,0,99,,
+one_relative_42,42,12,25,1,0,99,,
+two_relatives_55,55,12,28,2,0,99,,
+biopsy_no_hyp_48,48,13,24,0,1,0,,
+biopsy_hyp_52,52,13,24,1,2,1,,
+biopsy_hyp_unknown_65,65,12,30,1,1,99,,
+high_all_factors_47,47,11,98,2,2,1,,
+age_35_min,35,13,23,0,0,99,,
+age_85_cap,85,14,20,1,0,99,,

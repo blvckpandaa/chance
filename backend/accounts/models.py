@@ -73,6 +73,7 @@ class PatientProfile(models.Model):
     clinic = models.ForeignKey(
         "clinics.Clinic", null=True, blank=True, on_delete=models.SET_NULL, related_name="patients"
     )
+    last_mammogram_date = models.DateField(null=True, blank=True)  # reported by the patient
     consent_given = models.BooleanField(default=False)
     consent_at = models.DateTimeField(null=True, blank=True)
     consent_version = models.CharField(max_length=16, blank=True)

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth";
 import ProfileForm from "./ProfileForm";
 import { History, Questionnaire, ResultPage } from "./Risk";
+import ScreeningCard from "./Screening";
 
 function Dashboard() {
   const { t } = useTranslation();
@@ -21,6 +22,7 @@ function Dashboard() {
           <p className="muted">{t("profile.fillFirst")}</p>
         )}
       </section>
+      {ready && <ScreeningCard />}
       {ready && <History />}
       <ProfileForm />
     </>

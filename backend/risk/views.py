@@ -4,6 +4,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from accounts.views import HasConsent
+from care.schedule import refresh_mammogram_reminder
 from core.permissions import IsPatient
 
 from .models import RiskAssessment
@@ -30,4 +31,5 @@ class RiskAssessmentViewSet(
         ser = QuestionnaireSerializer(data=request.data, context={"age": profile.age_on(today)})
         ser.is_valid(raise_exception=True)
         obj = assess(request.user, profile.birth_date, today, ser.validated_data)
+        refresh_mammogram_reminder(request.user, today)
         return Response(RiskAssessmentSerializer(obj).data, status=201)

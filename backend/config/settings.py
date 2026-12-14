@@ -5,6 +5,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
+from celery.schedules import crontab
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -44,6 +45,7 @@ INSTALLED_APPS = [
     "clinics",
     "accounts",
     "risk",
+    "care",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -124,6 +126,12 @@ CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_ALWAYS_EAGER = env_bool("CELERY_TASK_ALWAYS_EAGER", False)
+CELERY_BEAT_SCHEDULE = {
+    "send-due-reminders": {
+        "task": "care.tasks.send_due_reminders",
+        "schedule": crontab(hour=9, minute=0),  # 09:00 Asia/Tashkent
+    },
+}
 
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 if env("REDIS_URL") and DJANGO_ENV != "test":
@@ -136,6 +144,9 @@ ESKIZ_EMAIL = env("ESKIZ_EMAIL")
 ESKIZ_PASSWORD = env("ESKIZ_PASSWORD")
 ESKIZ_FROM = env("ESKIZ_FROM", "4546")
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN")
+TELEGRAM_BOT_USERNAME = env("TELEGRAM_BOT_USERNAME")
+TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET")
+SITE_URL = env("SITE_URL", "http://localhost:8080")
 ML_SERVICE_URL = env("ML_SERVICE_URL", "http://localhost:8001")
 DEV_OTP_CODE = env("DEV_OTP_CODE") if DEBUG else ""
 

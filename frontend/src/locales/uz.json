@@ -100,6 +100,15 @@
     "levelCol": "Daraja",
     "back": "← Kabinetga"
   },
+  "screening": {
+    "title": "Mammografiya jadvali",
+    "nextDue": "Navbatdagi mammografiya: {{date}}. Shu kuni eslatma yuboramiz.",
+    "noSchedule": "Jadval xavfni baholashdan keyin paydo boʻladi. Agar maslahat tavsiya etilgan boʻlsa, muddatni shifokor belgilaydi.",
+    "lastMammogram": "Oxirgi mammografiya qachon boʻlgan",
+    "smsDefault": "Eslatmalar SMS orqali keladi.",
+    "telegramLinked": "Eslatmalar Telegramga keladi.",
+    "linkTelegram": "Eslatmalarni Telegramda olish"
+  },
   "pages": {
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   }

@@ -48,24 +48,25 @@
     "consent": "Xavfni baholash, eslatmalar va shifokor bilan bogʻlanish uchun shaxsiy va tibbiy maʼlumotlarimni qayta ishlashga roziman.",
     "saved": "Saqlandi",
     "fillFirst": "Xavfni baholashdan oʻtish uchun profilni toʻldiring va maʼlumotlarni qayta ishlashga rozilik bering.",
-    "about": "Siz haqingizda"
+    "about": "Siz haqingizda",
+    "nextStep": "Profil tayyor. Endi xavfingizni bilib olishingiz mumkin."
   },
   "risk": {
     "title": "Koʻkrak saratoni xavfini baholash",
-    "intro": "Javobini bilmasangiz, «Bilmayman» ni belgilang.",
+    "intro": "Bilganingizcha javob bering. Aniq eslay olmasangiz, «Bilmayman» ni tanlang.",
     "yes": "Ha",
     "no": "Yoʻq",
     "unknown": "Bilmayman",
     "dontKnow": "Bilmayman",
     "q": {
-      "history": "Sizda koʻkrak saratoni, in situ karsinoma (DCIS/LCIS) boʻlganmi yoki koʻkrak qafasi nurlantirilganmi?",
-      "brca": "Sizda BRCA1/BRCA2 genlari mutatsiyasi yoki saraton bilan bogʻliq irsiy sindrom bormi?",
+      "history": "Avval sizda koʻkrak saratoni boʻlganmi yoki koʻkrak nurlantirilganmi?",
+      "brca": "Sizda koʻkrak saratoni bilan bogʻliq irsiy gen buzilishi topilganmi?",
       "menarche": "Birinchi hayz necha yoshingizda boshlangan?",
       "firstBirth": "Birinchi tugʻruq",
       "firstBirthAge": "Birinchi tugʻruqdagi yoshingiz",
       "relatives": "Yaqin qarindoshlaringizdan (ona, opa-singil, qiz) nechtasi koʻkrak saratoni bilan ogʻrigan?",
       "biopsies": "Koʻkrakdan necha marta biopsiya olingan?",
-      "hyperplasia": "Biopsiya natijasida atipik giperplaziya aniqlanganmi?"
+      "hyperplasia": "Biopsiyada «atipik» hujayralar topilganmi?"
     },
     "firstBirthAge": "Boʻlgan, yoshini koʻrsataman",
     "noBirths": "Tugʻruq boʻlmagan",
@@ -80,11 +81,11 @@
     },
     "fiveYear": "5 yillik xavf",
     "lifetime": "90 yoshgacha xavf",
-    "average": "Sizning yoshingizdagi ayolda oʻrtacha: {{value}}%",
+    "average": "Sizning yoshingizdagi ayolda oʻrtacha: {{value}}",
     "explain": {
-      "low": "Keyingi 5 yilda kasallanish ehtimoli {{five}}%: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu oʻrtachadan yuqori emas. Shunga qaramay, muntazam mammografiya muhim.",
-      "medium": "Keyingi 5 yilda kasallanish ehtimoli {{five}}%: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yoshingiz uchun oʻrtachadan yuqori. Mammografiyani kechiktirmang.",
-      "high": "Keyingi 5 yilda kasallanish ehtimoli {{five}}%: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yuqori xavf. Tekshiruv rejasini shifokor bilan muhokama qiling."
+      "low": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu oʻrtachadan yuqori emas. Shunga qaramay, muntazam mammografiya muhim.",
+      "medium": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yoshingiz uchun oʻrtachadan yuqori. Mammografiyani kechiktirmang.",
+      "high": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yuqori xavf. Tekshiruv rejasini shifokor bilan muhokama qiling."
     },
     "refer": {
       "under_35": "Model 35 yoshdan katta ayollar uchun moʻljallangan, shuning uchun raqam koʻrsatmaymiz. Biror narsa bezovta qilsa, shifokorga murojaat qiling.",
@@ -106,10 +107,18 @@
     "date": "Sana",
     "levelCol": "Daraja",
     "back": "Mening xavfim",
-    "pageLead": "Gail modeli boʻyicha moʻljal. Yakuniy qarorni har doim shifokor qabul qiladi.",
+    "pageLead": "Bu tashxis emas, anketa javoblari boʻyicha baho. Qarorni har doim shifokor qabul qiladi.",
     "resultTitle": "Baholash natijasi",
     "again": "Qayta oʻtish",
-    "noNumber": "raqamsiz, shifokor maslahati kerak"
+    "noNumber": "raqamsiz, shifokor maslahati kerak",
+    "booked": "Siz qabulga yozilgansiz: {{date}}",
+    "why": {
+      "history": "Bunga «in situ karsinoma» (DCIS yoki LCIS) ham kiradi — koʻkrak yoʻllari yoki boʻlakchalaridagi eng erta oʻzgarishlar shunday ataladi. Agar shifokor qachondir shunday tashxis qoʻygan boʻlsa, «Ha» deb javob bering.",
+      "brca": "Gap BRCA1 va BRCA2 genlari hamda shunga oʻxshash irsiy sindromlar haqida. Buni faqat maxsus qon tahlili orqali bilish mumkin. Bunday tahlil qilinmagan boʻlsa, «Bilmayman» ni tanlang.",
+      "menarche": "Aniq eslay olmasangiz, taxminiy yoshni koʻrsating yoki «Bilmayman» ni tanlang.",
+      "relatives": "Faqat qon-qarindoshlarni hisoblang: ona, tugʻishgan opa-singillar va qizlar. Buvi va xolalarni hisoblamang.",
+      "hyperplasia": "Biopsiya xulosasida bu «atipik giperplaziya» deb ataladi: hujayralar hali saraton emas, lekin gʻayrioddiy koʻrinadi. Eslay olmasangiz, «Bilmayman» ni tanlang."
+    }
   },
   "screening": {
     "title": "Mammografiya jadvali",
@@ -173,7 +182,20 @@
     "reportDate": "Xulosa sanasi",
     "attachHint": "Bemor bu raqam bilan saytga bir marta kirgan boʻlishi kerak.",
     "uploadLead": "Yuklangandan keyin surat roʻyxatda chiqadi, AI maslahati oʻzi keladi.",
-    "fileHint": "DICOM, PNG yoki JPG. Faylni tanlash uchun bosing."
+    "fileHint": "DICOM, PNG yoki JPG. Faylni tanlash uchun bosing.",
+    "pickBirads": "BI-RADS toifasini tanlang.",
+    "keysHint": "0–6 tugmalari toifani tanlaydi.",
+    "patientSees": "Bemor bu matnni oʻz kabinetida koʻradi. Qisqartmalarsiz, tushunarli yozing.",
+    "nextStudy": "Keyingi surat",
+    "pickSide": "Tomon va proyeksiyani tanlang.",
+    "waited": "Oʻtdi",
+    "stage": "Bosqich",
+    "days_one": "{{count}} kun",
+    "days_few": "{{count}} kun",
+    "days_many": "{{count}} kun",
+    "days_other": "{{count}} kun",
+    "match": "Bemor: {{name}}, tugʻilgan sana {{birth}}",
+    "noMatch": "Bu raqamli bemor topilmadi. Avval uni «Bemorlar» boʻlimida biriktiring."
   },
   "birads": {
     "0": "0 — qoʻshimcha vizualizatsiya kerak",
@@ -201,7 +223,9 @@
     },
     "last": "Oxirgi natija",
     "all": "Barcha natijalar",
-    "none": "Bu yerda suratlaringiz boʻyicha shifokor xulosalari chiqadi."
+    "none": "Bu yerda suratlaringiz boʻyicha shifokor xulosalari chiqadi.",
+    "followupBooked": "Siz qabulga yozilgansiz: {{date}}. Bu natijani oʻzingiz bilan olib keling.",
+    "docText": "Shifokor xulosasi matni"
   },
   "appointments": {
     "title": "Shifokor qabuliga yozilish",
@@ -241,11 +265,16 @@
       "confirm": "Tasdiqlash",
       "complete": "Qabul boʻlib oʻtdi",
       "no_show": "Kelmadi",
-      "cancel": "Bekor qilish"
+      "cancel": "Bekor qilish",
+      "remove": "Olib tashlash"
     },
     "lead": "Bemorlar boʻsh vaqtni koʻrib, oʻzlari yoziladi. Eslatma borishi uchun yozilishni tasdiqlang.",
     "empty": "Hozircha boʻsh vaqt yoʻq. Qabul vaqtini yuqorida qoʻshing.",
-    "capacity": "{{total}} tadan {{busy}} tasi band"
+    "capacity": "{{total}} tadan {{busy}} tasi band",
+    "ask": {
+      "cancel": "Qabulni bekor qilish: {{who}}, {{time}}?",
+      "no_show": "{{who}} soat {{time}} dagi qabulga kelmadi deb belgilansinmi?"
+    }
   },
   "clinic": {
     "stats": "Statistika",
@@ -288,7 +317,7 @@
     "lead": "Qisqa soʻrovnoma xavfingizni yoshingizdagi oʻrtacha koʻrsatkich bilan yonma-yon koʻrsatadi. Mammografiyani eslatamiz va shifokorga yozilishga yordam beramiz.",
     "staff": "Shifokorlar va klinikalar uchun kirish",
     "answer": {
-      "title": "7 ta savolga javob bering",
+      "title": "6–7 ta savolga javob bering",
       "text": "Taxminan 3 daqiqa, telefon yoki kompyuterdan. Javobni bilmasangiz, shuni belgilang."
     },
     "learn": {
@@ -311,11 +340,13 @@
     },
     "risk": {
       "title": "Xavfingizni biling",
-      "text": "7 ta savol, taxminan 3 daqiqa. Javoblarni faqat siz va shifokoringiz koʻradi."
+      "text": "6–7 ta savol, taxminan 3 daqiqa. Javoblarni faqat siz va shifokoringiz koʻradi."
     },
     "followup": {
-      "title": "Shifokor qoʻshimcha tekshiruvni tavsiya qiladi",
-      "text": "Vaqtni yoʻqotmaslik uchun qabulga yoziling."
+      "title": "Shifokor tekshirish kerak boʻlgan oʻzgarishlarni topdi",
+      "text": "Bu hali tashxis emas. Keyin nima qilishni shifokor tushuntiradi. Qabulga yoziling, kechiktirmang.",
+      "booked": "Siz qabulga yozilgansiz",
+      "bring": "Pasportingizni va oldingi suratlaringizni (agar boʻlsa) olib keling."
     },
     "visit": {
       "title": "Siz qabulga yozilgansiz",
@@ -330,20 +361,33 @@
     },
     "wait": {
       "title": "Mammografiya jadvali"
+    },
+    "talk": {
+      "title": "Tekshiruv rejasini shifokor bilan muhokama qiling",
+      "text": "Sizda xavf yuqori. Rejadagi sanani kutmang: qaysi tekshiruvlarni va qanchalik tez-tez oʻtishni shifokor aytadi.",
+      "due": "Rejadagi mammografiya: {{date}}"
     }
   },
   "dial": {
     "title": "Xavfingiz",
     "empty": "Bu yerda xavfingiz yoshingizdagi oʻrtacha koʻrsatkich bilan yonma-yon chiqadi.",
-    "you": "sizda {{value}}%",
-    "avg": "oʻrtacha {{value}}%",
-    "details": "Batafsil"
+    "you": "sizda {{value}}",
+    "avg": "oʻrtacha {{value}}",
+    "details": "Batafsil",
+    "ratio": {
+      "same": "Yoshingizdagi ayollar oʻrtachasiga yaqin",
+      "higher": "Yoshingiz uchun oʻrtachadan {{x}} baravar yuqori",
+      "higherMany": "Yoshingiz uchun oʻrtachadan {{x}} baravar yuqori",
+      "lower": "Yoshingiz uchun oʻrtachadan {{x}} baravar past",
+      "lowerMany": "Yoshingiz uchun oʻrtachadan {{x}} baravar past"
+    }
   },
   "quiz": {
     "step": "{{total}} ta savoldan {{n}}-savol",
     "next": "Keyingi",
     "back": "Orqaga",
     "less": "Kamroq",
-    "more": "Koʻproq"
+    "more": "Koʻproq",
+    "why": "Bu nimani anglatadi?"
   }
 }

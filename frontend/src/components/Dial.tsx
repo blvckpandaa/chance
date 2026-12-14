@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { fmtPct } from "../format";
 import Icon from "./Icon";
 
 /** Every 5-year risk is drawn on one fixed 0–3% scale, so two dials compare honestly; 3% and above fill the ring. */
@@ -62,7 +63,7 @@ export default function Dial({
       </svg>
       <div className="center" aria-hidden="true">
         {numeric ? (
-          <span className="figure">{value}%</span>
+          <span className={fmtPct(value).length > 4 ? "figure long" : "figure"}>{fmtPct(value)}</span>
         ) : (
           <Icon name={level === "refer" ? "doctorVisit" : "question"} />
         )}

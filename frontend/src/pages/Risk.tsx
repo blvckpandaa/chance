@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { api, errorText } from "../api";
 import Dial from "../components/Dial";
 import Icon from "../components/Icon";
-import { fmtDate } from "../format";
+import { fmtDate, fmtDateTime, fmtPct, riskRatio } from "../format";
+import { activeAppointment, type Appointment } from "./Appointments";
 
 export interface Assessment {
   id: number;
@@ -111,20 +112,57 @@ interface Step {
   question: string;
   answered: boolean;
   body: ReactNode;
+  why?: string;
 }
+
+const QUIZ_PREFIX = "chance.quiz.";
+
+/**
+ * Like useState, but kept in sessionStorage: a phone browser that drops the tab in the
+ * background, or an accidental reload, must not throw away answers already given.
+ */
+function useStored<T>(key: string, initial: T): [T, (v: T) => void] {
+  const [value, setValue] = useState<T>(() => {
+    try {
+      const raw = sessionStorage.getItem(QUIZ_PREFIX + key);
+      return raw === null ? initial : (JSON.parse(raw) as T);
+    } catch {
+      return initial;
+    }
+  });
+  const set = (v: T) => {
+    setValue(v);
+    try {
+      sessionStorage.setItem(QUIZ_PREFIX + key, JSON.stringify(v));
+    } catch {
+      /* private mode: keep working without saving */
+    }
+  };
+  return [value, set];
+}
+
+const clearStored = () => {
+  try {
+    Object.keys(sessionStorage)
+      .filter((k) => k.startsWith(QUIZ_PREFIX))
+      .forEach((k) => sessionStorage.removeItem(k));
+  } catch {
+    /* nothing to clear */
+  }
+};
 
 export function Questionnaire() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [hadCancer, setHadCancer] = useState<"yes" | "no" | null>(null);
-  const [brca, setBrca] = useState<YNU | null>(null);
-  const [menarche, setMenarche] = useState<number | null>(13);
-  const [firstBirth, setFirstBirth] = useState<"age" | "none" | "unknown" | null>(null);
-  const [ageFirstBirth, setAgeFirstBirth] = useState<number | null>(24);
-  const [relatives, setRelatives] = useState<number | null>(0);
-  const [biopsies, setBiopsies] = useState<number | null>(0);
-  const [hyperplasia, setHyperplasia] = useState<YNU | null>(null);
-  const [index, setIndex] = useState(0);
+  const [hadCancer, setHadCancer] = useStored<"yes" | "no" | null>("history", null);
+  const [brca, setBrca] = useStored<YNU | null>("brca", null);
+  const [menarche, setMenarche] = useStored<number | null>("menarche", 13);
+  const [firstBirth, setFirstBirth] = useStored<"age" | "none" | "unknown" | null>("firstBirth", null);
+  const [ageFirstBirth, setAgeFirstBirth] = useStored<number | null>("ageFirstBirth", 24);
+  const [relatives, setRelatives] = useStored<number | null>("relatives", 0);
+  const [biopsies, setBiopsies] = useStored<number | null>("biopsies", 0);
+  const [hyperplasia, setHyperplasia] = useStored<YNU | null>("hyperplasia", null);
+  const [index, setIndex] = useStored("index", 0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const ynu = (["yes", "no", "unknown"] as const).map((v) => ({ value: v, label: t(`risk.${v}`) }));
@@ -136,6 +174,7 @@ export function Questionnaire() {
     {
       key: "history",
       question: t("risk.q.history"),
+      why: t("risk.why.history"),
       answered: hadCancer !== null,
       body: (
         <Choice
@@ -152,12 +191,14 @@ export function Questionnaire() {
     {
       key: "brca",
       question: t("risk.q.brca"),
+      why: t("risk.why.brca"),
       answered: brca !== null,
       body: <Choice name="brca" value={brca} options={ynu} onChange={setBrca} />,
     },
     {
       key: "menarche",
       question: t("risk.q.menarche"),
+      why: t("risk.why.menarche"),
       answered: true,
       body: <NumberPick id="menarche" label={t("risk.q.menarche")} value={menarche} onChange={setMenarche} min={7} max={20} />,
     },
@@ -189,6 +230,7 @@ export function Questionnaire() {
     {
       key: "relatives",
       question: t("risk.q.relatives"),
+      why: t("risk.why.relatives"),
       answered: true,
       body: <NumberPick id="relatives" label={t("risk.q.relatives")} value={relatives} onChange={setRelatives} min={0} max={10} />,
     },
@@ -201,6 +243,7 @@ export function Questionnaire() {
     {
       key: "hyperplasia",
       question: t("risk.q.hyperplasia"),
+      why: t("risk.why.hyperplasia"),
       answered: hyperplasia !== null,
       body: <Choice name="hyperplasia" value={hyperplasia} options={ynu} onChange={setHyperplasia} />,
     },
@@ -231,6 +274,7 @@ export function Questionnaire() {
           hyperplasia: biopsies ? (hyperplasia ?? "unknown") : "unknown",
         },
       });
+      clearStored();
       navigate(`/patient/risk/${res.id}`);
     } catch (err) {
       setError(errorText(err, t("common.error")));
@@ -262,6 +306,15 @@ export function Questionnaire() {
         </legend>
         {step.body}
       </fieldset>
+      {step.why && (
+        <details className="why" key={`why-${step.key}`}>
+          <summary>
+            <Icon name="question" />
+            {t("quiz.why")}
+          </summary>
+          <p>{step.why}</p>
+        </details>
+      )}
       {last && <p className="hint" style={{ marginTop: "1rem" }}>{t("risk.ageFromProfile")}</p>}
       <div className="quiz-nav">
         {at > 0 ? (
@@ -294,19 +347,42 @@ export function Legend({ a }: { a: Assessment }) {
     <div className="legend">
       <div>
         <i className={a.level} />
-        {t("dial.you", { value: a.five_year_risk })}
+        {t("dial.you", { value: fmtPct(a.five_year_risk) })}
       </div>
       <div>
         <i className="avg" />
-        {t("dial.avg", { value: a.avg_five_year_risk })}
+        {t("dial.avg", { value: fmtPct(a.avg_five_year_risk) })}
       </div>
     </div>
   );
 }
 
+/** "In 1,5 times higher than average for your age": the comparison in words, not two decimals. */
+export function Ratio({ a }: { a: Assessment }) {
+  const { t } = useTranslation();
+  const r = riskRatio(a.five_year_risk, a.avg_five_year_risk);
+  if (!r) return null;
+  // Russian: "в 2 раза", "в 8,5 раза", but "в 5 раз" (whole numbers from five up)
+  const many = r.key !== "same" && !/[.,]/.test(r.x) && Number(r.x) >= 5;
+  return <p className="ratio">{t(`dial.ratio.${r.key}${many ? "Many" : ""}`, { x: r.x })}</p>;
+}
+
+/** The patient's upcoming visit, if she has one (or null while unknown / none). */
+function useActiveVisit() {
+  const [visit, setVisit] = useState<Appointment | null>(null);
+  useEffect(() => {
+    api<Appointment[]>("/me/appointments/").then(
+      (list) => setVisit((Array.isArray(list) && activeAppointment(list)) || null),
+      () => setVisit(null),
+    );
+  }, []);
+  return visit;
+}
+
 export function ResultView({ a }: { a: Assessment }) {
   const { t } = useTranslation();
   const numeric = a.level !== "refer" && a.five_year_risk !== null;
+  const visit = useActiveVisit();
   return (
     <>
       <section className="stall">
@@ -315,7 +391,7 @@ export function ResultView({ a }: { a: Assessment }) {
             level={a.level}
             value={a.five_year_risk}
             average={a.avg_five_year_risk}
-            label={numeric ? `${t("risk.fiveYear")}: ${a.five_year_risk}%` : t(`risk.level.${a.level}`)}
+            label={numeric ? `${t("risk.fiveYear")}: ${fmtPct(a.five_year_risk)}` : t(`risk.level.${a.level}`)}
           />
           <div className="what">
             <span className="small muted">{fmtDate(a.created_at)}</span>
@@ -328,27 +404,46 @@ export function ResultView({ a }: { a: Assessment }) {
             )}
           </div>
         </div>
-        <p className="explain">
+        {numeric && (
+          <div style={{ marginTop: "1.25rem" }}>
+            <Ratio a={a} />
+          </div>
+        )}
+        <p className="explain" style={numeric ? { marginTop: "0.5rem" } : undefined}>
           {numeric
-            ? t(`risk.explain.${a.level}`, { five: a.five_year_risk, per: Math.round((a.five_year_risk ?? 0) * 10) })
+            ? t(`risk.explain.${a.level}`, {
+                five: fmtPct(a.five_year_risk),
+                per: Math.round((a.five_year_risk ?? 0) * 10),
+              })
             : t(`risk.refer.${a.refer_reason}`)}
         </p>
         {numeric && (
           <div className="figures">
             <div>
-              <div className="figure">{a.lifetime_risk}%</div>
+              <div className="figure">{fmtPct(a.lifetime_risk)}</div>
               <div className="label">{t("risk.lifetime")}</div>
-              <div className="avg">{t("risk.average", { value: a.avg_lifetime_risk })}</div>
+              <div className="avg">{t("risk.average", { value: fmtPct(a.avg_lifetime_risk) })}</div>
             </div>
           </div>
         )}
       </section>
-      <section className="next">
+      <section className={visit ? "next calm" : "next"}>
         <h2>{t("risk.recommendationTitle")}</h2>
         <p>{t(`risk.rec.${a.recommendation}`)}</p>
-        <Link className="btn ink" to="/patient/visits">
-          {t("next.book")}
-        </Link>
+        {visit ? (
+          <>
+            <p className="ratio" style={{ color: "var(--ink)" }}>
+              {t("risk.booked", { date: fmtDateTime(visit.starts_at) })}
+            </p>
+            <Link className="btn ghost" to="/patient/visits">
+              {t("next.visit.action")}
+            </Link>
+          </>
+        ) : (
+          <Link className="btn ink" to="/patient/visits">
+            {t("next.book")}
+          </Link>
+        )}
       </section>
       <p className="note">{t("risk.modelNote")}</p>
     </>
@@ -388,7 +483,7 @@ export function History({ items }: { items: Assessment[] }) {
               <b>{fmtDate(a.created_at)}</b>
               <br />
               <span className="small muted">
-                {a.five_year_risk !== null ? `${t("risk.fiveYear")}: ${a.five_year_risk}%` : t("risk.noNumber")}
+                {a.five_year_risk !== null ? `${t("risk.fiveYear")}: ${fmtPct(a.five_year_risk)}` : t("risk.noNumber")}
               </span>
             </span>
             <span className={`chip ${a.level}`}>{t(`risk.level.${a.level}`)}</span>

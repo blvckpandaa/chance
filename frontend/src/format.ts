@@ -70,6 +70,25 @@ export const fmtMonth = (d: string | Date) => {
   return x.toLocaleDateString(locale(), { month: "short" });
 };
 
+/** A percentage the way people write it here: "1,9%", "13,7%" (one decimal at most, comma). */
+export const fmtPct = (n: number | null | undefined) =>
+  n === null || n === undefined
+    ? "—"
+    : `${new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(n)}%`;
+
+/**
+ * How her risk compares with the average for her age, as words rather than two decimals:
+ * "about the same", or "N times higher/lower" (rounded to a half).
+ */
+export function riskRatio(value: number | null, average: number | null): { key: "same" | "higher" | "lower"; x: string } | null {
+  if (value === null || average === null || average <= 0) return null;
+  const r = value / average;
+  if (r >= 0.8 && r < 1.25) return { key: "same", x: "" };
+  const x = r >= 1 ? r : 1 / r;
+  const rounded = x < 10 ? Math.round(x * 2) / 2 : Math.round(x);
+  return { key: r >= 1 ? "higher" : "lower", x: new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(rounded) };
+}
+
 /** A display date without the trailing year abbreviation ("11 декабря 2027", "11-dekabr 2027"). */
 export const fmtBig = (d: string | Date) => {
   const x = toDate(d);

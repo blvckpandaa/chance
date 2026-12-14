@@ -5,7 +5,7 @@ import { api, errorText } from "../../api";
 import { useAuth } from "../../auth";
 import Icon from "../../components/Icon";
 import StaffShell, { PageHead } from "../../components/StaffShell";
-import { fmtNumeric } from "../../format";
+import { fmtNumeric, toDate } from "../../format";
 import { biradsTone } from "../MyResults";
 import MammogramDetail from "./MammogramDetail";
 import Schedule from "./Schedule";
@@ -95,8 +95,14 @@ function Followups() {
   const { t } = useTranslation();
   const [items, setItems] = useState<Followup[] | null>(null);
   useEffect(() => {
-    api<Followup[]>("/doctor/followups/").then(setItems, () => setItems([]));
+    // most serious first, then whoever has waited longest since the report
+    api<Followup[]>("/doctor/followups/").then(
+      (list) =>
+        setItems([...list].sort((a, b) => b.birads - a.birads || a.report_date.localeCompare(b.report_date))),
+      () => setItems([]),
+    );
   }, []);
+  const daysSince = (d: string) => Math.max(0, Math.floor((Date.now() - toDate(d).getTime()) / 86400000));
   return (
     <>
       <PageHead title={t("doctor.followups")} lead={t("doctor.followupsHint")} />
@@ -114,6 +120,8 @@ function Followups() {
                   <th>{t("doctor.patient")}</th>
                   <th>{t("doctor.studyDate")}</th>
                   <th>{t("doctor.reportDate")}</th>
+                  <th>{t("doctor.waited")}</th>
+                  <th>{t("doctor.stage")}</th>
                   <th />
                 </tr>
               </thead>
@@ -131,6 +139,8 @@ function Followups() {
                     </td>
                     <td>{fmtNumeric(f.study_date)}</td>
                     <td>{fmtNumeric(f.report_date)}</td>
+                    <td className="num">{t("doctor.days", { count: daysSince(f.report_date) })}</td>
+                    <td>{f.patient.journey_stage ? t(`journey.${f.patient.journey_stage}`) : "—"}</td>
                     <td className="muted">
                       <Icon name="chevron" />
                     </td>
@@ -250,16 +260,39 @@ function Upload() {
   const [params] = useSearchParams();
   const [phone, setPhone] = useState(params.get("phone") ?? "+998");
   const [studyDate, setStudyDate] = useState(new Date().toISOString().slice(0, 10));
-  const [laterality, setLaterality] = useState("L");
-  const [view, setView] = useState("CC");
+  // side and view start empty: a wrong side preset would reach the patient's report
+  const [laterality, setLaterality] = useState<"L" | "R" | null>(null);
+  const [view, setView] = useState<"CC" | "MLO" | "OTHER" | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [created, setCreated] = useState<Mammogram | null>(null);
+  const [match, setMatch] = useState<PatientBrief | null | undefined>(undefined);
+
+  // show whose card the image goes to, by the typed phone number
+  useEffect(() => {
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 12) {
+      setMatch(undefined);
+      return;
+    }
+    let live = true;
+    api<PatientBrief[]>(`/doctor/patients/?q=${encodeURIComponent(digits)}`).then(
+      (list) => live && setMatch(list.find((p) => p.phone.replace(/\D/g, "") === digits) ?? null),
+      () => live && setMatch(undefined),
+    );
+    return () => {
+      live = false;
+    };
+  }, [phone]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!file) return;
+    if (!laterality || !view) {
+      setError(t("doctor.pickSide"));
+      return;
+    }
     setBusy(true);
     setError("");
     const form = new FormData();
@@ -284,7 +317,23 @@ function Upload() {
         <div className="fields">
           <div className="field">
             <label htmlFor="up_phone">{t("doctor.patientPhone")}</label>
-            <input id="up_phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <input
+              id="up_phone"
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              aria-describedby="up_who"
+            />
+            <span id="up_who" className="hint" role="status">
+              {match
+                ? t("doctor.match", {
+                    name: match.full_name || match.phone,
+                    birth: match.birth_date ? fmtNumeric(match.birth_date) : "—",
+                  })
+                : match === null
+                  ? t("doctor.noMatch")
+                  : ""}
+            </span>
           </div>
           <div className="field">
             <label htmlFor="up_date">{t("doctor.studyDate")}</label>
@@ -324,7 +373,7 @@ function Upload() {
           />
         </label>
         <div className="form-actions">
-          <button className="btn" disabled={busy || !file}>
+          <button className="btn" disabled={busy || !file || !laterality || !view || match === null}>
             <Icon name="upload" />
             {busy ? t("common.loading") : t("doctor.upload")}
           </button>

@@ -46,7 +46,15 @@ export default function Schedule() {
     }
   };
 
-  const act = async (id: number, action: string) => {
+  const act = async (a: Appointment, action: string) => {
+    // actions that a patient will feel ask first; removing an empty slot does not
+    if (a.patient_phone && (action === "cancel" || action === "no_show")) {
+      const ok = window.confirm(
+        t(`schedule.ask.${action}`, { who: a.patient_name || a.patient_phone, time: fmtTime(a.starts_at) }),
+      );
+      if (!ok) return;
+    }
+    const id = a.id;
     setError("");
     try {
       await api(`/doctor/appointments/${id}/${action}/`, { method: "POST" });
@@ -88,8 +96,8 @@ export default function Schedule() {
           </div>
           <button className="btn">{t("schedule.create")}</button>
         </div>
-      </form>      <div className="s-grid" style={{ marginTop: "1.25rem" }}>
-        <section className="stall">
+      </form>
+      <section className="stall" style={{ marginTop: "1.25rem" }}>
           {!items ? (
             <p className="empty">{t("common.loading")}</p>
           ) : days.length === 0 ? (
@@ -132,16 +140,27 @@ export default function Schedule() {
                             </td>
                             <td>
                               <div className="actions">
-                                {(ACTIONS[a.status] ?? []).map((action) => (
-                                  <button
-                                    key={action}
-                                    type="button"
-                                    className={action === "cancel" ? "btn danger sm" : action === "confirm" ? "btn sm" : "btn ghost sm"}
-                                    onClick={() => act(a.id, action)}
-                                  >
-                                    {t(`schedule.action.${action}`)}
-                                  </button>
-                                ))}
+                                {(ACTIONS[a.status] ?? []).map((action) => {
+                                  const empty = a.status === "free";
+                                  return (
+                                    <button
+                                      key={action}
+                                      type="button"
+                                      className={
+                                        empty
+                                          ? "btn quiet sm"
+                                          : action === "cancel"
+                                            ? "btn danger sm"
+                                            : action === "confirm"
+                                              ? "btn sm"
+                                              : "btn ghost sm"
+                                      }
+                                      onClick={() => act(a, action)}
+                                    >
+                                      {t(`schedule.action.${empty ? "remove" : action}`)}
+                                    </button>
+                                  );
+                                })}
                               </div>
                             </td>
                           </tr>
@@ -153,9 +172,7 @@ export default function Schedule() {
               );
             })
           )}
-        </section>
-
-      </div>
+      </section>
     </>
   );
 }

@@ -19,15 +19,18 @@ const base: Assessment = {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   vi.unstubAllGlobals();
 });
 
 test("shows numbers, level, plain-language explanation and recommendation", () => {
   renderAt(<ResultView a={base} />);
   expect(screen.getByText("средний")).toBeInTheDocument();
-  expect(screen.getByText("1.2%")).toBeInTheDocument();
-  expect(screen.getByText("16.5%")).toBeInTheDocument();
-  expect(screen.getByText("в среднем 0.9%")).toBeInTheDocument();
+  // decimals the local way, with a comma
+  expect(screen.getByText("1,2%")).toBeInTheDocument();
+  expect(screen.getByText("16,5%")).toBeInTheDocument();
+  expect(screen.getByText("в среднем 0,9%")).toBeInTheDocument();
+  expect(screen.getByText("В 1,5 раза выше среднего для вашего возраста")).toBeInTheDocument();
   expect(screen.getByText(/примерно 12 женщин из 1000/)).toBeInTheDocument();
   expect(screen.getByText("Маммография каждый год.")).toBeInTheDocument();
 });
@@ -95,6 +98,16 @@ test("questionnaire goes one question at a time and sends the answers", async ()
       hyperplasia: "unknown",
     });
   });
+});
+
+test("answers survive a reload of the page", () => {
+  const first = renderAt(<Questionnaire />);
+  fireEvent.click(screen.getByLabelText("Нет"));
+  fireEvent.click(screen.getByRole("button", { name: "Далее" }));
+  expect(screen.getByText("Вопрос 2 из 6")).toBeInTheDocument();
+  first.unmount();
+  renderAt(<Questionnaire />);
+  expect(screen.getByText("Вопрос 2 из 6")).toBeInTheDocument();
 });
 
 test("known cancer history ends the questionnaire early", () => {

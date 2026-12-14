@@ -5,23 +5,54 @@ import { api, errorText } from "../../api";
 import AuthImage from "../../components/AuthImage";
 import Icon from "../../components/Icon";
 import { fmtNumeric } from "../../format";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge, WAITING } from "./StatusBadge";
 import type { Mammogram, Report } from "./types";
 
 const BIRADS = [0, 1, 2, 3, 4, 5, 6];
 
+/** The next study still waiting for a report, so the doctor can move on without the list. */
+function useNextWaiting(currentId: number, saved: boolean) {
+  const [next, setNext] = useState<number | null>(null);
+  useEffect(() => {
+    if (!saved) return;
+    api<{ results: Mammogram[] }>("/doctor/mammograms/").then(
+      (d) => setNext((d.results ?? []).find((x) => x.id !== currentId && WAITING.includes(x.status))?.id ?? null),
+      () => setNext(null),
+    );
+  }, [currentId, saved]);
+  return next;
+}
+
 function ReportForm({ m, onSaved }: { m: Mammogram; onSaved: () => void }) {
   const { t } = useTranslation();
   const hasHint = m.ai_result?.status === "done";
-  const [birads, setBirads] = useState<number>(m.report?.birads ?? 1);
+  // no preset category: a BI-RADS the doctor did not choose must never reach the patient
+  const [birads, setBirads] = useState<number | null>(m.report?.birads ?? null);
   const [agrees, setAgrees] = useState<boolean | null>(m.report?.agrees_with_ai ?? null);
   const [text, setText] = useState(m.report?.text ?? "");
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
+  const nextId = useNextWaiting(m.id, saved);
+
+  // keys 0–6 pick the category, unless the doctor is typing
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.tagName === "SELECT" || el.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[0-6]$/.test(e.key)) setBirads(Number(e.key));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (birads === null) {
+      setError(t("doctor.pickBirads"));
+      return;
+    }
     setError("");
     setSaved(false);
     setBusy(true);
@@ -63,16 +94,33 @@ function ReportForm({ m, onSaved }: { m: Mammogram; onSaved: () => void }) {
             <span>{t(`birads.${b}`)}</span>
           </label>
         ))}
+        <span className="hint">{t("doctor.keysHint")}</span>
       </fieldset>
       <div className="field" style={{ marginTop: "1rem" }}>
         <label htmlFor="report_text">{t("doctor.conclusion")}</label>
-        <textarea id="report_text" rows={5} value={text} onChange={(e) => setText(e.target.value)} required />
+        <textarea
+          id="report_text"
+          rows={5}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          aria-describedby="report_hint"
+          required
+        />
+        <span className="hint" id="report_hint">
+          {t("doctor.patientSees")}
+        </span>
       </div>
       <div className="form-actions">
-        <button className="btn" disabled={busy || (hasHint && agrees === null)}>
+        <button className="btn" disabled={busy || birads === null || (hasHint && agrees === null)}>
           {t("doctor.saveReport")}
         </button>
         {saved && <span className="ok">{t("profile.saved")}</span>}
+        {saved && nextId !== null && (
+          <Link className="btn ghost" to={`/doctor/mammograms/${nextId}`}>
+            {t("doctor.nextStudy")}
+            <Icon name="chevron" />
+          </Link>
+        )}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
     </form>
@@ -83,11 +131,19 @@ function JourneyControl({ patientId, initial }: { patientId: number; initial?: s
   const { t } = useTranslation();
   const [stage, setStage] = useState(initial ?? "");
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
   const save = async (value: string) => {
+    const before = stage;
     setStage(value);
     setSaved(false);
-    await api(`/doctor/patients/${patientId}/journey/`, { method: "PATCH", body: { stage: value } });
-    setSaved(true);
+    setError("");
+    try {
+      await api(`/doctor/patients/${patientId}/journey/`, { method: "PATCH", body: { stage: value } });
+      setSaved(true);
+    } catch (err) {
+      setStage(before);
+      setError(errorText(err, t("common.error")));
+    }
   };
   return (
     <div className="field">
@@ -102,7 +158,14 @@ function JourneyControl({ patientId, initial }: { patientId: number; initial?: s
           </option>
         ))}
       </select>
-      {saved && <span className="ok small">{t("profile.saved")}</span>}
+      <span role="status" aria-live="polite">
+        {saved && <span className="ok small">{t("profile.saved")}</span>}
+      </span>
+      {error && (
+        <span className="error small" role="alert">
+          {error}
+        </span>
+      )}
     </div>
   );
 }
@@ -191,7 +254,7 @@ export default function MammogramDetail() {
               />
             </div>
           </section>
-          <ReportForm m={m} onSaved={() => void load()} />
+          <ReportForm key={m.id} m={m} onSaved={() => void load()} />
         </div>
       </div>
     </>

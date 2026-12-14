@@ -18,6 +18,10 @@ export interface Appointment {
   patient_name?: string;
 }
 
+/** The patient's upcoming booking that still holds (booked or confirmed, in the future). */
+export const activeAppointment = (list: Appointment[]) =>
+  list.find((a) => ["booked", "confirmed"].includes(a.status) && new Date(a.starts_at) > new Date());
+
 interface Clinic {
   id: number;
   name: string;
@@ -66,15 +70,17 @@ export function JourneyBar() {
 }
 
 /** Day box + time, clinic, doctor and the booking state. */
-export function VisitSummary({ a, withDate = false }: { a: Appointment; withDate?: boolean }) {
+export function VisitSummary({ a, withDate = false, noDay = false }: { a: Appointment; withDate?: boolean; noDay?: boolean }) {
   const { t } = useTranslation();
   const d = toDate(a.starts_at);
   return (
-    <div className="visit" style={{ marginTop: "0.75rem" }}>
-      <div className="day" aria-hidden={!withDate}>
-        <b>{d.getDate()}</b>
-        <span>{fmtWeekday(d)}</span>
-      </div>
+    <div className={noDay ? "visit no-day" : "visit"} style={{ marginTop: "0.75rem" }}>
+      {!noDay && (
+        <div className="day" aria-hidden={!withDate}>
+          <b>{d.getDate()}</b>
+          <span>{fmtWeekday(d)}</span>
+        </div>
+      )}
       <div>
         <h3>
           {withDate && `${fmtDate(d)}, `}

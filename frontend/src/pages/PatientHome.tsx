@@ -6,11 +6,11 @@ import { useAuth } from "../auth";
 import { LangSwitch, Wordmark } from "../components/Brand";
 import Dial from "../components/Dial";
 import Icon, { type IconName } from "../components/Icon";
-import { fmtBig, fmtDate } from "../format";
-import AppointmentsCard, { JourneyBar, VisitSummary, type Appointment } from "./Appointments";
+import { fmtBig, fmtDate, fmtPct } from "../format";
+import AppointmentsCard, { activeAppointment, JourneyBar, VisitSummary, type Appointment } from "./Appointments";
 import MyResults, { ResultItem, type MyMammogram } from "./MyResults";
 import ProfileForm from "./ProfileForm";
-import { History, Legend, Questionnaire, ResultPage, ResultView, type Assessment } from "./Risk";
+import { History, Legend, Questionnaire, Ratio, ResultPage, ResultView, type Assessment } from "./Risk";
 import Reminders, { type Screening } from "./Screening";
 
 const TABS: { to: string; key: string; icon: IconName; end?: boolean }[] = [
@@ -98,25 +98,28 @@ function useHomeData(): HomeData | null {
   return data;
 }
 
-export const activeAppointment = (list: Appointment[]) =>
-  list.find((a) => ["booked", "confirmed"].includes(a.status) && new Date(a.starts_at) > new Date());
-
 type Next =
   | { kind: "profile" }
   | { kind: "risk" }
-  | { kind: "followup" }
+  | { kind: "followup"; visit?: Appointment }
   | { kind: "visit"; visit: Appointment }
   | { kind: "refer"; rec: string }
+  | { kind: "talk"; date?: string }
   | { kind: "due"; date: string }
   | { kind: "wait" };
 
+/**
+ * The one thing she should do next. A doctor's finding outranks everything (even before a
+ * questionnaire); a high risk without a visit means "talk to a doctor", not "wait a year".
+ */
 function pickNext(ready: boolean, d: HomeData): Next {
+  const visit = activeAppointment(d.appointments);
+  if (d.results[0]?.report.needs_followup) return { kind: "followup", visit };
   if (!ready) return { kind: "profile" };
   if (!d.latest) return { kind: "risk" };
-  const visit = activeAppointment(d.appointments);
   if (visit) return { kind: "visit", visit };
-  if (d.results[0]?.report.needs_followup) return { kind: "followup" };
   if (d.latest.level === "refer") return { kind: "refer", rec: d.latest.recommendation };
+  if (d.latest.level === "high") return { kind: "talk", date: d.screening?.next_due ?? undefined };
   if (d.screening?.next_due) return { kind: "due", date: d.screening.next_due };
   return { kind: "wait" };
 }
@@ -145,8 +148,19 @@ function NextStep({ next }: { next: Next }) {
         </section>
       );
     case "followup":
-      return (
-        <section className="next urgent">
+      return next.visit ? (
+        <section className="next">
+          <h2>{t("next.followup.title")}</h2>
+          <p>{t("next.followup.booked")}:</p>
+          <div className="date">{fmtBig(next.visit.starts_at)}</div>
+          <VisitSummary a={next.visit} noDay />
+          <p>{t("next.followup.bring")}</p>
+          <Link className="btn ink" to="/patient/visits">
+            {t("next.visit.action")}
+          </Link>
+        </section>
+      ) : (
+        <section className="next">
           <h2>{t("next.followup.title")}</h2>
           <p>{t("next.followup.text")}</p>
           <Link className="btn ink" to="/patient/visits">
@@ -159,9 +173,20 @@ function NextStep({ next }: { next: Next }) {
         <section className="next calm">
           <h2>{t("next.visit.title")}</h2>
           <div className="date">{fmtBig(next.visit.starts_at)}</div>
-          <VisitSummary a={next.visit} />
+          <VisitSummary a={next.visit} noDay />
           <Link className="btn ghost" to="/patient/visits">
             {t("next.visit.action")}
+          </Link>
+        </section>
+      );
+    case "talk":
+      return (
+        <section className="next">
+          <h2>{t("next.talk.title")}</h2>
+          <p>{t("next.talk.text")}</p>
+          {next.date && <p className="small">{t("next.talk.due", { date: fmtBig(next.date) })}</p>}
+          <Link className="btn ink" to="/patient/visits">
+            {t("next.book")}
           </Link>
         </section>
       );
@@ -218,7 +243,7 @@ function DialCard({ a }: { a: Assessment | null }) {
         average={a.avg_five_year_risk}
         label={
           numeric
-            ? `${t("risk.fiveYear")}: ${a.five_year_risk}%. ${t("dial.avg", { value: a.avg_five_year_risk })}`
+            ? `${t("risk.fiveYear")}: ${fmtPct(a.five_year_risk)}. ${t("dial.avg", { value: fmtPct(a.avg_five_year_risk) })}`
             : t(`risk.level.${a.level}`)
         }
       />
@@ -227,6 +252,11 @@ function DialCard({ a }: { a: Assessment | null }) {
         <span className={`chip ${a.level}`}>{t(`risk.level.${a.level}`)}</span>
         {numeric && <Legend a={a} />}
       </div>
+      {numeric && (
+        <div className="ratio-row">
+          <Ratio a={a} />
+        </div>
+      )}
       <div className="more">
         <span className="small muted">{fmtDate(a.created_at)}</span>
         <Link to={`/patient/risk/${a.id}`}>{t("dial.details")}</Link>
@@ -251,37 +281,60 @@ function Home() {
     );
   }
   const next = pickNext(ready, data);
-  const visit = next.kind === "visit" ? null : activeAppointment(data.appointments);
+  const active = activeAppointment(data.appointments);
+  // a visit already shown inside the next-step card is not repeated below
+  const visit = next.kind === "visit" || (next.kind === "followup" && next.visit) ? null : active;
   const lastResult = data.results[0];
+  const result = lastResult && (
+    <section className="stall">
+      <div className="stall-head">
+        <h2>{t("results.last")}</h2>
+        <Link to="/patient/visits">{t("results.all")}</Link>
+      </div>
+      <ResultItem m={lastResult} visit={active} />
+    </section>
+  );
+  const journey = ready && (
+    <section className="stall">
+      <h2>{t("journey.title")}</h2>
+      <JourneyBar />
+    </section>
+  );
+  const dial = ready && <DialCard a={data.latest} />;
+
+  // After a doctor's finding, her result and what to do about it lead; the risk estimate steps back.
+  if (next.kind === "followup") {
+    return (
+      <Shell title={title}>
+        <div className="p-home">
+          <div className="col">
+            <NextStep next={next} />
+            {result}
+          </div>
+          <div className="col">
+            {journey}
+            {dial}
+          </div>
+        </div>
+      </Shell>
+    );
+  }
   return (
     <Shell title={title}>
       <div className="p-home">
         <div className="col">
-          {ready && <DialCard a={data.latest} />}
+          {dial}
           <NextStep next={next} />
         </div>
         <div className="col">
-          {ready && (
-            <section className="stall">
-              <h2>{t("journey.title")}</h2>
-              <JourneyBar />
-            </section>
-          )}
+          {journey}
           {visit && (
             <section className="stall">
               <h2>{t("next.visit.title")}</h2>
               <VisitSummary a={visit} withDate />
             </section>
           )}
-          {lastResult && (
-            <section className="stall">
-              <div className="stall-head">
-                <h2>{t("results.last")}</h2>
-                <Link to="/patient/visits">{t("results.all")}</Link>
-              </div>
-              <ResultItem m={lastResult} />
-            </section>
-          )}
+          {result}
         </div>
       </div>
     </Shell>
@@ -341,12 +394,23 @@ function Visits() {
 
 function Profile() {
   const { t } = useTranslation();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const ready = Boolean(user?.profile?.consent_given && user?.profile?.birth_date);
+  // remembered at first render: only a profile completed just now leads on to the questionnaire
+  const [wasReady] = useState(ready);
   return (
     <Shell title={t("profile.title")}>
       <div className="stack">
         <ProfileForm />
+        {ready && !wasReady && (
+          <section className="next">
+            <h2>{t("profile.nextStep")}</h2>
+            <Link className="btn ink" to="/patient/risk/new">
+              {t("home.cta")}
+            </Link>
+          </section>
+        )}
         <Reminders />
         <button
           type="button"

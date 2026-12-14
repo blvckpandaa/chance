@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: chance",
+  "extensions": {
+    "colorMeta": {
+      "dome": { "role": "primary", "displayName": "Dome Teal", "canonical": "#0f5e6e", "tonalRamp": ["#062a32", "#0a4855", "#0f5e6e", "#2b7886", "#5b98a3", "#93bcc3", "#c6dde1", "#e8f2f4"] },
+      "dome-deep": { "role": "primary", "displayName": "Dome Deep", "canonical": "#0a4855" },
+      "dome-ink": { "role": "primary", "displayName": "Dome Ink (text on teal)", "canonical": "#d9eff1" },
+      "glaze": { "role": "primary", "displayName": "Glazed Turquoise", "canonical": "#2aa3b3", "tonalRamp": ["#0d3b41", "#16606a", "#2aa3b3", "#55b8c5", "#83ccd5", "#b0dfe5", "#d3ecef", "#eef8f9"] },
+      "glaze-soft": { "role": "primary", "displayName": "Glaze Soft", "canonical": "#d3ecef" },
+      "ground": { "role": "neutral", "displayName": "Limestone", "canonical": "#eef4f3", "tonalRamp": ["#2c3534", "#4c5857", "#71807e", "#98a7a5", "#bccac8", "#d3e2e0", "#e3ecea", "#eef4f3"] },
+      "stall": { "role": "neutral", "displayName": "Stall White", "canonical": "#ffffff" },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "#d3e2e0" },
+      "line-strong": { "role": "neutral", "displayName": "Line Strong", "canonical": "#b5cbc8" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1c2a2e", "tonalRamp": ["#0e1517", "#1c2a2e", "#47585c", "#5f7073", "#8a999c", "#b3bfc1", "#d7dfe0", "#eff3f3"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#47585c" },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "#5f7073" },
+      "pomegranate": { "role": "secondary", "displayName": "Pomegranate (high, urgent)", "canonical": "#c4314b", "tonalRamp": ["#4a0f1b", "#7a1a2c", "#9b1f36", "#c4314b", "#d9677b", "#e8a0ad", "#f9e3e7", "#fdf3f5"] },
+      "pomegranate-soft": { "role": "secondary", "displayName": "Pomegranate Soft", "canonical": "#f9e3e7" },
+      "apricot": { "role": "secondary", "displayName": "Apricot (waiting, caution)", "canonical": "#e8933a", "tonalRamp": ["#3d2205", "#8f4c0c", "#b86c1e", "#e8933a", "#efb170", "#f5cfa5", "#fcecd9", "#fef7ef"] },
+      "apricot-ink": { "role": "secondary", "displayName": "Apricot Ink", "canonical": "#8f4c0c" },
+      "apricot-soft": { "role": "secondary", "displayName": "Apricot Soft", "canonical": "#fcecd9" },
+      "herb": { "role": "secondary", "displayName": "Herb (done, low)", "canonical": "#4f8a3c", "tonalRamp": ["#1a2e14", "#2c4f22", "#3a6a2b", "#4f8a3c", "#7aa96b", "#a8c99d", "#e3f0dc", "#f3f8f0"] },
+      "herb-ink": { "role": "secondary", "displayName": "Herb Ink", "canonical": "#3a6a2b" },
+      "herb-soft": { "role": "secondary", "displayName": "Herb Soft", "canonical": "#e3f0dc" },
+      "saffron": { "role": "secondary", "displayName": "Saffron (the next step)", "canonical": "#f2c14e", "tonalRamp": ["#2a2005", "#4d3a08", "#8a6a14", "#c99a2c", "#f2c14e", "#f5cd6c", "#f9e3a8", "#fdf5de"] },
+      "saffron-ink": { "role": "secondary", "displayName": "Saffron Ink", "canonical": "#4d3a08" },
+      "plum": { "role": "secondary", "displayName": "Plum (see a doctor)", "canonical": "#5b4a8a", "tonalRamp": ["#1f1930", "#3a2f5a", "#5b4a8a", "#7c6ea5", "#a096c0", "#c4bdda", "#ebe7f5", "#f6f4fa"] },
+      "plum-soft": { "role": "secondary", "displayName": "Plum Soft", "canonical": "#ebe7f5" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Landing headline only, white on dome teal." },
+      "numeral": { "displayName": "Numeral", "purpose": "Figures people act on: dial centre, next-step date, risk and ledger figures, day/time buttons, BI-RADS, code and stepper inputs." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "The chance wordmark with its glaze dot." },
+      "headline": { "displayName": "Headline", "purpose": "Page h1 and dome greeting." },
+      "title": { "displayName": "Title", "purpose": "Stall h2, next-step heading, questionnaire question (slightly larger clamp)." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "h3 inside stalls, visit titles." },
+      "body": { "displayName": "Body", "purpose": "All running text; explanations cap at 40rem." },
+      "label": { "displayName": "Label", "purpose": "Form labels, chips, table body, rail links." },
+      "small": { "displayName": "Small", "purpose": "Hints, table headers, tab bar labels, captions." }
+    },
+    "shadows": [
+      { "name": "stall-lift", "value": "0 1px 2px rgb(15 94 110 / 0.06), 0 10px 28px -16px rgb(15 94 110 / 0.28)", "purpose": "The only resting shadow: stalls, next-step card, landing step cards." },
+      { "name": "inset-ring", "value": "inset 0 0 0 1.5px #b5cbc8", "purpose": "Ghost buttons, hollow marks, empty capacity cells; turns dome on hover/selection." },
+      { "name": "focus-halo", "value": "0 0 0 3px #d3ecef", "purpose": "Input focus halo; keyboard focus elsewhere is a 3px glaze outline, 2px offset." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions (buttons 160ms, inputs and tiles 140ms) and the dial draw." },
+      { "name": "dial-draw", "value": "1100ms ease-out; inner ring delayed 120ms", "purpose": "One draw of the dial rings on mount via stroke-dashoffset." },
+      { "name": "press", "value": "transform: scale(0.98)", "purpose": "Button press feedback." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce) { animation: none; transition: none }", "purpose": "Removes all animation and transition globally." }
+    ],
+    "breakpoints": [
+      { "name": "shell", "value": "56.25rem" },
+      { "name": "narrow", "value": "30rem" },
+      { "name": "tiny", "value": "22rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Dome teal action; one per stall, full width inside the next-step card on phones.",
+      "html": "<button class=\"ds-btn\">Book a mammogram</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 12px; background: #0f5e6e; color: #fff; font: 650 1rem/1.2 'Golos Text Variable', 'Segoe UI', sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { background: #0a4855; } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 3px solid #2aa3b3; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action with an inset line ring.",
+      "html": "<button class=\"ds-btn-ghost\">Back</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 12px; background: transparent; color: #0f5e6e; box-shadow: inset 0 0 0 1.5px #b5cbc8; font: 650 1rem/1.2 'Golos Text Variable', 'Segoe UI', sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 160ms; } .ds-btn-ghost:hover { background: #fff; box-shadow: inset 0 0 0 1.5px #0f5e6e; } .ds-btn-ghost:focus-visible { outline: 3px solid #2aa3b3; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, 1.5px border, glaze halo on focus.",
+      "html": "<label class=\"ds-field\"><span>Phone</span><input class=\"ds-input\" placeholder=\"+998\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.375rem; font: 600 0.9375rem 'Golos Text Variable', sans-serif; color: #1c2a2e; } .ds-input { min-height: 3rem; padding: 0.625rem 0.875rem; border: 1.5px solid #b5cbc8; border-radius: 12px; background: #fff; color: #1c2a2e; font: 400 1rem/1.4 'Golos Text Variable', sans-serif; transition: border-color 140ms, box-shadow 140ms; } .ds-input:hover { border-color: #5f7073; } .ds-input:focus { outline: none; border-color: #0f5e6e; box-shadow: 0 0 0 3px #d3ecef; } .ds-input::placeholder { color: #5f7073; }"
+    },
+    {
+      "name": "Level Chips",
+      "kind": "chip",
+      "refersTo": "chip-low",
+      "description": "Risk level as tint plus word, never colour alone.",
+      "html": "<span class=\"ds-chip ds-low\">Low</span> <span class=\"ds-chip ds-medium\">Moderate</span> <span class=\"ds-chip ds-high\">High</span> <span class=\"ds-chip ds-refer\">See a doctor</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; border-radius: 999px; font: 650 0.9375rem 'Golos Text Variable', sans-serif; white-space: nowrap; } .ds-low { background: #e3f0dc; color: #3a6a2b; } .ds-medium { background: #fcecd9; color: #8f4c0c; } .ds-high { background: #f9e3e7; color: #9b1f36; } .ds-refer { background: #ebe7f5; color: #5b4a8a; }"
+    },
+    {
+      "name": "State Marks",
+      "kind": "custom",
+      "description": "Filled = done, hollow = waiting, struck = cancelled; always beside a status word.",
+      "html": "<span class=\"ds-state\"><i class=\"ds-mark ds-done\"></i>Done</span> <span class=\"ds-state\"><i class=\"ds-mark ds-now\"></i>Confirmed</span> <span class=\"ds-state\"><i class=\"ds-mark ds-wait\"></i>Waiting</span> <span class=\"ds-state\"><i class=\"ds-mark ds-struck\"></i>Cancelled</span>",
+      "css": ".ds-state { display: inline-flex; align-items: center; gap: 0.5rem; margin-right: 1rem; font: 400 0.9375rem 'Golos Text Variable', sans-serif; color: #1c2a2e; } .ds-mark { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; } .ds-done { background: #4f8a3c; } .ds-now { background: #0f5e6e; box-shadow: 0 0 0 3px #d3ecef; } .ds-wait { box-shadow: inset 0 0 0 2px #e8933a; } .ds-struck { box-shadow: inset 0 0 0 2px #5f7073; background: linear-gradient(135deg, transparent 44%, #5f7073 44% 56%, transparent 56%); }"
+    },
+    {
+      "name": "Next-Step Card",
+      "kind": "card",
+      "refersTo": "next-step",
+      "description": "The single saffron surface on a view: the date in Unbounded, one line, one button.",
+      "html": "<section class=\"ds-next\"><h2>Next mammogram</h2><p class=\"ds-date\">20-noyabr 2027</p><p>Book a time that suits you.</p><button class=\"ds-next-btn\">Book</button></section>",
+      "css": ".ds-next { background: #f2c14e; color: #1c2a2e; border-radius: 20px; padding: 1.375rem 1.25rem 1.25rem; box-shadow: 0 1px 2px rgb(15 94 110 / 0.06), 0 10px 28px -16px rgb(15 94 110 / 0.28); font-family: 'Golos Text Variable', sans-serif; max-width: 24rem; } .ds-next h2 { margin: 0; font-size: 1.25rem; font-weight: 700; } .ds-date { margin: 0.5rem 0 0; font: 700 2.25rem/1.05 'Unbounded Variable', sans-serif; letter-spacing: -0.035em; } .ds-next p:not(.ds-date) { margin: 0.5rem 0 0; color: #4d3a08; } .ds-next-btn { margin-top: 1.125rem; width: 100%; min-height: 3rem; border: 0; border-radius: 12px; background: #0f5e6e; color: #fff; font: 650 1rem 'Golos Text Variable', sans-serif; cursor: pointer; } .ds-next-btn:hover { background: #0a4855; } .ds-next-btn:focus-visible { outline: 3px solid #2aa3b3; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dome Dial",
+      "kind": "custom",
+      "description": "Signature: outer ring = her 5-year risk in level colour, inner ring = age average in glaze, fixed 0-3% scale.",
+      "html": "<div class=\"ds-dial\"><svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"46\" stroke=\"#eef4f3\" stroke-width=\"13\"/><circle class=\"ds-you\" cx=\"60\" cy=\"60\" r=\"46\" stroke-width=\"13\" stroke-dasharray=\"289\" stroke-dashoffset=\"183\"/><circle cx=\"60\" cy=\"60\" r=\"31\" stroke=\"#eef4f3\" stroke-width=\"8\"/><circle class=\"ds-avg\" cx=\"60\" cy=\"60\" r=\"31\" stroke-width=\"8\" stroke-dasharray=\"195\" stroke-dashoffset=\"117\"/></svg><span class=\"ds-fig\">1.1%</span></div>",
+      "css": ".ds-dial { position: relative; width: 9rem; aspect-ratio: 1; } .ds-dial svg { width: 100%; height: 100%; transform: rotate(-90deg); } .ds-dial circle { fill: none; } .ds-you { stroke: #e8933a; stroke-linecap: round; } .ds-avg { stroke: #2aa3b3; stroke-linecap: round; } .ds-fig { position: absolute; inset: 0; display: grid; place-items: center; font: 700 1.7rem/1 'Unbounded Variable', sans-serif; letter-spacing: -0.03em; color: #1c2a2e; }"
+    },
+    {
+      "name": "Capacity Strip",
+      "kind": "custom",
+      "description": "A doctor's day as fixed-capacity cells: hollow free, apricot booked, dome confirmed, herb completed, pomegranate no-show, hatched cancelled.",
+      "html": "<div class=\"ds-cap\"><i class=\"c\"></i><i class=\"d\"></i><i class=\"b\"></i><i class=\"b\"></i><i class=\"x\"></i><i class=\"n\"></i><i></i><i></i></div>",
+      "css": ".ds-cap { display: flex; gap: 3px; height: 0.75rem; width: 20rem; } .ds-cap i { flex: 1; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1.5px #b5cbc8; } .ds-cap .b { background: #e8933a; box-shadow: none; } .ds-cap .c { background: #0f5e6e; box-shadow: none; } .ds-cap .d { background: #4f8a3c; box-shadow: none; } .ds-cap .n { background: #c4314b; box-shadow: none; } .ds-cap .x { background: repeating-linear-gradient(135deg, #d3e2e0 0 3px, #fff 3px 6px); box-shadow: none; }"
+    },
+    {
+      "name": "Staff Rail",
+      "kind": "nav",
+      "refersTo": "rail-link-active",
+      "description": "Teal rail with faint concentric rings, saffron counts; becomes a top bar below 56.25rem.",
+      "html": "<nav class=\"ds-rail\"><a class=\"on\" href=\"#\">Queue <span>4</span></a><a href=\"#\">Schedule</a><a href=\"#\">Patients</a></nav>",
+      "css": ".ds-rail { display: grid; gap: 0.25rem; width: 14rem; padding: 1rem 0.875rem; border-radius: 12px; background: repeating-radial-gradient(circle at 0 100%, transparent 0 1rem, rgb(255 255 255 / 0.04) 1rem 1.125rem) #0f5e6e; } .ds-rail a { display: flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 0.75rem; border-radius: 12px; color: #d9eff1; text-decoration: none; font: 550 0.9375rem 'Golos Text Variable', sans-serif; } .ds-rail a:hover { background: rgb(255 255 255 / 0.08); color: #fff; } .ds-rail a.on { background: rgb(255 255 255 / 0.14); color: #fff; font-weight: 700; } .ds-rail a:focus-visible { outline: 3px solid #2aa3b3; outline-offset: 2px; } .ds-rail span { margin-left: auto; min-width: 1.5rem; padding: 0.125rem 0.4375rem; border-radius: 999px; background: #f2c14e; color: #1c2a2e; font: 700 0.75rem/1.4 'Golos Text Variable', sans-serif; text-align: center; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Chorsu Dome",
+    "overview": "chance is the covered market under the Chorsu dome: every thing laid out on its own stall, the next step always at the centre. A deep dome teal owns the shell (the patient's curved header, the staff rail); a pale limestone ground sits underneath; white stalls with generous corners hold the goods. The produce of the market (pomegranate, apricot, herb, saffron, plum) does the state work and nothing else, so colour on a page always means something.\n\nHierarchy comes from scale, not decoration. Figures that matter (a risk percentage, the next appointment date, a clinic's three numbers) are set large in Unbounded; everything else is Golos Text, which carries Cyrillic and Uzbek Latin equally. Every figure is followed by what it means and what to do. Comparisons are honest: one fixed scale for every risk dial, one capacity strip for every doctor's day, one mark vocabulary for every state.\n\nThe density splits by audience. Patients get one question per screen, big tap targets (3–3.5rem), and a single saffron \"next step\" per view. Staff get a teal rail, tables with state marks, and compact segmented controls on the same tokens. The world refuses the pink-ribbon medical app of white cards, grey text and one pink accent.",
+    "keyCharacteristics": [
+      "Dome teal shell, limestone ground, white stalls; produce colours carry state only.",
+      "Unbounded for the wordmark and display numerals; Golos Text for everything else.",
+      "The dome dial: concentric rings comparing her 5-year risk with her age's average on a fixed 0–3% scale.",
+      "One state-mark vocabulary: filled = done, hollow = waiting, struck = cancelled.",
+      "Ring and dome geometry repeats: dial, journey stops, landing step rings, the header's curved edge and faint concentric pattern."
+    ],
+    "rules": [
+      { "name": "The Produce Rule", "body": "Pomegranate, apricot, herb, saffron and plum carry state, never decoration. If a produce colour appears, it answers \"what state is this in?\"", "section": "colors" },
+      { "name": "The Colour-Plus-Words Rule", "body": "A level is never colour alone: chips always carry the level's word, dials carry an aria-label and a legend, marks sit next to a status label.", "section": "colors" },
+      { "name": "The One Saffron Rule", "body": "Saffron marks the single next step on a view (next-step card, confirm bar, rail call to action). Two saffron surfaces compete; demote one.", "section": "colors" },
+      { "name": "The Numbers-In-Unbounded Rule", "body": "Unbounded is reserved for the wordmark and for figures a person acts on. Words never set in Unbounded, apart from the landing headline.", "section": "typography" },
+      { "name": "The Meaning-After-Figure Rule", "body": "Every display figure is followed, in Golos, by what it means and what to do next.", "section": "typography" },
+      { "name": "The One-Question Rule", "body": "The risk questionnaire shows one question per step (max 40rem column), a segmented progress bar above (done = dome, now = glaze, ahead = line), and Back / Next below.", "section": "layout" },
+      { "name": "The One Lift Rule", "body": "Only stalls lift, and they all lift the same amount. State is shown by fill and inset ring, never by raising an element.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put the shell in dome teal and every unit of content on a white stall over limestone.",
+      "Do use produce colours only for state, and always with words (chip text, status label, legend, aria-label).",
+      "Do draw every risk on the dial's fixed 0–3% scale, with the glaze average ring beside it.",
+      "Do use the mark vocabulary for any status: filled = done, hollow = waiting, struck = cancelled.",
+      "Do set the numbers people act on in Unbounded 700, followed by one Golos sentence of meaning.",
+      "Do keep patient tap targets at 3rem minimum (choice tiles and slots 3.5rem) and one question per step.",
+      "Do write Uzbek dates with the spelled-out month and weekday names in `format.ts` (\"14-dekabr, 2026\"); browsers lack Uzbek calendar data and print \"2026 M12 14\".",
+      "Do respect reduced motion: all animation and transition is removed under `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't build the pink-ribbon medical app: white cards on white, grey text and one pink accent.",
+      "Don't use apricot as text on white; use apricot-ink.",
+      "Don't rescale a dial to its own data or add a second risk scale.",
+      "Don't add resting shadows beyond the Stall Lift, or lift elements to show state.",
+      "Don't set body words in Unbounded or numbers that matter in anything else.",
+      "Don't place more than one saffron next-step surface on a view."
+    ]
+  }
+}

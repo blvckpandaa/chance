@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 
 from accounts.models import PatientProfile, User
 from accounts.serializers import PhoneField
+from audit.log import audit
 from care import journey
 from care.schedule import refresh_mammogram_reminder
 from core.permissions import IsDoctor, IsPatient, Role
@@ -76,6 +77,7 @@ class DoctorPatientsView(APIView):
             if d.get(field) and not getattr(profile, field):
                 setattr(profile, field, d[field])
         profile.save()
+        audit(request, "patient.attach", obj=profile, patient=user)
         return Response(PatientBriefSerializer(profile).data, status=status.HTTP_201_CREATED)
 
 
@@ -128,22 +130,36 @@ class DoctorMammogramViewSet(
         refresh_mammogram_reminder(patient)
         return Response(MammogramSerializer(mammo).data, status=status.HTTP_201_CREATED)
 
+    def retrieve(self, request, *args, **kwargs):
+        mammo = self.get_object()
+        audit(request, "mammogram.view", obj=mammo, patient=mammo.patient)
+        return Response(self.get_serializer(mammo).data)
+
+    def _image(self, request, which: str):
+        mammo = self.get_object()
+        ai = getattr(mammo, "ai_result", None)
+        field = mammo.preview if which == "image" else getattr(ai, which, None)
+        if not field:
+            return Response(status=404)
+        audit(request, f"mammogram.{which}", obj=mammo, patient=mammo.patient)
+        return png_response(read_decrypted(field))
+
     @action(detail=True, methods=["get"])
     def image(self, request, pk=None):
-        return png_response(read_decrypted(self.get_object().preview))
+        return self._image(request, "image")
 
     @action(detail=True, methods=["get"])
     def overlay(self, request, pk=None):
-        ai = getattr(self.get_object(), "ai_result", None)
-        if not ai or not ai.overlay:
-            return Response(status=404)
-        return png_response(read_decrypted(ai.overlay))
+        return self._image(request, "overlay")
 
     @action(detail=True, methods=["get"], url_path="ai-image")
     def ai_image(self, request, pk=None):
-        ai = getattr(self.get_object(), "ai_result", None)
+        # AIResult.image holds the preprocessed picture the model saw.
+        mammo = self.get_object()
+        ai = getattr(mammo, "ai_result", None)
         if not ai or not ai.image:
             return Response(status=404)
+        audit(request, "mammogram.ai_image", obj=mammo, patient=mammo.patient)
         return png_response(read_decrypted(ai.image))
 
     @action(detail=True, methods=["post"])
@@ -162,6 +178,7 @@ class DoctorMammogramViewSet(
         with transaction.atomic():
             ser.save(mammogram=mammo, doctor=request.user)
             Mammogram.objects.filter(pk=mammo.pk).update(status=Mammogram.Status.REPORTED)
+        audit(request, "report.save", obj=ser.instance, patient=mammo.patient)
         on_report_saved(ser.instance)
         return Response(ser.data, status=200 if existing else 201)
 
@@ -215,4 +232,5 @@ class PatientMammogramImageView(APIView):
 
     def get(self, request, pk):
         mammo = get_object_or_404(Mammogram, pk=pk, patient=request.user, report__isnull=False)
+        audit(request, "mammogram.image", obj=mammo, patient=request.user)
         return png_response(read_decrypted(mammo.preview))

@@ -24,6 +24,9 @@ services:
     restart: unless-stopped
   frontend:
     restart: unless-stopped
+  backup:
+    profiles: !reset []
+    restart: unless-stopped
   db:
     restart: unless-stopped
   redis:

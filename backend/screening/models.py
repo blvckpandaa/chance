@@ -3,6 +3,8 @@ import uuid
 from django.conf import settings
 from django.db import models
 
+from core.fields import EncryptedTextField
+
 
 def encrypted_path(_instance, _filename):
     return f"mammograms/{uuid.uuid4().hex}.enc"
@@ -93,7 +95,7 @@ class DoctorReport(models.Model):
     )
     birads = models.PositiveSmallIntegerField(choices=BiRads.choices)
     agrees_with_ai = models.BooleanField(null=True, blank=True)  # None: no AI hint was available
-    text = models.TextField()
+    text = EncryptedTextField()
     needs_followup = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

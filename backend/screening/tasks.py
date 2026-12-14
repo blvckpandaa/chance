@@ -9,17 +9,13 @@ from celery import shared_task
 from django.conf import settings
 from django.utils import timezone
 
+from .anonymize import anonymize_for_ai
 from .imaging import encrypted_file, read_decrypted
 from .models import AIResult, Mammogram
 
 logger = logging.getLogger(__name__)
 POLL_INTERVAL = 2.0
 POLL_TIMEOUT = 300.0
-
-
-def anonymize_for_ai(data: bytes, file_format: str) -> bytes:
-    """Replaced in stage 8 by real de-identification. Identity for raster images."""
-    return data
 
 
 def call_ml(data: bytes, sleep=time.sleep) -> dict:

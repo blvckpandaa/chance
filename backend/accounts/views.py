@@ -10,6 +10,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from audit.log import audit
 from core.permissions import IsPatient, Role
 
 from .models import OTPCode, PatientProfile, User
@@ -75,6 +76,8 @@ class OTPVerifyView(APIView):
             otp = OTPCode.objects.filter(phone=phone, used=False).order_by("-created_at").first()
             ok = bool(otp and otp.verify(code))
         if not ok:
+            failed_user = User.objects.filter(phone=phone).first()
+            audit(request, "auth.login_failed", actor=failed_user, status_code=400)
             return Response({"detail": _("Неверный или устаревший код")}, status=400)
 
         with transaction.atomic():
@@ -87,6 +90,7 @@ class OTPVerifyView(APIView):
         if not user.is_active:
             return Response({"detail": _("Аккаунт заблокирован")}, status=403)
 
+        audit(request, "auth.login", actor=user, status_code=200)
         refresh = RefreshToken.for_user(user)
         refresh["role"] = user.role
         return Response(

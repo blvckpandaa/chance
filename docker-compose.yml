@@ -64,6 +64,22 @@ services:
     environment: *backend-env
     depends_on: [backend]
 
+  backup:
+    build: {context: ./deploy, dockerfile: Dockerfile.backup}
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-rak}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-rak-dev-password}
+      PGDATABASE: ${POSTGRES_DB:-rak}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./backups:/backups
+      - media:/data/media  # read-write only so that restore.sh can write back
+    depends_on:
+      db: {condition: service_healthy}
+    profiles: ["backup"]  # dev: off; staging enables it
+
   ml:
     build: ./ml
     environment:

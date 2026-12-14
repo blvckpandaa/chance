@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { homeFor } from "./api";
 import { RequireRole, useAuth } from "./auth";
 import { LANGS, setLang } from "./i18n";
+import DoctorHome from "./pages/doctor/DoctorHome";
 import Login from "./pages/Login";
 import PatientHome from "./pages/PatientHome";
 import StaffHome from "./pages/StaffHome";
@@ -84,7 +85,7 @@ export default function App() {
             path="/doctor/*"
             element={
               <RequireRole roles={["doctor"]}>
-                <StaffHome titleKey="nav.doctor" />
+                <DoctorHome />
               </RequireRole>
             }
           />

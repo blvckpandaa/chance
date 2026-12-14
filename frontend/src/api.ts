@@ -91,6 +91,18 @@ export async function api<T = unknown>(
   return data as T;
 }
 
+/** Fetch a protected image and return an object URL (images need the auth header). */
+export async function fetchImageUrl(path: string): Promise<string | null> {
+  const headers: Record<string, string> = {};
+  if (tokens.access) headers.Authorization = `Bearer ${tokens.access}`;
+  let resp = await fetch(`/api${path}`, { headers });
+  if (resp.status === 401 && (await refreshAccess())) {
+    resp = await fetch(`/api${path}`, { headers: { Authorization: `Bearer ${tokens.access}` } });
+  }
+  if (!resp.ok) return null;
+  return URL.createObjectURL(await resp.blob());
+}
+
 export function errorText(err: unknown, fallback: string): string {
   if (err instanceof ApiError && err.data && typeof err.data === "object") {
     const d = err.data as Record<string, unknown>;

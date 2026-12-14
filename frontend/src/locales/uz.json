@@ -109,6 +109,78 @@
     "telegramLinked": "Eslatmalar Telegramga keladi.",
     "linkTelegram": "Eslatmalarni Telegramda olish"
   },
+  "doctor": {
+    "studies": "Suratlar",
+    "followups": "Qoʻshimcha tekshiruv",
+    "followupsHint": "Oxirgi xulosasi BI-RADS 0, 3, 4 yoki 5 boʻlgan bemorlar.",
+    "patients": "Bemorlar",
+    "patient": "Bemor",
+    "search": "Ism yoki telefon boʻyicha qidirish",
+    "attachTitle": "Bemorni klinikaga qoʻshish",
+    "attach": "Qoʻshish",
+    "upload": "Surat yuklash",
+    "uploadTitle": "Mammogrammani yuklash",
+    "patientPhone": "Bemorning telefoni",
+    "studyDate": "Tekshiruv sanasi",
+    "side": "Tomoni",
+    "left": "Chap",
+    "right": "Oʻng",
+    "view": "Proyeksiya",
+    "otherView": "Boshqa",
+    "file": "Fayl (DICOM, PNG yoki JPG)",
+    "uploaded": "Surat yuklandi, AI tahlilni boshladi.",
+    "open": "Ochish",
+    "statusCol": "Holati",
+    "status": {
+      "uploaded": "yuklandi",
+      "analyzing": "AI tahlil qilmoqda",
+      "analyzed": "xulosa kutilmoqda",
+      "ai_unavailable": "xulosa kutilmoqda (AIsiz)",
+      "reported": "xulosa tayyor"
+    },
+    "original": "Surat",
+    "heatmap": "AI issiqlik xaritasi",
+    "aiHint": "AI maslahati",
+    "ai": {
+      "suspicious": "shubhali",
+      "normal": "meʼyor",
+      "": "—"
+    },
+    "aiPending": "tahlil davom etmoqda…",
+    "aiUnavailable": "AI hozir mavjud emas. Xulosani maslahatsiz berish mumkin.",
+    "aiDisclaimer": "Bu shifokor uchun maslahat, tashxis emas. Qaror va xulosa sizniki.",
+    "report": "Shifokor xulosasi",
+    "agree": "AI maslahatiga qoʻshilasizmi?",
+    "agreeYes": "Qoʻshilaman",
+    "agreeNo": "Qoʻshilmayman",
+    "conclusion": "Xulosa matni",
+    "saveReport": "Xulosani saqlash"
+  },
+  "birads": {
+    "0": "0 — qoʻshimcha vizualizatsiya kerak",
+    "1": "1 — meʼyor",
+    "2": "2 — xavfsiz oʻzgarishlar",
+    "3": "3 — ehtimol xavfsiz, 6 oydan keyin nazorat",
+    "4": "4 — xavfli oʻsma gumoni, biopsiya",
+    "5": "5 — xavfli oʻsma ehtimoli yuqori, biopsiya",
+    "6": "6 — tasdiqlangan saraton"
+  },
+  "results": {
+    "title": "Mammografiya natijalarim",
+    "doctor": "Shifokor xulosasi: {{name}}",
+    "followup": "Shifokor qoʻshimcha tekshiruvni tavsiya qiladi. Qabulga yoziling.",
+    "showImage": "Suratni koʻrsatish",
+    "hideImage": "Suratni yashirish",
+    "birads": {
+      "0": "Shifokor xulosa berishi uchun qoʻshimcha suratlar yoki UTT kerak.",
+      "1": "Oʻzgarishlar topilmadi.",
+      "2": "Xavfsiz oʻzgarishlar topildi, ular xavfli emas.",
+      "3": "Oʻzgarishlar katta ehtimol bilan xavfsiz. 6 oydan keyin nazorat surati kerak.",
+      "4": "Tekshirish kerak boʻlgan oʻzgarishlar bor. Shifokor biopsiyani tavsiya qiladi.",
+      "5": "Zudlik bilan tekshirish kerak boʻlgan oʻzgarishlar bor. Shifokor biopsiyani tavsiya qiladi.",
+      "6": "Tashxis tasdiqlangan. Shifokor siz bilan davolashni muhokama qiladi."
+    }
+  },
   "pages": {
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   }

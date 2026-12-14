@@ -84,6 +84,18 @@ form .btn { margin-top: 1rem; }
 fieldset.choice { border: 0; padding: 0; margin: 1rem 0 0; }
 fieldset.choice legend { font-weight: 500; margin-bottom: 0.25rem; padding: 0; }
 .stats { margin: 1rem 0; }
+.tabs { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.tabs a { text-decoration: none; padding-bottom: 0.25rem; }
+.tabs a.active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+figure { margin: 0; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+.img-placeholder { aspect-ratio: 3 / 4; background: #eee; border-radius: 8px; display: grid; place-items: center; color: var(--muted); }
+.ai-box { margin-top: 1rem; padding: 0.75rem; border-radius: 8px; background: #f6f1f3; }
+.result-item { border-top: 1px solid var(--line); padding-top: 0.75rem; margin-top: 0.75rem; }
+.quote { border-left: 3px solid var(--line); padding-left: 0.75rem; white-space: pre-wrap; }
+.badge.status-reported { background: #e6f2ea; color: var(--ok); }
+.badge.status-analyzed, .badge.status-ai_unavailable { background: #fbf1df; color: var(--warn); }
+.badge.status-uploaded, .badge.status-analyzing { background: #eee; color: var(--muted); }
 .stat { font-size: 2rem; font-weight: 700; }
 
 @media (max-width: 600px) {

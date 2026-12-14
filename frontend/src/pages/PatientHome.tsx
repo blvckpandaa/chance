@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth";
 import ProfileForm from "./ProfileForm";
 import { History, Questionnaire, ResultPage } from "./Risk";
+import MyResults from "./MyResults";
 import ScreeningCard from "./Screening";
 
 function Dashboard() {
@@ -22,6 +23,7 @@ function Dashboard() {
           <p className="muted">{t("profile.fillFirst")}</p>
         )}
       </section>
+      <MyResults />
       {ready && <ScreeningCard />}
       {ready && <History />}
       <ProfileForm />

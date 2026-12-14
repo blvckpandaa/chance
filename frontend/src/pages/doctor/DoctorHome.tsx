@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../api";
 import { useAuth } from "../../auth";
 import MammogramDetail from "./MammogramDetail";
+import Schedule from "./Schedule";
 import type { Followup, Mammogram, PatientBrief } from "./types";
 
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString() : "—");
@@ -281,6 +282,7 @@ export default function DoctorHome() {
           <NavLink to="/doctor/followups">{t("doctor.followups")}</NavLink>
           <NavLink to="/doctor/patients">{t("doctor.patients")}</NavLink>
           <NavLink to="/doctor/upload">{t("doctor.upload")}</NavLink>
+          <NavLink to="/doctor/schedule">{t("schedule.title")}</NavLink>
         </nav>
       </section>
       <Routes>
@@ -288,6 +290,7 @@ export default function DoctorHome() {
         <Route path="followups" element={<Followups />} />
         <Route path="patients" element={<Patients />} />
         <Route path="upload" element={<Upload />} />
+        <Route path="schedule" element={<Schedule />} />
         <Route path="mammograms/:id" element={<MammogramDetail />} />
       </Routes>
     </>

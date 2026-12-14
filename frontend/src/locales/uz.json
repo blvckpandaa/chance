@@ -181,6 +181,44 @@
       "6": "Tashxis tasdiqlangan. Shifokor siz bilan davolashni muhokama qiladi."
     }
   },
+  "appointments": {
+    "title": "Shifokor qabuliga yozilish",
+    "clinic": "Klinika",
+    "chooseClinic": "Klinikani tanlang",
+    "noSlots": "Hozircha boʻsh vaqt yoʻq. Keyinroq qarang.",
+    "cancel": "Yozilishni bekor qilish",
+    "status": {
+      "free": "boʻsh",
+      "booked": "klinika tasdigʻini kutmoqda",
+      "confirmed": "tasdiqlangan",
+      "completed": "qabul boʻlib oʻtdi",
+      "no_show": "kelmadi",
+      "cancelled": "bekor qilingan"
+    }
+  },
+  "journey": {
+    "title": "Sizning yoʻlingiz",
+    "screening": "Skrining",
+    "followup": "Qoʻshimcha tekshiruv",
+    "diagnosis": "Tashxis",
+    "treatment": "Davolash",
+    "setStage": "Bemor yoʻlining bosqichi"
+  },
+  "schedule": {
+    "title": "Jadval",
+    "addSlots": "Qabul vaqtini qoʻshish",
+    "date": "Sana",
+    "from": "Dan",
+    "to": "Gacha",
+    "duration": "Bir qabul uchun daqiqa",
+    "create": "Slotlarni yaratish",
+    "action": {
+      "confirm": "Tasdiqlash",
+      "complete": "Qabul boʻlib oʻtdi",
+      "no_show": "Kelmadi",
+      "cancel": "Bekor qilish"
+    }
+  },
   "pages": {
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   }

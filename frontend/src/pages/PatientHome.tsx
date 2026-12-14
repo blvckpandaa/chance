@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth";
 import ProfileForm from "./ProfileForm";
 import { History, Questionnaire, ResultPage } from "./Risk";
+import AppointmentsCard, { JourneyBar } from "./Appointments";
 import MyResults from "./MyResults";
 import ScreeningCard from "./Screening";
 
@@ -15,6 +16,7 @@ function Dashboard() {
     <>
       <section className="card">
         <h1>{t("nav.patient")}</h1>
+        {ready && <JourneyBar />}
         {ready ? (
           <Link className="btn" to="/patient/risk/new">
             {t("home.cta")}
@@ -24,6 +26,7 @@ function Dashboard() {
         )}
       </section>
       <MyResults />
+      {ready && <AppointmentsCard />}
       {ready && <ScreeningCard />}
       {ready && <History />}
       <ProfileForm />

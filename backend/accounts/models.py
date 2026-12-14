@@ -22,6 +22,15 @@ class Language(models.TextChoices):
     RU = "ru", "Русский"
 
 
+class JourneyStage(models.TextChoices):
+    """Patient path: screening -> additional examination -> diagnosis -> treatment."""
+
+    SCREENING = "screening", "Скрининг"
+    FOLLOWUP = "followup", "Дообследование"
+    DIAGNOSIS = "diagnosis", "Диагноз"
+    TREATMENT = "treatment", "Лечение"
+
+
 class UserManager(BaseUserManager):
     use_in_migrations = True
 
@@ -74,6 +83,10 @@ class PatientProfile(models.Model):
         "clinics.Clinic", null=True, blank=True, on_delete=models.SET_NULL, related_name="patients"
     )
     last_mammogram_date = models.DateField(null=True, blank=True)  # reported by the patient
+    journey_stage = models.CharField(
+        max_length=12, choices=JourneyStage.choices, default=JourneyStage.SCREENING
+    )
+    journey_updated_at = models.DateTimeField(default=timezone.now)
     consent_given = models.BooleanField(default=False)
     consent_at = models.DateTimeField(null=True, blank=True)
     consent_version = models.CharField(max_length=16, blank=True)

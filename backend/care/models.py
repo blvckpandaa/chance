@@ -2,6 +2,47 @@ from django.conf import settings
 from django.db import models
 
 
+class Appointment(models.Model):
+    """A doctor's time slot; free while patient is empty."""
+
+    class Status(models.TextChoices):
+        FREE = "free", "Свободно"
+        BOOKED = "booked", "Записана, ждёт подтверждения"
+        CONFIRMED = "confirmed", "Подтверждено"
+        COMPLETED = "completed", "Приём состоялся"
+        NO_SHOW = "no_show", "Не пришла"
+        CANCELLED = "cancelled", "Отменено"
+
+    ACTIVE = (Status.BOOKED, Status.CONFIRMED)
+
+    clinic = models.ForeignKey("clinics.Clinic", on_delete=models.CASCADE, related_name="slots")
+    doctor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="doctor_slots"
+    )
+    starts_at = models.DateTimeField(db_index=True)
+    duration_minutes = models.PositiveSmallIntegerField(default=20)
+    patient = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="appointments",
+    )
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.FREE)
+    reason = models.CharField(max_length=200, blank=True)
+    booked_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["starts_at"]
+        constraints = [
+            models.UniqueConstraint(fields=["doctor", "starts_at"], name="unique_doctor_slot")
+        ]
+
+    def __str__(self):
+        return f"Appointment<{self.doctor_id} {self.starts_at:%Y-%m-%d %H:%M} {self.status}>"
+
+
 class Reminder(models.Model):
     class Kind(models.TextChoices):
         MAMMOGRAM_DUE = "mammogram_due", "Пора на маммографию"

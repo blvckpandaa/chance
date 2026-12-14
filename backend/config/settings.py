@@ -128,6 +128,10 @@ CELERY_RESULT_BACKEND = REDIS_URL
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_ALWAYS_EAGER = env_bool("CELERY_TASK_ALWAYS_EAGER", False)
 CELERY_BEAT_SCHEDULE = {
+    "check-dropouts": {
+        "task": "care.tasks.check_dropouts",
+        "schedule": crontab(hour=8, minute=30),
+    },
     "send-due-reminders": {
         "task": "care.tasks.send_due_reminders",
         "schedule": crontab(hour=9, minute=0),  # 09:00 Asia/Tashkent

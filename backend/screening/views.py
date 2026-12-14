@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 
 from accounts.models import PatientProfile, User
 from accounts.serializers import PhoneField
+from care import journey
 from care.schedule import refresh_mammogram_reminder
 from core.permissions import IsDoctor, IsPatient, Role
 
@@ -166,7 +167,7 @@ class DoctorMammogramViewSet(
 
 
 def on_report_saved(report: DoctorReport) -> None:
-    """Hook for the patient journey (stage 6)."""
+    journey.on_report(report)
 
 
 class FollowupListView(APIView):

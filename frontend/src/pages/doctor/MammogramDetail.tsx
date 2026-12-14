@@ -67,6 +67,34 @@ function ReportForm({ m, onSaved }: { m: Mammogram; onSaved: () => void }) {
   );
 }
 
+function JourneyControl({ patientId }: { patientId: number }) {
+  const { t } = useTranslation();
+  const [stage, setStage] = useState("");
+  const [saved, setSaved] = useState(false);
+  const save = async (value: string) => {
+    setStage(value);
+    setSaved(false);
+    await api(`/doctor/patients/${patientId}/journey/`, { method: "PATCH", body: { stage: value } });
+    setSaved(true);
+  };
+  return (
+    <section className="card">
+      <label htmlFor="journey">{t("journey.setStage")}</label>
+      <select id="journey" value={stage} onChange={(e) => void save(e.target.value)}>
+        <option value="" disabled>
+          —
+        </option>
+        {["screening", "followup", "diagnosis", "treatment"].map((s) => (
+          <option key={s} value={s}>
+            {t(`journey.${s}`)}
+          </option>
+        ))}
+      </select>
+      {saved && <span className="ok small"> {t("profile.saved")}</span>}
+    </section>
+  );
+}
+
 export default function MammogramDetail() {
   const { t } = useTranslation();
   const { id } = useParams();
@@ -123,6 +151,7 @@ export default function MammogramDetail() {
         </div>
       </section>
       <ReportForm m={m} onSaved={() => void load()} />
+      <JourneyControl patientId={m.patient.id} />
     </>
   );
 }

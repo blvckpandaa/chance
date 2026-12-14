@@ -40,8 +40,9 @@ class PatientProfileSerializer(serializers.ModelSerializer):
             "consent_given",
             "consent_at",
             "consent_version",
+            "journey_stage",
         ]
-        read_only_fields = ["consent_at", "consent_version"]
+        read_only_fields = ["consent_at", "consent_version", "journey_stage"]
 
     def get_age(self, obj):
         return obj.age_on(timezone.localdate())

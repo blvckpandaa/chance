@@ -37,6 +37,13 @@ def deliver(reminder: Reminder) -> str:
 
 
 @shared_task
+def check_dropouts(today: str | None = None) -> int:
+    from .journey import schedule_dropout_reminders
+
+    return schedule_dropout_reminders(date.fromisoformat(today) if today else None)
+
+
+@shared_task
 def send_due_reminders(today: str | None = None) -> int:
     """Daily: send every pending reminder whose day has come. Returns the number sent."""
     day = date.fromisoformat(today) if today else timezone.localdate()

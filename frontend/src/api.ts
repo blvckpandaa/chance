@@ -8,6 +8,7 @@ export interface PatientProfile {
   consent_given: boolean;
   consent_at: string | null;
   consent_version: string;
+  journey_stage?: "screening" | "followup" | "diagnosis" | "treatment";
 }
 
 export interface User {

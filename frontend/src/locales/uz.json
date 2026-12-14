@@ -23,6 +23,26 @@
   "home": {
     "cta": "Xavfni baholashdan oʻtish"
   },
+  "login": {
+    "title": "Kirish",
+    "phone": "Telefon raqami",
+    "phoneHint": "Kirish kodi bilan SMS yuboramiz",
+    "getCode": "Kodni olish",
+    "codeSent": "Kod {{phone}} raqamiga yuborildi",
+    "code": "SMS-kod",
+    "signIn": "Kirish",
+    "changePhone": "Boshqa raqam",
+    "badCode": "Kod notoʻgʻri yoki muddati oʻtgan"
+  },
+  "profile": {
+    "title": "Profil",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "birthDate": "Tugʻilgan sana",
+    "consent": "Xavfni baholash, eslatmalar va shifokor bilan bogʻlanish uchun shaxsiy va tibbiy maʼlumotlarimni qayta ishlashga roziman.",
+    "saved": "Saqlandi",
+    "fillFirst": "Xavfni baholashdan oʻtish uchun profilni toʻldiring va maʼlumotlarni qayta ishlashga rozilik bering."
+  },
   "pages": {
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   }

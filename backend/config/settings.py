@@ -41,7 +41,12 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "core",
+    "clinics",
+    "accounts",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
+FIELD_ENCRYPTION_KEY = env("FIELD_ENCRYPTION_KEY")
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

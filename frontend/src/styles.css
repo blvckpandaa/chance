@@ -72,6 +72,13 @@ th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line)
 .images { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .images img { width: 100%; border-radius: 8px; background: #000; }
 
+.narrow { max-width: 28rem; }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.small { font-size: 0.85rem; }
+.ok { color: var(--ok); }
+.linklike { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+form .btn { margin-top: 1rem; }
+
 @media (max-width: 600px) {
   .content { padding: 0.75rem; }
   h1 { font-size: 1.35rem; }

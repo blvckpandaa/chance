@@ -4,11 +4,14 @@ import { BrowserRouter } from "react-router-dom";
 import "./i18n";
 import "./styles.css";
 import App from "./App";
+import { AuthProvider } from "./auth";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

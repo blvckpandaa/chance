@@ -1,38 +1,52 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Route, Routes, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { homeFor } from "./api";
+import { RequireRole, useAuth } from "./auth";
 import { LANGS, setLang } from "./i18n";
-
-function Placeholder({ titleKey }: { titleKey: string }) {
-  const { t } = useTranslation();
-  return (
-    <section className="card">
-      <h1>{t(titleKey)}</h1>
-      <p className="muted">{t("pages.placeholder")}</p>
-    </section>
-  );
-}
+import Login from "./pages/Login";
+import PatientHome from "./pages/PatientHome";
+import StaffHome from "./pages/StaffHome";
 
 function Home() {
   const { t } = useTranslation();
+  const { user } = useAuth();
   return (
     <section className="hero">
       <h1>{t("app.name")}</h1>
       <p>{t("app.tagline")}</p>
-      <Link className="btn" to="/login">
+      <Link className="btn" to={user ? homeFor(user.role) : "/login"}>
         {t("home.cta")}
       </Link>
     </section>
   );
 }
 
-export default function App() {
+function TopBar() {
   const { t, i18n } = useTranslation();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   return (
-    <div className="layout">
-      <header className="topbar">
-        <Link to="/" className="brand">
-          {t("app.name")}
-        </Link>
+    <header className="topbar">
+      <Link to="/" className="brand">
+        {t("app.name")}
+      </Link>
+      <nav className="nav">
+        {user ? (
+          <>
+            <Link to={homeFor(user.role)}>{t(`nav.${user.role === "clinic_admin" ? "clinic" : user.role === "superadmin" ? "admin" : user.role}`)}</Link>
+            <button
+              className="linklike"
+              onClick={() => {
+                logout();
+                navigate("/");
+              }}
+            >
+              {t("nav.logout")}
+            </button>
+          </>
+        ) : (
+          <Link to="/login">{t("nav.login")}</Link>
+        )}
         <div className="langs">
           {LANGS.map((l) => (
             <button
@@ -44,15 +58,52 @@ export default function App() {
             </button>
           ))}
         </div>
-      </header>
+      </nav>
+    </header>
+  );
+}
+
+export default function App() {
+  const { t } = useTranslation();
+  return (
+    <div className="layout">
+      <TopBar />
       <main className="content">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Placeholder titleKey="nav.login" />} />
-          <Route path="/patient" element={<Placeholder titleKey="nav.patient" />} />
-          <Route path="/doctor" element={<Placeholder titleKey="nav.doctor" />} />
-          <Route path="/clinic" element={<Placeholder titleKey="nav.clinic" />} />
-          <Route path="/admin" element={<Placeholder titleKey="nav.admin" />} />
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/patient/*"
+            element={
+              <RequireRole roles={["patient"]}>
+                <PatientHome />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/doctor/*"
+            element={
+              <RequireRole roles={["doctor"]}>
+                <StaffHome titleKey="nav.doctor" />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/clinic/*"
+            element={
+              <RequireRole roles={["clinic_admin", "superadmin"]}>
+                <StaffHome titleKey="nav.clinic" />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/admin/*"
+            element={
+              <RequireRole roles={["superadmin"]}>
+                <StaffHome titleKey="nav.admin" />
+              </RequireRole>
+            }
+          />
         </Routes>
       </main>
       <footer className="footer muted">{t("app.disclaimer")}</footer>

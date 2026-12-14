@@ -219,6 +219,36 @@
       "cancel": "Bekor qilish"
     }
   },
+  "clinic": {
+    "stats": "Statistika",
+    "examinations": "Mammografiyalar",
+    "patientsExamined": "Tekshirilgan bemorlar: {{n}}",
+    "highRiskShare": "Yuqori xavf ulushi",
+    "ofAssessed": "Baholashdan oʻtgan {{n}} nafardan",
+    "followupDone": "Qoʻshimcha tekshiruvni yakunlaganlar",
+    "followupOf": "Yoʻllanganlarning {{total}} nafaridan {{done}} nafari",
+    "aiAgreement": "Shifokor AI bilan rozi boʻlgan",
+    "reports": "Xulosalar: {{n}}",
+    "levels": "Xavf darajalari",
+    "doctors": "Shifokorlar",
+    "addDoctor": "Shifokor qoʻshish",
+    "fullName": "F.I.Sh.",
+    "add": "Qoʻshish",
+    "active": "ishlamoqda",
+    "inactive": "oʻchirilgan",
+    "deactivate": "Oʻchirish",
+    "activate": "Yoqish"
+  },
+  "admin": {
+    "allClinics": "Barcha klinikalar",
+    "doctorsCount": "shifokorlar: {{n}}",
+    "appointAdmin": "Klinika administratorini tayinlash",
+    "adminAdded": "Administrator tayinlandi.",
+    "newClinic": "Yangi klinika",
+    "clinicName": "Nomi",
+    "city": "Shahar",
+    "create": "Yaratish"
+  },
   "pages": {
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   }

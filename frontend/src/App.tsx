@@ -6,7 +6,7 @@ import { LANGS, setLang } from "./i18n";
 import DoctorHome from "./pages/doctor/DoctorHome";
 import Login from "./pages/Login";
 import PatientHome from "./pages/PatientHome";
-import StaffHome from "./pages/StaffHome";
+import ClinicHome, { AdminHome } from "./pages/clinic/ClinicHome";
 
 function Home() {
   const { t } = useTranslation();
@@ -92,8 +92,8 @@ export default function App() {
           <Route
             path="/clinic/*"
             element={
-              <RequireRole roles={["clinic_admin", "superadmin"]}>
-                <StaffHome titleKey="nav.clinic" />
+              <RequireRole roles={["clinic_admin"]}>
+                <ClinicHome />
               </RequireRole>
             }
           />
@@ -101,7 +101,7 @@ export default function App() {
             path="/admin/*"
             element={
               <RequireRole roles={["superadmin"]}>
-                <StaffHome titleKey="nav.admin" />
+                <AdminHome />
               </RequireRole>
             }
           />

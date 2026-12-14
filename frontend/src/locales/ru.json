@@ -219,6 +219,36 @@
       "cancel": "Отменить"
     }
   },
+  "clinic": {
+    "stats": "Статистика",
+    "examinations": "Маммографий",
+    "patientsExamined": "Пациенток обследовано: {{n}}",
+    "highRiskShare": "Доля высокого риска",
+    "ofAssessed": "Из {{n}} прошедших оценку",
+    "followupDone": "Завершили дообследование",
+    "followupOf": "{{done}} из {{total}} направленных",
+    "aiAgreement": "Врач согласился с AI",
+    "reports": "Заключений: {{n}}",
+    "levels": "Уровни риска",
+    "doctors": "Врачи",
+    "addDoctor": "Добавить врача",
+    "fullName": "ФИО",
+    "add": "Добавить",
+    "active": "работает",
+    "inactive": "отключён",
+    "deactivate": "Отключить",
+    "activate": "Включить"
+  },
+  "admin": {
+    "allClinics": "Все клиники",
+    "doctorsCount": "врачей: {{n}}",
+    "appointAdmin": "Назначить администратора клиники",
+    "adminAdded": "Администратор назначен.",
+    "newClinic": "Новая клиника",
+    "clinicName": "Название",
+    "city": "Город",
+    "create": "Создать"
+  },
   "pages": {
     "placeholder": "Раздел в разработке"
   }

@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../api";
 import AuthImage from "../../components/AuthImage";
+import Icon from "../../components/Icon";
+import { fmtNumeric } from "../../format";
+import { StatusBadge } from "./StatusBadge";
 import type { Mammogram, Report } from "./types";
 
 const BIRADS = [0, 1, 2, 3, 4, 5, 6];
@@ -15,11 +18,13 @@ function ReportForm({ m, onSaved }: { m: Mammogram; onSaved: () => void }) {
   const [text, setText] = useState(m.report?.text ?? "");
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
     setSaved(false);
+    setBusy(true);
     try {
       await api<Report>(`/doctor/mammograms/${m.id}/report/`, {
         method: "POST",
@@ -29,40 +34,47 @@ function ReportForm({ m, onSaved }: { m: Mammogram; onSaved: () => void }) {
       onSaved();
     } catch (err) {
       setError(errorText(err, t("common.error")));
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
-    <form className="card" onSubmit={submit}>
+    <form className="stall" onSubmit={submit}>
       <h2>{t("doctor.report")}</h2>
       {hasHint && (
-        <fieldset className="choice">
-          <legend>{t("doctor.agree")}</legend>
-          <label className="check inline">
+        <fieldset className="agree">
+          <legend className="label">{t("doctor.agree")}</legend>
+          <label className="tile">
             <input type="radio" name="agree" checked={agrees === true} onChange={() => setAgrees(true)} />
             <span>{t("doctor.agreeYes")}</span>
           </label>
-          <label className="check inline">
+          <label className="tile">
             <input type="radio" name="agree" checked={agrees === false} onChange={() => setAgrees(false)} />
             <span>{t("doctor.agreeNo")}</span>
           </label>
         </fieldset>
       )}
-      <label htmlFor="birads">BI-RADS</label>
-      <select id="birads" value={birads} onChange={(e) => setBirads(Number(e.target.value))}>
+      <fieldset className="birads-list">
+        <legend className="label">BI-RADS</legend>
         {BIRADS.map((b) => (
-          <option key={b} value={b}>
-            {t(`birads.${b}`)}
-          </option>
+          <label key={b}>
+            <input type="radio" name="birads" checked={birads === b} onChange={() => setBirads(b)} />
+            <span>{t(`birads.${b}`)}</span>
+          </label>
         ))}
-      </select>
-      <label htmlFor="report_text">{t("doctor.conclusion")}</label>
-      <textarea id="report_text" rows={5} value={text} onChange={(e) => setText(e.target.value)} required />
-      <button className="btn" disabled={hasHint && agrees === null}>
-        {t("doctor.saveReport")}
-      </button>
-      {saved && <span className="ok"> {t("profile.saved")}</span>}
-      {error && <p className="error">{error}</p>}
+      </fieldset>
+      <div className="field" style={{ marginTop: "1rem" }}>
+        <label htmlFor="report_text">{t("doctor.conclusion")}</label>
+        <textarea id="report_text" rows={5} value={text} onChange={(e) => setText(e.target.value)} required />
+      </div>
+      <div className="form-actions">
+        <button className="btn" disabled={busy || (hasHint && agrees === null)}>
+          {t("doctor.saveReport")}
+        </button>
+        {saved && <span className="ok">{t("profile.saved")}</span>}
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
     </form>
   );
 }
@@ -78,7 +90,7 @@ function JourneyControl({ patientId, initial }: { patientId: number; initial?: s
     setSaved(true);
   };
   return (
-    <section className="card">
+    <div className="field">
       <label htmlFor="journey">{t("journey.setStage")}</label>
       <select id="journey" value={stage} onChange={(e) => void save(e.target.value)}>
         <option value="" disabled>
@@ -90,8 +102,8 @@ function JourneyControl({ patientId, initial }: { patientId: number; initial?: s
           </option>
         ))}
       </select>
-      {saved && <span className="ok small"> {t("profile.saved")}</span>}
-    </section>
+      {saved && <span className="ok small">{t("profile.saved")}</span>}
+    </div>
   );
 }
 
@@ -112,50 +124,76 @@ export default function MammogramDetail() {
     return () => clearTimeout(timer);
   }, [m, load]);
 
-  if (!m) return <p>{t("common.loading")}</p>;
+  if (!m) return <p className="stall empty">{t("common.loading")}</p>;
   const ai = m.ai_result;
 
   return (
     <>
-      <section className="card">
-        <h2>
-          {m.patient.full_name || m.patient.phone} · {m.laterality}-{m.view} ·{" "}
-          {new Date(m.study_date).toLocaleDateString()}
-        </h2>
-        <div className="images">
-          <figure>
-            <AuthImage path={`/doctor/mammograms/${m.id}/image/`} alt={t("doctor.original")} />
-            <figcaption>{t("doctor.original")}</figcaption>
-          </figure>
-          {ai?.status === "done" && (
+      <p style={{ marginBottom: "1rem" }}>
+        <Link to="/doctor" className="state">
+          <Icon name="back" />
+          {t("doctor.studies")}
+        </Link>
+      </p>
+      <div className="s-cols">
+        <section className="viewer">
+          <div className="viewer-head">
+            <h1>{m.patient.full_name || m.patient.phone}</h1>
+            <span>
+              {m.laterality === "L" ? t("doctor.left") : t("doctor.right")} · {m.view} · {fmtNumeric(m.study_date)}
+            </span>
+          </div>
+          <div className="images">
             <figure>
-              <AuthImage path={`/doctor/mammograms/${m.id}/overlay/`} alt={t("doctor.heatmap")} />
-              <figcaption>{t("doctor.heatmap")}</figcaption>
+              <AuthImage path={`/doctor/mammograms/${m.id}/image/`} alt={t("doctor.original")} />
+              <figcaption>{t("doctor.original")}</figcaption>
             </figure>
-          )}
+            {ai?.status === "done" && (
+              <figure>
+                <AuthImage path={`/doctor/mammograms/${m.id}/overlay/`} alt={t("doctor.heatmap")} />
+                <figcaption>{t("doctor.heatmap")}</figcaption>
+              </figure>
+            )}
+          </div>
+          <div className="ai">
+            <b>{t("doctor.aiHint")}</b>
+            {ai?.status === "done" && (
+              <div>
+                <span className="prob">{Math.round((ai.probability ?? 0) * 100)}%</span>{" "}
+                <span className={ai.label === "suspicious" ? "suspicious" : "normal"}>
+                  {t(`doctor.ai.${ai.label}`)}
+                </span>{" "}
+                <span className="muted small">({ai.model_version})</span>
+              </div>
+            )}
+            {(ai?.status === "pending" || m.status === "analyzing") && <span>{t("doctor.aiPending")}</span>}
+            {(ai?.status === "unavailable" || ai?.status === "error") && <span>{t("doctor.aiUnavailable")}</span>}
+            <p className="muted small">{t("doctor.aiDisclaimer")}</p>
+          </div>
+        </section>
+        <div className="s-grid">
+          <section className="stall">
+            <div className="stall-head" style={{ marginBottom: "0.75rem" }}>
+              <h2>{t("doctor.patient")}</h2>
+              <StatusBadge m={m} />
+            </div>
+            <p>
+              <b>{m.patient.full_name || "—"}</b>
+            </p>
+            <p className="muted small">
+              {m.patient.phone} · {t("profile.birthDate")}: {fmtNumeric(m.patient.birth_date)}
+            </p>
+            <div style={{ marginTop: "1rem" }}>
+              <JourneyControl
+                key={`${m.patient.id}-${m.patient.journey_stage}`}
+                patientId={m.patient.id}
+                initial={m.patient.journey_stage}
+              />
+            </div>
+          </section>
+          <ReportForm m={m} onSaved={() => void load()} />
         </div>
-        <div className="ai-box">
-          <strong>{t("doctor.aiHint")}: </strong>
-          {ai?.status === "done" && (
-            <>
-              {Math.round((ai.probability ?? 0) * 100)}% ·{" "}
-              <span className={ai.label === "suspicious" ? "error" : "ok"}>
-                {t(`doctor.ai.${ai.label}`)}
-              </span>{" "}
-              <span className="muted small">({ai.model_version})</span>
-            </>
-          )}
-          {(ai?.status === "pending" || m.status === "analyzing") && t("doctor.aiPending")}
-          {(ai?.status === "unavailable" || ai?.status === "error") && t("doctor.aiUnavailable")}
-          <p className="muted small">{t("doctor.aiDisclaimer")}</p>
-        </div>
-      </section>
-      <ReportForm m={m} onSaved={() => void load()} />
-      <JourneyControl
-        key={`${m.patient.id}-${m.patient.journey_stage}`}
-        patientId={m.patient.id}
-        initial={m.patient.journey_stage}
-      />
+      </div>
     </>
   );
 }

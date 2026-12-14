@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../api";
 import { useAuth } from "../../auth";
+import StaffShell, { PageHead } from "../../components/StaffShell";
 
 interface Stats {
   examinations: number;
@@ -37,6 +38,7 @@ interface ClinicRow {
 
 const pct = (v: number | null) => (v === null ? "—" : `${v}%`);
 const isoDaysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+const LEVELS = ["low", "medium", "high", "refer"] as const;
 
 export function StatsPanel({ clinicId }: { clinicId?: number }) {
   const { t } = useTranslation();
@@ -50,47 +52,82 @@ export function StatsPanel({ clinicId }: { clinicId?: number }) {
     api<Stats>(`/clinic/stats/?${q}`).then(setS, () => setS(null));
   }, [from, to, clinicId]);
 
+  const levelTotal = s ? LEVELS.reduce((sum, l) => sum + (s.risk_levels[l] ?? 0), 0) : 0;
+
   return (
-    <section className="card">
-      <h2>{t("clinic.stats")}</h2>
-      <div className="row tight">
-        <label htmlFor="st_from">{t("schedule.from")}</label>
-        <input id="st_from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-        <label htmlFor="st_to">{t("schedule.to")}</label>
-        <input id="st_to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
-      </div>
-      {s && (
-        <div className="grid stats">
-          <div>
-            <div className="stat">{s.examinations}</div>
-            <div className="muted">{t("clinic.examinations")}</div>
-            <div className="small muted">{t("clinic.patientsExamined", { n: s.patients_examined })}</div>
+    <section className="stall">
+      <div className="stall-head">
+        <h2>{t("clinic.stats")}</h2>
+        <div className="period">
+          <div className="field">
+            <label htmlFor="st_from" className="small">
+              {t("schedule.from")}
+            </label>
+            <input id="st_from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
           </div>
-          <div>
-            <div className="stat">{pct(s.high_risk_share)}</div>
-            <div className="muted">{t("clinic.highRiskShare")}</div>
-            <div className="small muted">{t("clinic.ofAssessed", { n: s.risk_assessed })}</div>
-          </div>
-          <div>
-            <div className="stat">{pct(s.followup_completed_share)}</div>
-            <div className="muted">{t("clinic.followupDone")}</div>
-            <div className="small muted">
-              {t("clinic.followupOf", { done: s.followup_completed, total: s.followup_referred })}
-            </div>
-          </div>
-          <div>
-            <div className="stat">{pct(s.ai_agreement_share)}</div>
-            <div className="muted">{t("clinic.aiAgreement")}</div>
-            <div className="small muted">{t("clinic.reports", { n: s.reports })}</div>
+          <div className="field">
+            <label htmlFor="st_to" className="small">
+              {t("schedule.to")}
+            </label>
+            <input id="st_to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
         </div>
-      )}
-      {s && (
-        <p className="small muted">
-          {t("clinic.levels")}: {(["low", "medium", "high", "refer"] as const)
-            .map((l) => `${t(`risk.level.${l}`)} — ${s.risk_levels[l]}`)
-            .join(" · ")}
-        </p>
+      </div>
+      {!s ? (
+        <p className="empty">{t("common.loading")}</p>
+      ) : (
+        <>
+          <div className="ledger">
+            <div>
+              <span className="figure">{s.examinations}</span>
+              <span className="what">
+                <b>{t("clinic.examinations")}</b>
+                <span>{t("clinic.patientsExamined", { n: s.patients_examined })}</span>
+              </span>
+            </div>
+            <div>
+              <span className="figure">{pct(s.high_risk_share)}</span>
+              <span className="what">
+                <b>{t("clinic.highRiskShare")}</b>
+                <span>{t("clinic.ofAssessed", { n: s.risk_assessed })}</span>
+              </span>
+            </div>
+            <div>
+              <span className="figure">{pct(s.followup_completed_share)}</span>
+              <span className="what">
+                <b>{t("clinic.followupDone")}</b>
+                <span>{t("clinic.followupOf", { done: s.followup_completed, total: s.followup_referred })}</span>
+              </span>
+            </div>
+            <div>
+              <span className="figure">{pct(s.ai_agreement_share)}</span>
+              <span className="what">
+                <b>{t("clinic.aiAgreement")}</b>
+                <span>{t("clinic.reports", { n: s.reports })}</span>
+              </span>
+            </div>
+          </div>
+          {levelTotal > 0 && (
+            <div style={{ marginTop: "1.25rem" }}>
+              <h3 style={{ marginBottom: "0.625rem" }}>{t("clinic.levels")}</h3>
+              <div className="spread" role="img" aria-label={t("clinic.levels")}>
+                {LEVELS.map((l) =>
+                  s.risk_levels[l] ? (
+                    <i key={l} className={l} style={{ width: `${(s.risk_levels[l] / levelTotal) * 100}%` }} />
+                  ) : null,
+                )}
+              </div>
+              <div className="spread-legend">
+                {LEVELS.map((l) => (
+                  <span key={l}>
+                    <i className={l} />
+                    {t(`risk.level.${l}`)} — {s.risk_levels[l] ?? 0}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </section>
   );
@@ -98,13 +135,16 @@ export function StatsPanel({ clinicId }: { clinicId?: number }) {
 
 function Doctors({ clinicId }: { clinicId?: number }) {
   const { t } = useTranslation();
-  const [items, setItems] = useState<DoctorRow[]>([]);
+  const [items, setItems] = useState<DoctorRow[] | null>(null);
   const [phone, setPhone] = useState("+998");
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const query = clinicId ? `?clinic=${clinicId}` : "";
 
-  const load = useCallback(() => api<DoctorRow[]>(`/clinic/doctors/${query}`).then(setItems), [query]);
+  const load = useCallback(
+    () => api<DoctorRow[]>(`/clinic/doctors/${query}`).then(setItems, () => setItems([])),
+    [query],
+  );
   useEffect(() => {
     void load();
   }, [load]);
@@ -131,41 +171,48 @@ function Doctors({ clinicId }: { clinicId?: number }) {
   };
 
   return (
-    <section className="card">
+    <section className="stall">
       <h2>{t("clinic.doctors")}</h2>
-      <div className="table-wrap">
-        <table>
-          <tbody>
-            {items.map((d) => (
-              <tr key={d.id}>
-                <td>{d.full_name}</td>
-                <td>{d.specialty}</td>
-                <td>{d.phone}</td>
-                <td>{d.is_active ? t("clinic.active") : t("clinic.inactive")}</td>
-                <td>
-                  <button className="linklike" onClick={() => toggle(d)}>
-                    {d.is_active ? t("clinic.deactivate") : t("clinic.activate")}
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <form onSubmit={add}>
-        <h2>{t("clinic.addDoctor")}</h2>
-        <div className="grid">
-          <div>
+      {items && items.length === 0 ? (
+        <p className="empty">{t("common.empty")}</p>
+      ) : (
+        <ul className="people">
+          {(items ?? []).map((d) => (
+            <li key={d.id}>
+              <div className="who">
+                <b>{d.full_name}</b>
+                <span>
+                  {d.phone}
+                  {d.specialty && ` · ${d.specialty}`}
+                </span>
+                <span className="state small">
+                  <span className={`mark ${d.is_active ? "done" : "struck"}`} aria-hidden="true" />
+                  {d.is_active ? t("clinic.active") : t("clinic.inactive")}
+                </span>
+              </div>
+              <button type="button" className={d.is_active ? "btn danger sm" : "btn ghost sm"} onClick={() => toggle(d)}>
+                {d.is_active ? t("clinic.deactivate") : t("clinic.activate")}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form onSubmit={add} style={{ marginTop: "1.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--line)" }}>
+        <h3>{t("clinic.addDoctor")}</h3>
+        <div className="fields" style={{ marginTop: "0.75rem" }}>
+          <div className="field">
             <label htmlFor="doc_name">{t("clinic.fullName")}</label>
             <input id="doc_name" value={name} onChange={(e) => setName(e.target.value)} required />
           </div>
-          <div>
+          <div className="field">
             <label htmlFor="doc_phone">{t("login.phone")}</label>
-            <input id="doc_phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <input id="doc_phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
           </div>
         </div>
-        <button className="btn">{t("clinic.add")}</button>
-        {error && <p className="error">{error}</p>}
+        <div className="form-actions">
+          <button className="btn">{t("clinic.add")}</button>
+        </div>
+        {error && <p className="error" role="alert">{error}</p>}
       </form>
     </section>
   );
@@ -175,14 +222,17 @@ export default function ClinicHome() {
   const { t } = useTranslation();
   const { user } = useAuth();
   return (
-    <>
-      <section className="card">
-        <h1>{t("nav.clinic")}</h1>
-        {user?.clinic_name && <p className="muted">{user.clinic_name}</p>}
-      </section>
-      <StatsPanel />
-      <Doctors />
-    </>
+    <StaffShell
+      home="/clinic"
+      subtitle={user?.clinic_name ?? t("nav.clinic")}
+      items={[{ to: "/clinic", label: t("clinic.overview"), icon: "chart", end: true }]}
+    >
+      <PageHead title={user?.clinic_name ?? t("nav.clinic")} lead={t("clinic.lead")} />
+      <div className="s-cols">
+        <StatsPanel />
+        <Doctors />
+      </div>
+    </StaffShell>
   );
 }
 
@@ -196,7 +246,7 @@ export function AdminHome() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  const load = useCallback(() => api<ClinicRow[]>("/admin/clinics/").then(setClinics), []);
+  const load = useCallback(() => api<ClinicRow[]>("/admin/clinics/").then(setClinics, () => setClinics([])), []);
   useEffect(() => {
     void load();
   }, [load]);
@@ -228,52 +278,77 @@ export function AdminHome() {
     }
   };
 
+  const current = clinics.find((c) => c.id === selected);
+
   return (
-    <>
-      <section className="card">
-        <h1>{t("nav.admin")}</h1>
-        <label htmlFor="adm_clinic">{t("appointments.clinic")}</label>
-        <select
-          id="adm_clinic"
-          value={selected ?? ""}
-          onChange={(e) => setSelected(e.target.value ? Number(e.target.value) : undefined)}
-        >
-          <option value="">{t("admin.allClinics")}</option>
-          {clinics.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name} ({t("admin.doctorsCount", { n: c.doctors_count })})
-            </option>
-          ))}
-        </select>
-      </section>
-      <StatsPanel clinicId={selected} />
-      {selected && <Doctors clinicId={selected} />}
-      {selected && (
-        <form className="card" onSubmit={appoint}>
-          <h2>{t("admin.appointAdmin")}</h2>
-          <label htmlFor="adm_phone">{t("login.phone")}</label>
-          <div className="row tight">
-            <input id="adm_phone" value={adminPhone} onChange={(e) => setAdminPhone(e.target.value)} />
-            <button className="btn">{t("clinic.add")}</button>
-          </div>
-          {message && <p className="ok">{message}</p>}
-        </form>
-      )}
-      <form className="card" onSubmit={create}>
-        <h2>{t("admin.newClinic")}</h2>
-        <div className="grid">
-          <div>
-            <label htmlFor="cl_name">{t("admin.clinicName")}</label>
-            <input id="cl_name" value={name} onChange={(e) => setName(e.target.value)} required />
-          </div>
-          <div>
-            <label htmlFor="cl_city">{t("admin.city")}</label>
-            <input id="cl_city" value={city} onChange={(e) => setCity(e.target.value)} />
-          </div>
+    <StaffShell
+      home="/admin"
+      subtitle={t("nav.admin")}
+      items={[{ to: "/admin", label: t("admin.clinics"), icon: "building", end: true }]}
+    >
+      <PageHead title={current?.name ?? t("admin.allClinics")} lead={current?.city || t("admin.lead")} />
+      {error && <p className="error" role="alert" style={{ marginBottom: "1rem" }}>{error}</p>}
+      <div className="s-cols side">
+        <div className="s-grid">
+          <section className="stall">
+            <h2>{t("admin.clinics")}</h2>
+            <ul className="clinic-list">
+              <li>
+                <button type="button" aria-pressed={selected === undefined} onClick={() => setSelected(undefined)}>
+                  {t("admin.allClinics")}
+                </button>
+              </li>
+              {clinics.map((c) => (
+                <li key={c.id}>
+                  <button type="button" aria-pressed={selected === c.id} onClick={() => setSelected(c.id)}>
+                    <span>
+                      {c.name}
+                      {c.city && (
+                        <>
+                          <br />
+                          <small>{c.city}</small>
+                        </>
+                      )}
+                    </span>
+                    <small>{t("admin.doctorsCount", { n: c.doctors_count })}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <form className="stall" onSubmit={create}>
+            <h2>{t("admin.newClinic")}</h2>
+            <div className="field">
+              <label htmlFor="cl_name">{t("admin.clinicName")}</label>
+              <input id="cl_name" value={name} onChange={(e) => setName(e.target.value)} required />
+            </div>
+            <div className="field">
+              <label htmlFor="cl_city">{t("admin.city")}</label>
+              <input id="cl_city" value={city} onChange={(e) => setCity(e.target.value)} />
+            </div>
+            <div className="form-actions">
+              <button className="btn">{t("admin.create")}</button>
+            </div>
+          </form>
         </div>
-        <button className="btn">{t("admin.create")}</button>
-      </form>
-      {error && <p className="error">{error}</p>}
-    </>
+        <div className="s-grid">
+          <StatsPanel clinicId={selected} />
+          {selected && <Doctors clinicId={selected} />}
+          {selected && (
+            <form className="stall" onSubmit={appoint}>
+              <h2>{t("admin.appointAdmin")}</h2>
+              <div className="inline-form">
+                <div className="field">
+                  <label htmlFor="adm_phone">{t("login.phone")}</label>
+                  <input id="adm_phone" type="tel" value={adminPhone} onChange={(e) => setAdminPhone(e.target.value)} />
+                </div>
+                <button className="btn">{t("clinic.add")}</button>
+              </div>
+              {message && <p className="ok" style={{ marginTop: "0.75rem" }}>{message}</p>}
+            </form>
+          )}
+        </div>
+      </div>
+    </StaffShell>
   );
 }

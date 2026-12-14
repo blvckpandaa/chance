@@ -1,0 +1,54 @@
+/** One stroke icon set for the whole product: 24px grid, 1.75 stroke, round joins. */
+const PATHS = {
+  home: ["M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"],
+  rings: [],
+  calendar: ["M4 6.5h16a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1z", "M8 3.5v5", "M16 3.5v5", "M3 11h18"],
+  user: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4.5 21a7.5 7.5 0 0 1 15 0"],
+  image: ["M4 3.5h16a.5.5 0 0 1 .5.5v16a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z", "M9 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z", "m20.5 15-5-5L4 20.5"],
+  flag: ["M5.5 21V3.5", "M5.5 4h12l-2.5 4.5 2.5 4.5h-12"],
+  users: ["M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z", "M2.5 20.5a6.5 6.5 0 0 1 13 0", "M16 4.6a3.5 3.5 0 0 1 0 6.8", "M18.5 14.6a6.5 6.5 0 0 1 3 5.9"],
+  upload: ["M12 15.5V4", "m7 8.5 5-5 5 5", "M4 15.5v3.5a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-3.5"],
+  clock: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7.5V12l3 2"],
+  chart: ["M4 20.5h16", "M6.5 17v-5", "M11.5 17V6.5", "M16.5 17v-8"],
+  doctor: ["M6.5 3.5v5a4 4 0 0 0 8 0v-5", "M10.5 12.5v2.5a5 5 0 0 0 10 0v-2", "M20.5 13a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5z"],
+  building: ["M5 21V4.5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V21", "M3 21h18", "M9 7.5h1.5", "M13.5 7.5H15", "M9 11.5h1.5", "M13.5 11.5H15", "M10 21v-4.5h4V21"],
+  logout: ["M14.5 4H18a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-3.5", "m9.5 16.5-4.5-4.5 4.5-4.5", "M5 12h10"],
+  chevron: ["m9.5 6 6 6-6 6"],
+  back: ["M19 12H5.5", "m11 6-6 6 6 6"],
+  plus: ["M12 5v14", "M5 12h14"],
+  minus: ["M5 12h14"],
+  check: ["m5 12.5 4.5 4.5L19 7.5"],
+  send: ["M20.5 3.5 10 14", "M20.5 3.5 14 20.5l-4-6.5-6.5-4z"],
+  doctorVisit: ["M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z", "M12 10.5v4", "M10 12.5h4"],
+  search: ["M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14z", "m20.5 20.5-4.5-4.5"],
+  file: ["M14 3.5H6.5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8z", "M14 3.5V8h4.5"],
+  question: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 3.8", "M12 17h.01"],
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export default function Icon({ name, className = "icon" }: { name: IconName; className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {name === "rings" ? (
+        <>
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="12" cy="12" r="4.5" />
+          <circle cx="12" cy="12" r="0.75" fill="currentColor" />
+        </>
+      ) : (
+        PATHS[name].map((d) => <path key={d} d={d} />)
+      )}
+    </svg>
+  );
+}

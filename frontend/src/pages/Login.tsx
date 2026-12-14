@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, errorText, homeFor, type User } from "../api";
 import { useAuth } from "../auth";
+import { LangSwitch, Wordmark } from "../components/Brand";
 
 interface VerifyResponse {
   access: string;
@@ -55,49 +56,75 @@ export default function Login() {
   };
 
   return (
-    <section className="card narrow">
-      <h1>{t("login.title")}</h1>
-      {step === "phone" ? (
-        <form onSubmit={requestCode}>
-          <label htmlFor="phone">{t("login.phone")}</label>
-          <input
-            id="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            required
-          />
-          <p className="muted small">{t("login.phoneHint")}</p>
-          <button className="btn" disabled={busy}>
-            {t("login.getCode")}
-          </button>
-        </form>
-      ) : (
-        <form onSubmit={verify}>
-          <p>{t("login.codeSent", { phone })}</p>
-          <label htmlFor="code">{t("login.code")}</label>
-          <input
-            id="code"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            required
-          />
-          <div className="row">
-            <button className="btn" disabled={busy || code.length !== 6}>
-              {t("login.signIn")}
-            </button>
-            <button type="button" className="btn secondary" onClick={() => setStep("phone")}>
-              {t("login.changePhone")}
-            </button>
+    <div className="auth">
+      <header className="dome">
+        <div className="dome-inner">
+          <div className="dome-bar">
+            <Wordmark />
+            <LangSwitch />
           </div>
-        </form>
-      )}
-      {error && <p className="error">{error}</p>}
-    </section>
+        </div>
+      </header>
+      <section className="stall auth-card">
+        <h1>{t("login.title")}</h1>
+        {step === "phone" ? (
+          <>
+            <p className="muted">{t("login.lead")}</p>
+            <form onSubmit={requestCode}>
+              <div className="field">
+                <label htmlFor="phone">{t("login.phone")}</label>
+                <input
+                  id="phone"
+                  className="phone-input"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                />
+              </div>
+              <button className="btn" disabled={busy}>
+                {busy ? t("common.loading") : t("login.getCode")}
+              </button>
+            </form>
+          </>
+        ) : (
+          <>
+            <p className="muted">{t("login.codeSent", { phone })}</p>
+            <form onSubmit={verify}>
+              <div className="field">
+                <label htmlFor="code">{t("login.code")}</label>
+                <input
+                  id="code"
+                  className="code-input"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                  autoFocus
+                  required
+                />
+              </div>
+              <button className="btn" disabled={busy || code.length !== 6}>
+                {t("login.signIn")}
+              </button>
+              <div className="form-actions">
+                <button type="button" className="linklike" onClick={() => setStep("phone")}>
+                  {t("login.changePhone")}
+                </button>
+              </div>
+            </form>
+          </>
+        )}
+        {error && (
+          <p className="error" role="alert" style={{ marginTop: "1rem" }}>
+            {error}
+          </p>
+        )}
+      </section>
+      <footer className="page-foot">{t("app.disclaimer")}</footer>
+    </div>
   );
 }

@@ -27,7 +27,8 @@ beforeEach(() => {
 
 test("home page renders in Russian by default and links to login", () => {
   renderAt(<App />);
-  expect(screen.getAllByText("Скрининг груди").length).toBeGreaterThan(0);
+  expect(screen.getByRole("link", { name: "chance" })).toBeInTheDocument();
+  expect(screen.getByText("Узнайте свой риск рака груди и не пропустите маммографию")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Пройти оценку риска" })).toHaveAttribute(
     "href",
     "/login",

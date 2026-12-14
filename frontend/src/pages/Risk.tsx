@@ -1,7 +1,10 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../api";
+import Dial from "../components/Dial";
+import Icon from "../components/Icon";
+import { fmtDate } from "../format";
 
 export interface Assessment {
   id: number;
@@ -19,13 +22,37 @@ export interface Assessment {
 
 type YNU = "yes" | "no" | "unknown";
 
-function NumberOrUnknown({
+function Choice<T extends string>({
+  name,
+  value,
+  options,
+  onChange,
+}: {
+  name: string;
+  value: T | null;
+  options: { value: T; label: string }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="tiles" role="radiogroup">
+      {options.map((o) => (
+        <label key={o.value} className="tile">
+          <input type="radio" name={name} checked={value === o.value} onChange={() => onChange(o.value)} />
+          <span>{o.label}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+function NumberPick({
   id,
-  label,
   value,
   onChange,
   min,
   max,
+  allowUnknown = true,
+  label,
 }: {
   id: string;
   label: string;
@@ -33,84 +60,161 @@ function NumberOrUnknown({
   onChange: (v: number | null) => void;
   min: number;
   max: number;
+  allowUnknown?: boolean;
 }) {
   const { t } = useTranslation();
   const unknown = value === null;
+  const set = (v: number) => onChange(Math.min(max, Math.max(min, v)));
   return (
     <div>
-      <label htmlFor={id}>{label}</label>
-      <div className="row tight">
+      <div className="stepper">
+        <button
+          type="button"
+          aria-label={t("quiz.less")}
+          disabled={unknown || value <= min}
+          onClick={() => set((value ?? min) - 1)}
+        >
+          <Icon name="minus" />
+        </button>
         <input
           id={id}
+          aria-label={label}
           type="number"
+          inputMode="numeric"
           min={min}
           max={max}
           disabled={unknown}
           value={unknown ? "" : value}
           onChange={(e) => onChange(e.target.value === "" ? min : Number(e.target.value))}
-          required={!unknown}
         />
-        <label className="check inline">
-          <input
-            type="checkbox"
-            checked={unknown}
-            onChange={(e) => onChange(e.target.checked ? null : min)}
-          />
+        <button
+          type="button"
+          aria-label={t("quiz.more")}
+          disabled={unknown || value >= max}
+          onClick={() => set((value ?? min) + 1)}
+        >
+          <Icon name="plus" />
+        </button>
+      </div>
+      {allowUnknown && (
+        <label className="check">
+          <input type="checkbox" checked={unknown} onChange={(e) => onChange(e.target.checked ? null : min)} />
           <span>{t("risk.dontKnow")}</span>
         </label>
-      </div>
+      )}
     </div>
   );
 }
 
-function Choice<T extends string>({
-  name,
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  name: string;
-  label: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (v: T) => void;
-}) {
-  return (
-    <fieldset className="choice">
-      <legend>{label}</legend>
-      {options.map((o) => (
-        <label key={o.value} className="check inline">
-          <input
-            type="radio"
-            name={name}
-            checked={value === o.value}
-            onChange={() => onChange(o.value)}
-          />
-          <span>{o.label}</span>
-        </label>
-      ))}
-    </fieldset>
-  );
+interface Step {
+  key: string;
+  question: string;
+  answered: boolean;
+  body: ReactNode;
 }
 
 export function Questionnaire() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [hadCancer, setHadCancer] = useState<"yes" | "no">("no");
-  const [brca, setBrca] = useState<YNU>("no");
+  const [hadCancer, setHadCancer] = useState<"yes" | "no" | null>(null);
+  const [brca, setBrca] = useState<YNU | null>(null);
   const [menarche, setMenarche] = useState<number | null>(13);
-  const [firstBirth, setFirstBirth] = useState<"age" | "none" | "unknown">("age");
-  const [ageFirstBirth, setAgeFirstBirth] = useState(24);
+  const [firstBirth, setFirstBirth] = useState<"age" | "none" | "unknown" | null>(null);
+  const [ageFirstBirth, setAgeFirstBirth] = useState<number | null>(24);
   const [relatives, setRelatives] = useState<number | null>(0);
   const [biopsies, setBiopsies] = useState<number | null>(0);
-  const [hyperplasia, setHyperplasia] = useState<YNU>("unknown");
+  const [hyperplasia, setHyperplasia] = useState<YNU | null>(null);
+  const [index, setIndex] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const ynu = (["yes", "no", "unknown"] as const).map((v) => ({ value: v, label: t(`risk.${v}`) }));
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  // Known cancer history or a BRCA mutation is outside the model: no reason to ask further.
+  const outsideModel = hadCancer === "yes" || brca === "yes";
+
+  const all: Step[] = [
+    {
+      key: "history",
+      question: t("risk.q.history"),
+      answered: hadCancer !== null,
+      body: (
+        <Choice
+          name="had_cancer"
+          value={hadCancer}
+          options={[
+            { value: "yes", label: t("risk.yes") },
+            { value: "no", label: t("risk.no") },
+          ]}
+          onChange={setHadCancer}
+        />
+      ),
+    },
+    {
+      key: "brca",
+      question: t("risk.q.brca"),
+      answered: brca !== null,
+      body: <Choice name="brca" value={brca} options={ynu} onChange={setBrca} />,
+    },
+    {
+      key: "menarche",
+      question: t("risk.q.menarche"),
+      answered: true,
+      body: <NumberPick id="menarche" label={t("risk.q.menarche")} value={menarche} onChange={setMenarche} min={7} max={20} />,
+    },
+    {
+      key: "firstBirth",
+      question: t("risk.q.firstBirth"),
+      answered: firstBirth !== null && (firstBirth !== "age" || ageFirstBirth !== null),
+      body: (
+        <>
+          <Choice
+            name="first_birth"
+            value={firstBirth}
+            options={[
+              { value: "age", label: t("risk.firstBirthAge") },
+              { value: "none", label: t("risk.noBirths") },
+              { value: "unknown", label: t("risk.dontKnow") },
+            ]}
+            onChange={setFirstBirth}
+          />
+          {firstBirth === "age" && (
+            <div className="field" style={{ marginTop: "1.25rem" }}>
+              <label htmlFor="afb">{t("risk.q.firstBirthAge")}</label>
+              <NumberPick id="afb" label={t("risk.q.firstBirthAge")} value={ageFirstBirth} onChange={setAgeFirstBirth} min={10} max={60} allowUnknown={false} />
+            </div>
+          )}
+        </>
+      ),
+    },
+    {
+      key: "relatives",
+      question: t("risk.q.relatives"),
+      answered: true,
+      body: <NumberPick id="relatives" label={t("risk.q.relatives")} value={relatives} onChange={setRelatives} min={0} max={10} />,
+    },
+    {
+      key: "biopsies",
+      question: t("risk.q.biopsies"),
+      answered: true,
+      body: <NumberPick id="biopsies" label={t("risk.q.biopsies")} value={biopsies} onChange={setBiopsies} min={0} max={20} />,
+    },
+    {
+      key: "hyperplasia",
+      question: t("risk.q.hyperplasia"),
+      answered: hyperplasia !== null,
+      body: <Choice name="hyperplasia" value={hyperplasia} options={ynu} onChange={setHyperplasia} />,
+    },
+  ];
+  const steps = all.filter((s) => {
+    if (outsideModel) return s.key === "history" || (s.key === "brca" && hadCancer !== "yes");
+    if (s.key === "hyperplasia") return Boolean(biopsies);
+    return true;
+  });
+  const at = Math.min(index, steps.length - 1);
+  const step = steps[at];
+  const last = at === steps.length - 1;
+
+  const submit = async () => {
     setBusy(true);
     setError("");
     try {
@@ -118,13 +222,13 @@ export function Questionnaire() {
         method: "POST",
         body: {
           had_breast_cancer: hadCancer === "yes",
-          brca,
+          brca: brca ?? "unknown",
           age_menarche: menarche,
-          first_birth: firstBirth,
+          first_birth: firstBirth ?? "unknown",
           age_first_birth: firstBirth === "age" ? ageFirstBirth : null,
           relatives,
           biopsies,
-          hyperplasia: biopsies ? hyperplasia : "unknown",
+          hyperplasia: biopsies ? (hyperplasia ?? "unknown") : "unknown",
         },
       });
       navigate(`/patient/risk/${res.id}`);
@@ -136,122 +240,118 @@ export function Questionnaire() {
   };
 
   return (
-    <form className="card" onSubmit={submit}>
-      <h1>{t("risk.title")}</h1>
-      <p className="muted">{t("risk.intro")}</p>
-      <Choice
-        name="had_cancer"
-        label={`1. ${t("risk.q.history")}`}
-        value={hadCancer}
-        options={[
-          { value: "yes", label: t("risk.yes") },
-          { value: "no", label: t("risk.no") },
-        ]}
-        onChange={setHadCancer}
-      />
-      <Choice name="brca" label={`2. ${t("risk.q.brca")}`} value={brca} options={ynu} onChange={setBrca} />
-      <NumberOrUnknown
-        id="menarche"
-        label={`3. ${t("risk.q.menarche")}`}
-        value={menarche}
-        onChange={setMenarche}
-        min={7}
-        max={20}
-      />
-      <Choice
-        name="first_birth"
-        label={`4. ${t("risk.q.firstBirth")}`}
-        value={firstBirth}
-        options={[
-          { value: "age", label: t("risk.firstBirthAge") },
-          { value: "none", label: t("risk.noBirths") },
-          { value: "unknown", label: t("risk.dontKnow") },
-        ]}
-        onChange={setFirstBirth}
-      />
-      {firstBirth === "age" && (
-        <>
-          <label htmlFor="afb">{t("risk.q.firstBirthAge")}</label>
-          <input
-            id="afb"
-            type="number"
-            min={10}
-            max={60}
-            value={ageFirstBirth}
-            onChange={(e) => setAgeFirstBirth(Number(e.target.value))}
-            required
-          />
-        </>
+    <form
+      className="stall quiz"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!step.answered) return;
+        if (last) void submit();
+        else setIndex(at + 1);
+      }}
+    >
+      <div className="quiz-progress" aria-hidden="true">
+        {steps.map((s, i) => (
+          <span key={s.key} className={i < at ? "done" : i === at ? "now" : ""} />
+        ))}
+      </div>
+      <p className="quiz-count">{t("quiz.step", { n: at + 1, total: steps.length })}</p>
+      {at === 0 && <p className="muted small" style={{ marginTop: "0.25rem" }}>{t("risk.intro")}</p>}
+      <fieldset className="tiles" key={step.key}>
+        <legend>
+          <h2>{step.question}</h2>
+        </legend>
+        {step.body}
+      </fieldset>
+      {last && <p className="hint" style={{ marginTop: "1rem" }}>{t("risk.ageFromProfile")}</p>}
+      <div className="quiz-nav">
+        {at > 0 ? (
+          <button type="button" className="btn ghost" onClick={() => setIndex(at - 1)}>
+            <Icon name="back" />
+            {t("quiz.back")}
+          </button>
+        ) : (
+          <Link className="btn ghost" to="/patient/risk">
+            <Icon name="back" />
+            {t("quiz.back")}
+          </Link>
+        )}
+        <button className="btn" disabled={busy || !step.answered}>
+          {last ? (busy ? t("common.loading") : t("risk.calculate")) : t("quiz.next")}
+        </button>
+      </div>
+      {error && (
+        <p className="error" role="alert" style={{ marginTop: "1rem" }}>
+          {error}
+        </p>
       )}
-      <NumberOrUnknown
-        id="relatives"
-        label={`5. ${t("risk.q.relatives")}`}
-        value={relatives}
-        onChange={setRelatives}
-        min={0}
-        max={10}
-      />
-      <NumberOrUnknown
-        id="biopsies"
-        label={`6. ${t("risk.q.biopsies")}`}
-        value={biopsies}
-        onChange={setBiopsies}
-        min={0}
-        max={20}
-      />
-      {Boolean(biopsies) && (
-        <Choice
-          name="hyperplasia"
-          label={`7. ${t("risk.q.hyperplasia")}`}
-          value={hyperplasia}
-          options={ynu}
-          onChange={setHyperplasia}
-        />
-      )}
-      <p className="muted small">{t("risk.ageFromProfile")}</p>
-      <button className="btn" disabled={busy}>
-        {t("risk.calculate")}
-      </button>
-      {error && <p className="error">{error}</p>}
     </form>
+  );
+}
+
+export function Legend({ a }: { a: Assessment }) {
+  const { t } = useTranslation();
+  return (
+    <div className="legend">
+      <div>
+        <i className={a.level} />
+        {t("dial.you", { value: a.five_year_risk })}
+      </div>
+      <div>
+        <i className="avg" />
+        {t("dial.avg", { value: a.avg_five_year_risk })}
+      </div>
+    </div>
   );
 }
 
 export function ResultView({ a }: { a: Assessment }) {
   const { t } = useTranslation();
+  const numeric = a.level !== "refer" && a.five_year_risk !== null;
   return (
-    <section className="card">
-      <p className="muted small">{new Date(a.created_at).toLocaleDateString()}</p>
-      <h1>
-        {t("risk.yourLevel")}: <span className={`badge ${a.level}`}>{t(`risk.level.${a.level}`)}</span>
-      </h1>
-      {a.level === "refer" ? (
-        <p>{t(`risk.refer.${a.refer_reason}`)}</p>
-      ) : (
-        <>
-          <div className="grid stats">
+    <>
+      <section className="stall">
+        <div className="risk-top">
+          <Dial
+            level={a.level}
+            value={a.five_year_risk}
+            average={a.avg_five_year_risk}
+            label={numeric ? `${t("risk.fiveYear")}: ${a.five_year_risk}%` : t(`risk.level.${a.level}`)}
+          />
+          <div className="what">
+            <span className="small muted">{fmtDate(a.created_at)}</span>
+            <span className={`chip ${a.level}`}>{t(`risk.level.${a.level}`)}</span>
+            {numeric && (
+              <>
+                <span className="label">{t("risk.fiveYear")}</span>
+                <Legend a={a} />
+              </>
+            )}
+          </div>
+        </div>
+        <p className="explain">
+          {numeric
+            ? t(`risk.explain.${a.level}`, { five: a.five_year_risk, per: Math.round((a.five_year_risk ?? 0) * 10) })
+            : t(`risk.refer.${a.refer_reason}`)}
+        </p>
+        {numeric && (
+          <div className="figures">
             <div>
-              <div className="stat">{a.five_year_risk}%</div>
-              <div className="muted">{t("risk.fiveYear")}</div>
-              <div className="small muted">
-                {t("risk.average", { value: a.avg_five_year_risk })}
-              </div>
-            </div>
-            <div>
-              <div className="stat">{a.lifetime_risk}%</div>
-              <div className="muted">{t("risk.lifetime")}</div>
-              <div className="small muted">
-                {t("risk.average", { value: a.avg_lifetime_risk })}
-              </div>
+              <div className="figure">{a.lifetime_risk}%</div>
+              <div className="label">{t("risk.lifetime")}</div>
+              <div className="avg">{t("risk.average", { value: a.avg_lifetime_risk })}</div>
             </div>
           </div>
-          <p>{t(`risk.explain.${a.level}`, { five: a.five_year_risk, per: Math.round((a.five_year_risk ?? 0) * 10) })}</p>
-        </>
-      )}
-      <h2>{t("risk.recommendationTitle")}</h2>
-      <p>{t(`risk.rec.${a.recommendation}`)}</p>
-      <p className="muted small">{t("risk.modelNote")}</p>
-    </section>
+        )}
+      </section>
+      <section className="next">
+        <h2>{t("risk.recommendationTitle")}</h2>
+        <p>{t(`risk.rec.${a.recommendation}`)}</p>
+        <Link className="btn ink" to="/patient/visits">
+          {t("next.book")}
+        </Link>
+      </section>
+      <p className="note">{t("risk.modelNote")}</p>
+    </>
   );
 }
 
@@ -263,61 +363,39 @@ export function ResultPage() {
   useEffect(() => {
     api<Assessment>(`/risk/assessments/${id}/`).then(setA, () => setError(t("common.error")));
   }, [id, t]);
-  if (error) return <p className="error">{error}</p>;
-  if (!a) return <p>{t("common.loading")}</p>;
+  if (error) return <p className="stall error">{error}</p>;
+  if (!a) return <p className="stall empty">{t("common.loading")}</p>;
   return (
-    <>
+    <div className="stack">
       <ResultView a={a} />
-      <Link to="/patient">{t("risk.back")}</Link>
-    </>
+      <Link className="btn ghost" to="/patient/risk">
+        <Icon name="back" />
+        {t("risk.back")}
+      </Link>
+    </div>
   );
 }
 
-export function History() {
+export function History({ items }: { items: Assessment[] }) {
   const { t } = useTranslation();
-  const [items, setItems] = useState<Assessment[] | null>(null);
-  useEffect(() => {
-    api<{ results: Assessment[] }>("/risk/assessments/").then(
-      (d) => setItems(d.results),
-      () => setItems([]),
-    );
-  }, []);
-  if (!items) return null;
+  if (items.length === 0) return <p className="empty">{t("common.empty")}</p>;
   return (
-    <section className="card">
-      <h2>{t("risk.history")}</h2>
-      {items.length === 0 ? (
-        <p className="muted">{t("common.empty")}</p>
-      ) : (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>{t("risk.date")}</th>
-                <th>{t("risk.levelCol")}</th>
-                <th>{t("risk.fiveYear")}</th>
-                <th>{t("risk.lifetime")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((a) => (
-                <tr key={a.id}>
-                  <td>
-                    <Link to={`/patient/risk/${a.id}`}>
-                      {new Date(a.created_at).toLocaleDateString()}
-                    </Link>
-                  </td>
-                  <td>
-                    <span className={`badge ${a.level}`}>{t(`risk.level.${a.level}`)}</span>
-                  </td>
-                  <td>{a.five_year_risk ?? "—"}{a.five_year_risk !== null && "%"}</td>
-                  <td>{a.lifetime_risk ?? "—"}{a.lifetime_risk !== null && "%"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
+    <ul className="history">
+      {items.map((a) => (
+        <li key={a.id}>
+          <Link to={`/patient/risk/${a.id}`}>
+            <span>
+              <b>{fmtDate(a.created_at)}</b>
+              <br />
+              <span className="small muted">
+                {a.five_year_risk !== null ? `${t("risk.fiveYear")}: ${a.five_year_risk}%` : t("risk.noNumber")}
+              </span>
+            </span>
+            <span className={`chip ${a.level}`}>{t(`risk.level.${a.level}`)}</span>
+            <Icon name="chevron" />
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

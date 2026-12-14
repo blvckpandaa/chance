@@ -13,11 +13,13 @@ export default function ProfileForm({ onSaved }: { onSaved?: () => void }) {
   const [consent, setConsent] = useState(p?.consent_given ?? false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
     setSaved(false);
+    setBusy(true);
     try {
       await api<PatientProfile>("/me/profile/", {
         method: "PATCH",
@@ -33,38 +35,39 @@ export default function ProfileForm({ onSaved }: { onSaved?: () => void }) {
       onSaved?.();
     } catch (err) {
       setError(errorText(err, t("common.error")));
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
-    <form className="card" onSubmit={submit}>
-      <h2>{t("profile.title")}</h2>
-      <div className="grid">
-        <div>
+    <form className="stall" onSubmit={submit}>
+      <h2>{t("profile.about")}</h2>
+      <div className="fields">
+        <div className="field">
           <label htmlFor="first_name">{t("profile.firstName")}</label>
-          <input id="first_name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+          <input id="first_name" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
         </div>
-        <div>
+        <div className="field">
           <label htmlFor="last_name">{t("profile.lastName")}</label>
-          <input id="last_name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+          <input id="last_name" autoComplete="family-name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
         </div>
-        <div>
+        <div className="field">
           <label htmlFor="birth_date">{t("profile.birthDate")}</label>
-          <input
-            id="birth_date"
-            type="date"
-            value={birthDate}
-            onChange={(e) => setBirthDate(e.target.value)}
-          />
+          <input id="birth_date" type="date" autoComplete="bday" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
         </div>
       </div>
-      <label className="check">
+      <label className="check" style={{ marginTop: "1.25rem" }}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>{t("profile.consent")}</span>
       </label>
-      <button className="btn">{t("common.save")}</button>
-      {saved && <span className="ok"> {t("profile.saved")}</span>}
-      {error && <p className="error">{error}</p>}
+      <div className="form-actions">
+        <button className="btn" disabled={busy}>
+          {t("common.save")}
+        </button>
+        {saved && <span className="ok">{t("profile.saved")}</span>}
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
     </form>
   );
 }

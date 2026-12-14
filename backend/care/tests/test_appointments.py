@@ -76,6 +76,10 @@ def test_slots_booking_confirmation_and_reminder(doctor_user, patient_user, clin
                     format="json").status_code == 400  # fmt: skip
 
     assert doc.post(f"/api/doctor/appointments/{slot}/confirm/").status_code == 200
+    # the doctor's schedule names the patient, not only her phone
+    PatientProfile.objects.filter(user=patient_user).update(first_name="Малика")
+    mine = next(a for a in doc.get("/api/doctor/slots/").json() if a["id"] == slot)
+    assert mine["patient_name"] == "Малика" and mine["patient_phone"] == patient_user.phone
     reminder = Reminder.objects.get(kind="appointment")
     assert reminder.scheduled_for == max(timezone.localdate(), tomorrow() - timedelta(days=1))
     with mock.patch("care.tasks.send_sms") as sms:

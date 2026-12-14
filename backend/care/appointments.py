@@ -27,14 +27,20 @@ class AppointmentSerializer(serializers.ModelSerializer):
     clinic_address = serializers.CharField(source="clinic.address", read_only=True)
     doctor_name = serializers.SerializerMethodField()
     patient_phone = serializers.CharField(source="patient.phone", default=None, read_only=True)
+    patient_name = serializers.SerializerMethodField()
 
     class Meta:
         model = Appointment
         fields = ["id", "clinic", "clinic_name", "clinic_address", "doctor_name", "starts_at",
-                  "duration_minutes", "status", "reason", "patient_phone"]  # fmt: skip
+                  "duration_minutes", "status", "reason", "patient_phone",
+                  "patient_name"]  # fmt: skip
 
     def get_doctor_name(self, obj):
         profile = getattr(obj.doctor, "doctor_profile", None)
+        return profile.full_name if profile else ""
+
+    def get_patient_name(self, obj):
+        profile = getattr(obj.patient, "patient_profile", None) if obj.patient_id else None
         return profile.full_name if profile else ""
 
 

@@ -1,17 +1,22 @@
 {
   "app": {
-    "name": "Koʻkrak skriningi",
+    "name": "chance",
     "tagline": "Koʻkrak saratoni xavfingizni biling va mammografiyani oʻtkazib yubormang",
     "disclaimer": "Platforma tashxis qoʻymaydi. Yakuniy xulosani har doim shifokor beradi."
   },
   "nav": {
-    "home": "Bosh sahifa",
+    "home": "Asosiy",
     "login": "Kirish",
     "logout": "Chiqish",
     "patient": "Mening kabinetim",
     "doctor": "Shifokor kabineti",
     "clinic": "Klinika kabineti",
-    "admin": "Boshqaruv"
+    "admin": "Boshqaruv",
+    "risk": "Xavfim",
+    "visits": "Qabul",
+    "profile": "Profil",
+    "riskTitle": "Mening xavfim",
+    "visitsTitle": "Shifokor qabuli"
   },
   "common": {
     "loading": "Yuklanmoqda…",
@@ -32,7 +37,8 @@
     "code": "SMS-kod",
     "signIn": "Kirish",
     "changePhone": "Boshqa raqam",
-    "badCode": "Kod notoʻgʻri yoki muddati oʻtgan"
+    "badCode": "Kod notoʻgʻri yoki muddati oʻtgan",
+    "lead": "Parolsiz: SMS orqali kod yuboramiz."
   },
   "profile": {
     "title": "Profil",
@@ -41,11 +47,12 @@
     "birthDate": "Tugʻilgan sana",
     "consent": "Xavfni baholash, eslatmalar va shifokor bilan bogʻlanish uchun shaxsiy va tibbiy maʼlumotlarimni qayta ishlashga roziman.",
     "saved": "Saqlandi",
-    "fillFirst": "Xavfni baholashdan oʻtish uchun profilni toʻldiring va maʼlumotlarni qayta ishlashga rozilik bering."
+    "fillFirst": "Xavfni baholashdan oʻtish uchun profilni toʻldiring va maʼlumotlarni qayta ishlashga rozilik bering.",
+    "about": "Siz haqingizda"
   },
   "risk": {
     "title": "Koʻkrak saratoni xavfini baholash",
-    "intro": "8 ta savol, taxminan 3 daqiqa. Javobini bilmasangiz, «Bilmayman» ni belgilang.",
+    "intro": "Javobini bilmasangiz, «Bilmayman» ni belgilang.",
     "yes": "Ha",
     "no": "Yoʻq",
     "unknown": "Bilmayman",
@@ -98,7 +105,11 @@
     "history": "Baholashlar tarixi",
     "date": "Sana",
     "levelCol": "Daraja",
-    "back": "← Kabinetga"
+    "back": "Mening xavfim",
+    "pageLead": "Gail modeli boʻyicha moʻljal. Yakuniy qarorni har doim shifokor qabul qiladi.",
+    "resultTitle": "Baholash natijasi",
+    "again": "Qayta oʻtish",
+    "noNumber": "raqamsiz, shifokor maslahati kerak"
   },
   "screening": {
     "title": "Mammografiya jadvali",
@@ -154,7 +165,15 @@
     "agreeYes": "Qoʻshilaman",
     "agreeNo": "Qoʻshilmayman",
     "conclusion": "Xulosa matni",
-    "saveReport": "Xulosani saqlash"
+    "saveReport": "Xulosani saqlash",
+    "studiesLead": "Xulosa kutilmoqda: {{n}}",
+    "waiting": "Xulosa kutilmoqda",
+    "allStudies": "Barcha suratlar",
+    "nothingWaiting": "Barcha suratlar tavsiflangan. Yangilari yuklangandan keyin shu yerda chiqadi.",
+    "reportDate": "Xulosa sanasi",
+    "attachHint": "Bemor bu raqam bilan saytga bir marta kirgan boʻlishi kerak.",
+    "uploadLead": "Yuklangandan keyin surat roʻyxatda chiqadi, AI maslahati oʻzi keladi.",
+    "fileHint": "DICOM, PNG yoki JPG. Faylni tanlash uchun bosing."
   },
   "birads": {
     "0": "0 — qoʻshimcha vizualizatsiya kerak",
@@ -179,7 +198,10 @@
       "4": "Tekshirish kerak boʻlgan oʻzgarishlar bor. Shifokor biopsiyani tavsiya qiladi.",
       "5": "Zudlik bilan tekshirish kerak boʻlgan oʻzgarishlar bor. Shifokor biopsiyani tavsiya qiladi.",
       "6": "Tashxis tasdiqlangan. Shifokor siz bilan davolashni muhokama qiladi."
-    }
+    },
+    "last": "Oxirgi natija",
+    "all": "Barcha natijalar",
+    "none": "Bu yerda suratlaringiz boʻyicha shifokor xulosalari chiqadi."
   },
   "appointments": {
     "title": "Shifokor qabuliga yozilish",
@@ -194,7 +216,10 @@
       "completed": "qabul boʻlib oʻtdi",
       "no_show": "kelmadi",
       "cancelled": "bekor qilingan"
-    }
+    },
+    "day": "Kun",
+    "time": "Vaqt",
+    "confirm": "Yozilish"
   },
   "journey": {
     "title": "Sizning yoʻlingiz",
@@ -217,7 +242,10 @@
       "complete": "Qabul boʻlib oʻtdi",
       "no_show": "Kelmadi",
       "cancel": "Bekor qilish"
-    }
+    },
+    "lead": "Bemorlar boʻsh vaqtni koʻrib, oʻzlari yoziladi. Eslatma borishi uchun yozilishni tasdiqlang.",
+    "empty": "Hozircha boʻsh vaqt yoʻq. Qabul vaqtini yuqorida qoʻshing.",
+    "capacity": "{{total}} tadan {{busy}} tasi band"
   },
   "clinic": {
     "stats": "Statistika",
@@ -237,7 +265,9 @@
     "active": "ishlamoqda",
     "inactive": "oʻchirilgan",
     "deactivate": "Oʻchirish",
-    "activate": "Yoqish"
+    "activate": "Yoqish",
+    "overview": "Umumiy koʻrinish",
+    "lead": "Tanlangan davrdagi tekshiruvlar, xavf va qoʻshimcha tekshiruv."
   },
   "admin": {
     "allClinics": "Barcha klinikalar",
@@ -247,9 +277,73 @@
     "newClinic": "Yangi klinika",
     "clinicName": "Nomi",
     "city": "Shahar",
-    "create": "Yaratish"
+    "create": "Yaratish",
+    "clinics": "Klinikalar",
+    "lead": "Barcha klinikalar boʻyicha jamlanma. Shifokorlarni boshqarish uchun klinikani tanlang."
   },
   "pages": {
     "placeholder": "Boʻlim ishlab chiqilmoqda"
+  },
+  "landing": {
+    "lead": "Qisqa soʻrovnoma xavfingizni yoshingizdagi oʻrtacha koʻrsatkich bilan yonma-yon koʻrsatadi. Mammografiyani eslatamiz va shifokorga yozilishga yordam beramiz.",
+    "staff": "Shifokorlar va klinikalar uchun kirish",
+    "answer": {
+      "title": "7 ta savolga javob bering",
+      "text": "Taxminan 3 daqiqa, telefon yoki kompyuterdan. Javobni bilmasangiz, shuni belgilang."
+    },
+    "learn": {
+      "title": "Xavfingizni biling",
+      "text": "Xavfingizni yoshingizdagi ayollar oʻrtachasi bilan yonma-yon koʻrasiz va keyin nima qilishni bilasiz."
+    },
+    "remind": {
+      "title": "Mammografiyani oʻtkazib yubormang",
+      "text": "Telegram yoki SMS orqali eslatamiz. Surat natijasini shifokor tushuntiradi."
+    }
+  },
+  "patient": {
+    "hello": "Assalomu alaykum, {{name}}"
+  },
+  "next": {
+    "book": "Shifokorga yozilish",
+    "profile": {
+      "title": "Profilni toʻldiring",
+      "action": "Profilni toʻldirish"
+    },
+    "risk": {
+      "title": "Xavfingizni biling",
+      "text": "7 ta savol, taxminan 3 daqiqa. Javoblarni faqat siz va shifokoringiz koʻradi."
+    },
+    "followup": {
+      "title": "Shifokor qoʻshimcha tekshiruvni tavsiya qiladi",
+      "text": "Vaqtni yoʻqotmaslik uchun qabulga yoziling."
+    },
+    "visit": {
+      "title": "Siz qabulga yozilgansiz",
+      "action": "Yozilish haqida batafsil"
+    },
+    "refer": {
+      "title": "Shifokorga yoziling"
+    },
+    "due": {
+      "title": "Navbatdagi mammografiya",
+      "text": "Shu kuni eslatma yuboramiz."
+    },
+    "wait": {
+      "title": "Mammografiya jadvali"
+    }
+  },
+  "dial": {
+    "title": "Xavfingiz",
+    "empty": "Bu yerda xavfingiz yoshingizdagi oʻrtacha koʻrsatkich bilan yonma-yon chiqadi.",
+    "you": "sizda {{value}}%",
+    "avg": "oʻrtacha {{value}}%",
+    "details": "Batafsil"
+  },
+  "quiz": {
+    "step": "{{total}} ta savoldan {{n}}-savol",
+    "next": "Keyingi",
+    "back": "Orqaga",
+    "less": "Kamroq",
+    "more": "Koʻproq"
   }
 }

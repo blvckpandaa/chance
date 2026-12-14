@@ -1,24 +1,160 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Link, NavLink, Route, Routes, useSearchParams } from "react-router-dom";
+import { Link, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../api";
 import { useAuth } from "../../auth";
+import Icon from "../../components/Icon";
+import StaffShell, { PageHead } from "../../components/StaffShell";
+import { fmtNumeric } from "../../format";
+import { biradsTone } from "../MyResults";
 import MammogramDetail from "./MammogramDetail";
 import Schedule from "./Schedule";
+import { StatusBadge, WAITING } from "./StatusBadge";
 import type { Followup, Mammogram, PatientBrief } from "./types";
 
-const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString() : "—");
+const who = (p: PatientBrief) => p.full_name || p.phone;
+
+function Studies() {
+  const { t } = useTranslation();
+  const [items, setItems] = useState<Mammogram[] | null>(null);
+  const [onlyWaiting, setOnlyWaiting] = useState(true);
+  useEffect(() => {
+    api<{ results: Mammogram[] }>("/doctor/mammograms/").then(
+      (d) => setItems(d.results),
+      () => setItems([]),
+    );
+  }, []);
+  const waiting = items?.filter((m) => WAITING.includes(m.status)) ?? [];
+  const shown = onlyWaiting ? waiting : (items ?? []);
+  return (
+    <>
+      <PageHead title={t("doctor.studies")} lead={t("doctor.studiesLead", { n: waiting.length })}>
+        <div className="segmented" role="group">
+          <button type="button" aria-pressed={onlyWaiting} onClick={() => setOnlyWaiting(true)}>
+            {t("doctor.waiting")}
+          </button>
+          <button type="button" aria-pressed={!onlyWaiting} onClick={() => setOnlyWaiting(false)}>
+            {t("doctor.allStudies")}
+          </button>
+        </div>
+      </PageHead>
+      <section className="stall">
+        {!items ? (
+          <p className="empty">{t("common.loading")}</p>
+        ) : shown.length === 0 ? (
+          <p className="empty">{onlyWaiting ? t("doctor.nothingWaiting") : t("common.empty")}</p>
+        ) : (
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{t("doctor.patient")}</th>
+                  <th>{t("doctor.studyDate")}</th>
+                  <th>{t("doctor.side")}</th>
+                  <th>{t("doctor.aiHint")}</th>
+                  <th>{t("doctor.statusCol")}</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((m) => (
+                  <tr key={m.id}>
+                    <td className="who">
+                      <Link className="stretch" to={`/doctor/mammograms/${m.id}`}>
+                        <b>{who(m.patient)}</b>
+                      </Link>
+                      {m.patient.full_name && <span>{m.patient.phone}</span>}
+                    </td>
+                    <td>{fmtNumeric(m.study_date)}</td>
+                    <td>
+                      {m.laterality === "L" ? t("doctor.left") : t("doctor.right")} · {m.view}
+                    </td>
+                    <td>
+                      {m.ai_result?.status === "done"
+                        ? `${Math.round((m.ai_result.probability ?? 0) * 100)}% · ${t(`doctor.ai.${m.ai_result.label}`)}`
+                        : "—"}
+                    </td>
+                    <td>
+                      <StatusBadge m={m} />
+                    </td>
+                    <td className="muted">
+                      <Icon name="chevron" />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
+
+function Followups() {
+  const { t } = useTranslation();
+  const [items, setItems] = useState<Followup[] | null>(null);
+  useEffect(() => {
+    api<Followup[]>("/doctor/followups/").then(setItems, () => setItems([]));
+  }, []);
+  return (
+    <>
+      <PageHead title={t("doctor.followups")} lead={t("doctor.followupsHint")} />
+      <section className="stall">
+        {!items ? (
+          <p className="empty">{t("common.loading")}</p>
+        ) : items.length === 0 ? (
+          <p className="empty">{t("common.empty")}</p>
+        ) : (
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>BI-RADS</th>
+                  <th>{t("doctor.patient")}</th>
+                  <th>{t("doctor.studyDate")}</th>
+                  <th>{t("doctor.reportDate")}</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((f) => (
+                  <tr key={f.mammogram_id}>
+                    <td>
+                      <span className={`birads ${biradsTone(f.birads)}`}>{f.birads}</span>
+                    </td>
+                    <td className="who">
+                      <Link className="stretch" to={`/doctor/mammograms/${f.mammogram_id}`}>
+                        <b>{who(f.patient)}</b>
+                      </Link>
+                      <span>{f.patient.phone}</span>
+                    </td>
+                    <td>{fmtNumeric(f.study_date)}</td>
+                    <td>{fmtNumeric(f.report_date)}</td>
+                    <td className="muted">
+                      <Icon name="chevron" />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
 
 function Patients() {
   const { t } = useTranslation();
-  const [items, setItems] = useState<PatientBrief[]>([]);
+  const [items, setItems] = useState<PatientBrief[] | null>(null);
   const [q, setQ] = useState("");
   const [phone, setPhone] = useState("+998");
   const [error, setError] = useState("");
 
   const load = useCallback(
     (query = "") =>
-      api<PatientBrief[]>(`/doctor/patients/?q=${encodeURIComponent(query)}`).then(setItems),
+      api<PatientBrief[]>(`/doctor/patients/?q=${encodeURIComponent(query)}`).then(setItems, () => setItems([])),
     [],
   );
   useEffect(() => {
@@ -39,53 +175,72 @@ function Patients() {
 
   return (
     <>
-      <form className="card" onSubmit={attach}>
-        <h2>{t("doctor.attachTitle")}</h2>
-        <label htmlFor="attach_phone">{t("login.phone")}</label>
-        <div className="row tight">
-          <input id="attach_phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
-          <button className="btn">{t("doctor.attach")}</button>
-        </div>
-        {error && <p className="error">{error}</p>}
-      </form>
-      <section className="card">
-        <h2>{t("doctor.patients")}</h2>
-        <input
-          placeholder={t("doctor.search")}
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            void load(e.target.value);
-          }}
-        />
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>{t("doctor.patient")}</th>
-                <th>{t("login.phone")}</th>
-                <th>{t("profile.birthDate")}</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((p) => (
-                <tr key={p.id}>
-                  <td>{p.full_name || "—"}</td>
-                  <td>{p.phone}</td>
-                  <td>{fmt(p.birth_date)}</td>
-                  <td>
-                    <Link to={`/doctor/upload?phone=${encodeURIComponent(p.phone)}`}>
-                      {t("doctor.upload")}
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {items.length === 0 && <p className="muted">{t("common.empty")}</p>}
-      </section>
+      <PageHead title={t("doctor.patients")} />
+      <div className="s-cols">
+        <section className="stall">
+          <div className="field">
+            <label htmlFor="search" className="sr-only">
+              {t("doctor.search")}
+            </label>
+            <input
+              id="search"
+              type="search"
+              placeholder={t("doctor.search")}
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                void load(e.target.value);
+              }}
+            />
+          </div>
+          {items && items.length === 0 ? (
+            <p className="empty">{t("common.empty")}</p>
+          ) : (
+            <div className="table-wrap" style={{ marginTop: "0.75rem" }}>
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>{t("doctor.patient")}</th>
+                    <th>{t("profile.birthDate")}</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {(items ?? []).map((p) => (
+                    <tr key={p.id}>
+                      <td className="who">
+                        <b>{p.full_name || "—"}</b>
+                        <span>{p.phone}</span>
+                      </td>
+                      <td>{fmtNumeric(p.birth_date)}</td>
+                      <td>
+                        <div className="actions">
+                          <Link className="btn ghost sm" to={`/doctor/upload?phone=${encodeURIComponent(p.phone)}`}>
+                            <Icon name="upload" />
+                            {t("doctor.upload")}
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+        <form className="stall" onSubmit={attach}>
+          <h2>{t("doctor.attachTitle")}</h2>
+          <div className="field">
+            <label htmlFor="attach_phone">{t("login.phone")}</label>
+            <input id="attach_phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <span className="hint">{t("doctor.attachHint")}</span>
+          </div>
+          <div className="form-actions">
+            <button className="btn">{t("doctor.attach")}</button>
+          </div>
+          {error && <p className="error" role="alert">{error}</p>}
+        </form>
+      </div>
     </>
   );
 }
@@ -123,168 +278,102 @@ function Upload() {
   };
 
   return (
-    <form className="card" onSubmit={submit}>
-      <h2>{t("doctor.uploadTitle")}</h2>
-      <div className="grid">
-        <div>
-          <label htmlFor="up_phone">{t("doctor.patientPhone")}</label>
-          <input id="up_phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+    <>
+      <PageHead title={t("doctor.uploadTitle")} lead={t("doctor.uploadLead")} />
+      <form className="stall" onSubmit={submit} style={{ maxWidth: "44rem" }}>
+        <div className="fields">
+          <div className="field">
+            <label htmlFor="up_phone">{t("doctor.patientPhone")}</label>
+            <input id="up_phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="up_date">{t("doctor.studyDate")}</label>
+            <input id="up_date" type="date" value={studyDate} onChange={(e) => setStudyDate(e.target.value)} />
+          </div>
         </div>
-        <div>
-          <label htmlFor="up_date">{t("doctor.studyDate")}</label>
-          <input id="up_date" type="date" value={studyDate} onChange={(e) => setStudyDate(e.target.value)} />
-        </div>
-        <div>
-          <label htmlFor="up_side">{t("doctor.side")}</label>
-          <select id="up_side" value={laterality} onChange={(e) => setLaterality(e.target.value)}>
-            <option value="L">{t("doctor.left")}</option>
-            <option value="R">{t("doctor.right")}</option>
-          </select>
-        </div>
-        <div>
-          <label htmlFor="up_view">{t("doctor.view")}</label>
-          <select id="up_view" value={view} onChange={(e) => setView(e.target.value)}>
-            <option value="CC">CC</option>
-            <option value="MLO">MLO</option>
-            <option value="OTHER">{t("doctor.otherView")}</option>
-          </select>
-        </div>
-      </div>
-      <label htmlFor="up_file">{t("doctor.file")}</label>
-      <input
-        id="up_file"
-        type="file"
-        accept=".dcm,.dicom,image/png,image/jpeg,application/dicom"
-        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-        required
-      />
-      <button className="btn" disabled={busy || !file}>
-        {busy ? t("common.loading") : t("doctor.upload")}
-      </button>
-      {error && <p className="error">{error}</p>}
-      {created && (
-        <p className="ok">
-          {t("doctor.uploaded")} <Link to={`/doctor/mammograms/${created.id}`}>{t("doctor.open")}</Link>
-        </p>
-      )}
-    </form>
-  );
-}
-
-export function StatusBadge({ m }: { m: Mammogram }) {
-  const { t } = useTranslation();
-  return <span className={`badge status-${m.status}`}>{t(`doctor.status.${m.status}`)}</span>;
-}
-
-function Studies() {
-  const { t } = useTranslation();
-  const [items, setItems] = useState<Mammogram[] | null>(null);
-  useEffect(() => {
-    api<{ results: Mammogram[] }>("/doctor/mammograms/").then((d) => setItems(d.results));
-  }, []);
-  if (!items) return <p>{t("common.loading")}</p>;
-  return (
-    <section className="card">
-      <h2>{t("doctor.studies")}</h2>
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>{t("doctor.studyDate")}</th>
-              <th>{t("doctor.patient")}</th>
-              <th>{t("doctor.side")}</th>
-              <th>{t("doctor.aiHint")}</th>
-              <th>{t("doctor.statusCol")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((m) => (
-              <tr key={m.id}>
-                <td>
-                  <Link to={`/doctor/mammograms/${m.id}`}>{fmt(m.study_date)}</Link>
-                </td>
-                <td>{m.patient.full_name || m.patient.phone}</td>
-                <td>
-                  {m.laterality}-{m.view}
-                </td>
-                <td>
-                  {m.ai_result?.status === "done"
-                    ? `${Math.round((m.ai_result.probability ?? 0) * 100)}% · ${t(`doctor.ai.${m.ai_result.label}`)}`
-                    : "—"}
-                </td>
-                <td>
-                  <StatusBadge m={m} />
-                </td>
-              </tr>
+        <div className="fields" style={{ marginTop: "1rem" }}>
+          <fieldset className="tiles row">
+            <legend className="label">{t("doctor.side")}</legend>
+            {(["L", "R"] as const).map((s) => (
+              <label key={s} className="tile">
+                <input type="radio" name="side" checked={laterality === s} onChange={() => setLaterality(s)} />
+                {s === "L" ? t("doctor.left") : t("doctor.right")}
+              </label>
             ))}
-          </tbody>
-        </table>
-      </div>
-      {items.length === 0 && <p className="muted">{t("common.empty")}</p>}
-    </section>
+          </fieldset>
+          <fieldset className="tiles row">
+            <legend className="label">{t("doctor.view")}</legend>
+            {(["CC", "MLO", "OTHER"] as const).map((v) => (
+              <label key={v} className="tile">
+                <input type="radio" name="view" checked={view === v} onChange={() => setView(v)} />
+                {v === "OTHER" ? t("doctor.otherView") : v}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <label className="file-drop" htmlFor="up_file" style={{ marginTop: "1.25rem" }}>
+          <Icon name="file" />
+          <b>{file ? file.name : t("doctor.file")}</b>
+          <span className="hint">{t("doctor.fileHint")}</span>
+          <input
+            id="up_file"
+            type="file"
+            accept=".dcm,.dicom,image/png,image/jpeg,application/dicom"
+            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            required
+          />
+        </label>
+        <div className="form-actions">
+          <button className="btn" disabled={busy || !file}>
+            <Icon name="upload" />
+            {busy ? t("common.loading") : t("doctor.upload")}
+          </button>
+        </div>
+        {error && <p className="error" role="alert">{error}</p>}
+        {created && (
+          <p className="note" style={{ marginTop: "1rem" }}>
+            <span className="ok">{t("doctor.uploaded")}</span>{" "}
+            <Link to={`/doctor/mammograms/${created.id}`}>{t("doctor.open")}</Link>
+          </p>
+        )}
+      </form>
+    </>
   );
 }
 
-function Followups() {
-  const { t } = useTranslation();
-  const [items, setItems] = useState<Followup[] | null>(null);
+function useCounts() {
+  const location = useLocation();
+  const [counts, setCounts] = useState({ waiting: 0, followups: 0 });
   useEffect(() => {
-    api<Followup[]>("/doctor/followups/").then(setItems);
-  }, []);
-  if (!items) return <p>{t("common.loading")}</p>;
-  return (
-    <section className="card">
-      <h2>{t("doctor.followups")}</h2>
-      <p className="muted small">{t("doctor.followupsHint")}</p>
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>{t("doctor.patient")}</th>
-              <th>{t("login.phone")}</th>
-              <th>BI-RADS</th>
-              <th>{t("doctor.studyDate")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((f) => (
-              <tr key={f.mammogram_id}>
-                <td>
-                  <Link to={`/doctor/mammograms/${f.mammogram_id}`}>
-                    {f.patient.full_name || "—"}
-                  </Link>
-                </td>
-                <td>{f.patient.phone}</td>
-                <td>
-                  <strong>{f.birads}</strong>
-                </td>
-                <td>{fmt(f.study_date)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {items.length === 0 && <p className="muted">{t("common.empty")}</p>}
-    </section>
-  );
+    Promise.all([
+      api<{ results: Mammogram[] }>("/doctor/mammograms/").catch(() => ({ results: [] as Mammogram[] })),
+      api<Followup[]>("/doctor/followups/").catch(() => [] as Followup[]),
+    ]).then(([m, f]) =>
+      setCounts({
+        waiting: (m.results ?? []).filter((x) => WAITING.includes(x.status)).length,
+        followups: Array.isArray(f) ? f.length : 0,
+      }),
+    );
+  }, [location.pathname]);
+  return counts;
 }
 
 export default function DoctorHome() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const counts = useCounts();
   return (
-    <>
-      <section className="card">
-        <h1>{t("nav.doctor")}</h1>
-        {user?.clinic_name && <p className="muted">{user.clinic_name}</p>}
-        <nav className="tabs">
-          <NavLink end to="/doctor">{t("doctor.studies")}</NavLink>
-          <NavLink to="/doctor/followups">{t("doctor.followups")}</NavLink>
-          <NavLink to="/doctor/patients">{t("doctor.patients")}</NavLink>
-          <NavLink to="/doctor/upload">{t("doctor.upload")}</NavLink>
-          <NavLink to="/doctor/schedule">{t("schedule.title")}</NavLink>
-        </nav>
-      </section>
+    <StaffShell
+      home="/doctor"
+      subtitle={user?.clinic_name ?? t("nav.doctor")}
+      cta={{ to: "/doctor/upload", label: t("doctor.upload"), icon: "upload" }}
+      items={[
+        { to: "/doctor", label: t("doctor.studies"), icon: "image", end: true, count: counts.waiting },
+        { to: "/doctor/followups", label: t("doctor.followups"), icon: "flag", count: counts.followups },
+        { to: "/doctor/patients", label: t("doctor.patients"), icon: "users" },
+        { to: "/doctor/schedule", label: t("schedule.title"), icon: "clock" },
+      ]}
+    >
       <Routes>
         <Route index element={<Studies />} />
         <Route path="followups" element={<Followups />} />
@@ -293,6 +382,6 @@ export default function DoctorHome() {
         <Route path="schedule" element={<Schedule />} />
         <Route path="mammograms/:id" element={<MammogramDetail />} />
       </Routes>
-    </>
+    </StaffShell>
   );
 }

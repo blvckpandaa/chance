@@ -20,10 +20,16 @@ beforeEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("patient picks a clinic, books a slot and sees the booking", async () => {
+test("patient picks a clinic, a time, confirms and sees the booking", async () => {
   let mine: unknown[] = [];
   const fetchMock = mockFetch((url, init) => {
-    if (url.endsWith("/clinics/")) return { body: [{ id: 1, name: "Клиника А", city: "", address: "" }] };
+    if (url.endsWith("/clinics/"))
+      return {
+        body: [
+          { id: 1, name: "Клиника А", city: "", address: "" },
+          { id: 2, name: "Клиника Б", city: "", address: "" },
+        ],
+      };
     if (url.includes("/slots/?clinic=1")) return { body: [slot] };
     if (url.endsWith("/me/appointments/") && init?.method === "POST") {
       mine = [{ ...slot, status: "booked" }];
@@ -33,8 +39,12 @@ test("patient picks a clinic, books a slot and sees the booking", async () => {
     return { body: {} };
   });
   renderAt(<AppointmentsCard />);
-  fireEvent.change(await screen.findByLabelText("Клиника"), { target: { value: "1" } });
+  await screen.findByRole("option", { name: "Клиника Б" });
+  fireEvent.change(screen.getByLabelText("Клиника"), { target: { value: "1" } });
+  // picking a time does not book yet: the patient confirms first
   fireEvent.click(await screen.findByText("Др. Юсупова"));
+  expect(fetchMock.mock.calls.some(([, i]) => i?.method === "POST")).toBe(false);
+  fireEvent.click(screen.getByRole("button", { name: "Записаться" }));
   expect(await screen.findByText("ждёт подтверждения клиники")).toBeInTheDocument();
   await waitFor(() =>
     expect(

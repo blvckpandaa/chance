@@ -51,7 +51,7 @@ test("doctor sees AI hint with disclaimer and must answer agree/disagree", async
   const save = screen.getByRole("button", { name: "Сохранить заключение" });
   expect(save).toBeDisabled();
   fireEvent.click(screen.getByLabelText("Не согласна / не согласен"));
-  fireEvent.change(screen.getByLabelText("BI-RADS"), { target: { value: "2" } });
+  fireEvent.click(screen.getByLabelText("2 — доброкачественные изменения"));
   fireEvent.change(screen.getByLabelText("Текст заключения"), {
     target: { value: "Кальцинаты доброкачественного вида" },
   });

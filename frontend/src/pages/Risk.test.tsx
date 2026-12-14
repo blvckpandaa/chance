@@ -1,5 +1,7 @@
-import { render, screen } from "@testing-library/react";
-import { ResultView, type Assessment } from "./Risk";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { Route, Routes } from "react-router-dom";
+import { mockFetch, renderAt } from "../testUtils";
+import { Questionnaire, ResultView, type Assessment } from "./Risk";
 
 const base: Assessment = {
   id: 1,
@@ -15,17 +17,23 @@ const base: Assessment = {
   interval_months: 12,
 };
 
+beforeEach(() => {
+  localStorage.clear();
+  vi.unstubAllGlobals();
+});
+
 test("shows numbers, level, plain-language explanation and recommendation", () => {
-  render(<ResultView a={base} />);
+  renderAt(<ResultView a={base} />);
   expect(screen.getByText("средний")).toBeInTheDocument();
   expect(screen.getByText("1.2%")).toBeInTheDocument();
   expect(screen.getByText("16.5%")).toBeInTheDocument();
+  expect(screen.getByText("в среднем 0.9%")).toBeInTheDocument();
   expect(screen.getByText(/примерно 12 женщин из 1000/)).toBeInTheDocument();
   expect(screen.getByText("Маммография каждый год.")).toBeInTheDocument();
 });
 
 test("refer result shows 'see a doctor' instead of a number", () => {
-  render(
+  renderAt(
     <ResultView
       a={{
         ...base,
@@ -40,4 +48,58 @@ test("refer result shows 'see a doctor' instead of a number", () => {
   expect(screen.getByText("нужна консультация врача")).toBeInTheDocument();
   expect(screen.queryByText(/%$/)).not.toBeInTheDocument();
   expect(screen.getByText(/Обратитесь к врачу-маммологу или генетику/)).toBeInTheDocument();
+});
+
+test("questionnaire goes one question at a time and sends the answers", async () => {
+  const fetchMock = mockFetch((url, init) => {
+    if (url.endsWith("/risk/assessments/") && init?.method === "POST") return { status: 201, body: { ...base, id: 9 } };
+    return { body: base };
+  });
+  renderAt(
+    <Routes>
+      <Route path="/patient/risk/new" element={<Questionnaire />} />
+      <Route path="/patient/risk/:id" element={<p>result page</p>} />
+    </Routes>,
+    "/patient/risk/new",
+  );
+  const next = () => screen.getByRole("button", { name: "Далее" });
+  expect(screen.getByText("Вопрос 1 из 6")).toBeInTheDocument();
+  expect(next()).toBeDisabled();
+  fireEvent.click(screen.getByLabelText("Нет"));
+  fireEvent.click(next());
+  fireEvent.click(screen.getByLabelText("Нет"));
+  fireEvent.click(next());
+  // menarche: number with a stepper
+  fireEvent.click(screen.getByRole("button", { name: "Больше" }));
+  fireEvent.click(next());
+  fireEvent.click(screen.getByLabelText("Родов не было"));
+  fireEvent.click(next());
+  fireEvent.click(next()); // relatives: 0
+  // one biopsy adds the hyperplasia question
+  fireEvent.click(screen.getByRole("button", { name: "Больше" }));
+  expect(screen.getByText("Вопрос 6 из 7")).toBeInTheDocument();
+  fireEvent.click(next());
+  fireEvent.click(screen.getByLabelText("Не знаю"));
+  fireEvent.click(screen.getByRole("button", { name: "Рассчитать риск" }));
+  expect(await screen.findByText("result page")).toBeInTheDocument();
+  await waitFor(() => {
+    const call = fetchMock.mock.calls.find(([, i]) => i?.method === "POST");
+    expect(JSON.parse(String(call![1]!.body))).toEqual({
+      had_breast_cancer: false,
+      brca: "no",
+      age_menarche: 14,
+      first_birth: "none",
+      age_first_birth: null,
+      relatives: 0,
+      biopsies: 1,
+      hyperplasia: "unknown",
+    });
+  });
+});
+
+test("known cancer history ends the questionnaire early", () => {
+  renderAt(<Questionnaire />);
+  fireEvent.click(screen.getByLabelText("Да"));
+  expect(screen.getByText("Вопрос 1 из 1")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Рассчитать риск" })).toBeEnabled();
 });

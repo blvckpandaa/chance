@@ -1,0 +1,30 @@
+# Staging: docker compose -f docker-compose.yml -f docker-compose.staging.yml --env-file .env.staging up -d --build
+# Секреты берутся только из .env.staging (не в git). Значения по умолчанию из dev здесь отключены.
+
+services:
+  backend:
+    environment:
+      DJANGO_ENV: staging
+      DJANGO_DEBUG: "0"
+      DEV_OTP_CODE: ""
+    ports: !reset []
+    restart: unless-stopped
+  worker:
+    environment:
+      DJANGO_ENV: staging
+      DJANGO_DEBUG: "0"
+    restart: unless-stopped
+  beat:
+    environment:
+      DJANGO_ENV: staging
+      DJANGO_DEBUG: "0"
+    restart: unless-stopped
+  ml:
+    ports: !reset []
+    restart: unless-stopped
+  frontend:
+    restart: unless-stopped
+  db:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped

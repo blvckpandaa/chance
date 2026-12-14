@@ -1,0 +1,29 @@
+{
+  "app": {
+    "name": "Koʻkrak skriningi",
+    "tagline": "Koʻkrak saratoni xavfingizni biling va mammografiyani oʻtkazib yubormang",
+    "disclaimer": "Platforma tashxis qoʻymaydi. Yakuniy xulosani har doim shifokor beradi."
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "login": "Kirish",
+    "logout": "Chiqish",
+    "patient": "Mening kabinetim",
+    "doctor": "Shifokor kabineti",
+    "clinic": "Klinika kabineti",
+    "admin": "Boshqaruv"
+  },
+  "common": {
+    "loading": "Yuklanmoqda…",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "error": "Xatolik yuz berdi. Qaytadan urinib koʻring.",
+    "empty": "Hozircha boʻsh"
+  },
+  "home": {
+    "cta": "Xavfni baholashdan oʻtish"
+  },
+  "pages": {
+    "placeholder": "Boʻlim ishlab chiqilmoqda"
+  }
+}

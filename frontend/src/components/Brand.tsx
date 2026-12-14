@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LANGS, setLang } from "../i18n";
+import { LANGS, setLang } from "../lib/i18n";
 
 export function Wordmark({ to = "/" }: { to?: string }) {
   return (

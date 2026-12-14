@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { api, errorText } from "../../api";
+import { api, errorText } from "../../lib/api";
 import { PageHead } from "../../components/StaffShell";
-import { dayKey, fmtDayHeading, fmtTime } from "../../format";
-import { StateMark, type Appointment } from "../Appointments";
+import { dayKey, fmtDayHeading, fmtTime } from "../../lib/format";
+import StateMark from "../../components/StateMark";
+import type { Appointment } from "../../lib/appointments";
 
 const ACTIONS: Record<string, string[]> = {
   free: ["cancel"],

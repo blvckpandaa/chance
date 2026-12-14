@@ -1,11 +1,11 @@
 import { Link, Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { homeFor } from "./api";
-import { RequireRole, useAuth } from "./auth";
+import { homeFor } from "./lib/api";
+import { RequireRole, useAuth } from "./lib/auth";
 import { LangSwitch, Wordmark } from "./components/Brand";
 import DoctorHome from "./pages/doctor/DoctorHome";
 import Login from "./pages/Login";
-import PatientHome from "./pages/PatientHome";
+import PatientHome from "./pages/patient/PatientHome";
 import ClinicHome, { AdminHome } from "./pages/clinic/ClinicHome";
 
 function Landing() {

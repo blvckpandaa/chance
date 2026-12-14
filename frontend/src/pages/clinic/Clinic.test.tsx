@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react";
-import { mockFetch, renderAt } from "../../testUtils";
+import { mockFetch, renderAt } from "../../test/utils";
 import { StatsPanel } from "./ClinicHome";
 
 beforeEach(() => vi.unstubAllGlobals());

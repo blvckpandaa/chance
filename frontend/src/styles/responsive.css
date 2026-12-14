@@ -1,0 +1,60 @@
+/* Breakpoints for every screen; keep this file last. */
+
+/* ---------- breakpoints ---------- */
+@media (min-width: 56.25rem) {
+  .tabbar {
+    position: static; display: flex; gap: 0.25rem; background: transparent; border: 0; padding: 0; backdrop-filter: none;
+  }
+  .tabbar a { flex-direction: row; min-height: 2.75rem; padding: 0.5rem 0.875rem; border-radius: 999px; font-size: 0.9375rem; color: var(--dome-ink); gap: 0.5rem; }
+  .tabbar a .icon { width: 1.25rem; height: 1.25rem; }
+  .tabbar a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+  .tabbar a.active { background: var(--stall); color: var(--dome); }
+  .p-main { padding-bottom: 3rem; }
+  .p-home { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .stall { padding: 1.5rem; }
+  .dial-card { --dial: 11rem; }
+  .risk-top { --dial: 11rem; gap: 2rem; }
+  .next { padding: 1.75rem 1.5rem 1.5rem; }
+  .next .btn { width: auto; }
+}
+@media (max-width: 56.24rem) {
+  .s-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .rail { position: relative; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.75rem 1rem 0.5rem; overflow: visible; }
+  .rail-brand p { display: none; }
+  .rail nav { order: 3; width: 100%; display: flex; overflow-x: auto; gap: 0.25rem; padding-bottom: 0.25rem; scrollbar-width: none; }
+  .rail nav a { flex: none; min-height: 2.75rem; }
+  .rail .rail-cta { order: 2; margin: 0 0 0 auto; min-height: 2.75rem; padding: 0.5rem 0.875rem; font-size: 0.875rem; }
+  .rail-foot { margin: 0; padding: 0; order: 1; display: flex; gap: 0.5rem; }
+  .rail-foot .who { display: none; }
+  .s-cols, .s-cols.side { grid-template-columns: 1fr; }
+  .s-main { padding-top: 1.25rem; }
+}
+@media (max-width: 40rem) {
+  /* a day's slots as stacked rows: time | who, then state and actions under the name */
+  .day-block .table, .day-block .table tbody, .day-block .table td { display: block; }
+  .day-block .table tr { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 0.75rem; row-gap: 0.375rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .day-block .table td { padding: 0; border: 0; width: auto !important; }
+  .day-block .table td:nth-child(n + 3) { grid-column: 2; }
+  .day-block .table-wrap { overflow: visible; }
+  .day-block .actions { justify-content: flex-start; flex-wrap: wrap; }
+}
+@media (max-width: 22rem) {
+  .dial-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .dial-card .what { justify-items: center; }
+  .dial-card .legend div { justify-content: center; }
+  .risk-top { grid-template-columns: 1fr; justify-items: center; }
+}
+@media (max-width: 30rem) {
+  .figures { grid-template-columns: 1fr; }
+  .quiz-nav { grid-template-columns: 1fr; }
+  .quiz-nav .btn.ghost { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.people { list-style: none; margin: 0; padding: 0; }
+.people li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.875rem 0; border-top: 1px solid var(--line); }
+.people li:first-child { border-top: 0; padding-top: 0; }
+.people .who { display: grid; gap: 0.125rem; min-width: 0; }
+.people .who > span:not(.state) { font-size: 0.875rem; color: var(--ink-2); }

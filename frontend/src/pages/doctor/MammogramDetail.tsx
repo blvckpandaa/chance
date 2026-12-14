@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { api, errorText } from "../../api";
+import { api, errorText } from "../../lib/api";
 import AuthImage from "../../components/AuthImage";
 import Icon from "../../components/Icon";
-import { fmtNumeric } from "../../format";
+import { fmtNumeric } from "../../lib/format";
 import { StatusBadge, WAITING } from "./StatusBadge";
 import type { Mammogram, Report } from "./types";
 

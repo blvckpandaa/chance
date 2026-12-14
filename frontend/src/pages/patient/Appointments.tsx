@@ -1,50 +1,16 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { api, errorText } from "../api";
-import { useAuth } from "../auth";
-import { dayKey, fmtDate, fmtDayHeading, fmtMonth, fmtTime, fmtWeekday, toDate } from "../format";
-
-export interface Appointment {
-  id: number;
-  clinic: number;
-  clinic_name: string;
-  clinic_address: string;
-  doctor_name: string;
-  starts_at: string;
-  duration_minutes: number;
-  status: string;
-  reason: string;
-  patient_phone: string | null;
-  patient_name?: string;
-}
-
-/** The patient's upcoming booking that still holds (booked or confirmed, in the future). */
-export const activeAppointment = (list: Appointment[]) =>
-  list.find((a) => ["booked", "confirmed"].includes(a.status) && new Date(a.starts_at) > new Date());
+import StateMark from "../../components/StateMark";
+import { api, errorText } from "../../lib/api";
+import type { Appointment } from "../../lib/appointments";
+import { useAuth } from "../../lib/auth";
+import { dayKey, fmtDate, fmtDayHeading, fmtMonth, fmtTime, fmtWeekday, toDate } from "../../lib/format";
 
 interface Clinic {
   id: number;
   name: string;
   city: string;
   address: string;
-}
-
-export const STATUS_MARK: Record<string, string> = {
-  free: "idle",
-  booked: "wait",
-  confirmed: "now",
-  completed: "done",
-  no_show: "urgent",
-  cancelled: "struck",
-};
-
-export function StateMark({ status, children }: { status: string; children: ReactNode }) {
-  return (
-    <span className="state">
-      <span className={`mark ${STATUS_MARK[status] ?? "idle"}`} aria-hidden="true" />
-      {children}
-    </span>
-  );
 }
 
 const JOURNEY = ["screening", "followup", "diagnosis", "treatment"] as const;

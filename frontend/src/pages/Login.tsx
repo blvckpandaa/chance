@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { api, errorText, homeFor, type User } from "../api";
-import { useAuth } from "../auth";
+import { api, errorText, homeFor, type User } from "../lib/api";
+import { useAuth } from "../lib/auth";
 import { LangSwitch, Wordmark } from "../components/Brand";
 
 interface VerifyResponse {

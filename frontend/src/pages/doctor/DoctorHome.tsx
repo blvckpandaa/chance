@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { api, errorText } from "../../api";
-import { useAuth } from "../../auth";
+import { api, errorText } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
 import Icon from "../../components/Icon";
 import StaffShell, { PageHead } from "../../components/StaffShell";
-import { fmtNumeric, toDate } from "../../format";
-import { biradsTone } from "../MyResults";
+import { fmtNumeric, toDate } from "../../lib/format";
+import { biradsTone } from "../../lib/birads";
 import MammogramDetail from "./MammogramDetail";
 import Schedule from "./Schedule";
 import { StatusBadge, WAITING } from "./StatusBadge";

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { api, errorText, type PatientProfile } from "../api";
-import { useAuth } from "../auth";
+import { api, errorText, type PatientProfile } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
 
 export default function ProfileForm({ onSaved }: { onSaved?: () => void }) {
   const { t } = useTranslation();

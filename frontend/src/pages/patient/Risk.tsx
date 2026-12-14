@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { api, errorText } from "../api";
-import Dial from "../components/Dial";
-import Icon from "../components/Icon";
-import { fmtDate, fmtDateTime, fmtPct, riskRatio } from "../format";
-import { activeAppointment, type Appointment } from "./Appointments";
+import { api, errorText } from "../../lib/api";
+import Dial from "../../components/Dial";
+import Icon from "../../components/Icon";
+import { fmtDate, fmtDateTime, fmtPct, riskRatio } from "../../lib/format";
+import { activeAppointment, type Appointment } from "../../lib/appointments";
 
 export interface Assessment {
   id: number;

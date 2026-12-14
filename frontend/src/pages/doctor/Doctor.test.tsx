@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { Route, Routes } from "react-router-dom";
-import { mockFetch, renderAt } from "../../testUtils";
+import { mockFetch, renderAt } from "../../test/utils";
 import MammogramDetail from "./MammogramDetail";
 
 const mammo = {

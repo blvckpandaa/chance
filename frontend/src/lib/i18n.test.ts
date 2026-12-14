@@ -1,5 +1,5 @@
-import ru from "./locales/ru.json";
-import uz from "./locales/uz.json";
+import ru from "../locales/ru.json";
+import uz from "../locales/uz.json";
 
 function keys(obj: object, prefix = ""): string[] {
   return Object.entries(obj).flatMap(([k, v]) =>

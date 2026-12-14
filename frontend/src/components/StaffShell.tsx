@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "../auth";
+import { useAuth } from "../lib/auth";
 import { LangSwitch, Wordmark } from "./Brand";
 import Icon, { type IconName } from "./Icon";
 

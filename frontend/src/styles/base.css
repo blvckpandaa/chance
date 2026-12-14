@@ -1,0 +1,71 @@
+/* chance — Chorsu dome world.
+   Dome teal owns the shell, white stalls hold the goods, produce colours only carry state. */
+@import "@fontsource-variable/golos-text";
+@import "@fontsource-variable/unbounded";
+
+:root {
+  --dome: #0f5e6e;
+  --dome-deep: #0a4855;
+  --dome-ink: #d9eff1;      /* secondary text on dome */
+  --glaze: #2aa3b3;         /* the average, links on dark */
+  --glaze-soft: #d3ecef;
+  --ground: #eef4f3;        /* limestone */
+  --stall: #ffffff;
+  --line: #d3e2e0;
+  --line-strong: #b5cbc8;
+  --ink: #1c2a2e;
+  --ink-2: #47585c;
+  --ink-3: #5f7073;
+
+  --pom: #c4314b;           /* high risk, urgent */
+  --pom-soft: #f9e3e7;
+  --apricot: #e8933a;       /* waiting, caution (fills) */
+  --apricot-ink: #8f4c0c;   /* caution as text */
+  --apricot-soft: #fcecd9;
+  --herb: #4f8a3c;          /* done, low */
+  --herb-ink: #3a6a2b;
+  --herb-soft: #e3f0dc;
+  --saffron: #f2c14e;       /* the next step */
+  --saffron-ink: #4d3a08;
+  --plum: #5b4a8a;          /* "see a doctor" */
+  --plum-soft: #ebe7f5;
+
+  --display: "Unbounded Variable", "Golos Text Variable", sans-serif;
+  --text: "Golos Text Variable", "Segoe UI", sans-serif;
+
+  --r-stall: 20px;
+  --r-ctl: 12px;
+  --lift: 0 1px 2px rgb(15 94 110 / 0.06), 0 10px 28px -16px rgb(15 94 110 / 0.28);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--text);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--dome);
+  caret-color: var(--dome);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; }
+::selection { background: var(--glaze-soft); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--glaze); outline-offset: 2px; border-radius: 6px; }
+img { max-width: 100%; display: block; }
+a { color: var(--dome); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1.0625rem; font-weight: 650; }
+p { margin: 0; }
+p + p { margin-top: 0.5rem; }
+table, .num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.875rem; }
+.error { color: var(--pom); font-weight: 500; }
+.ok { color: var(--herb-ink); font-weight: 600; }
+.stack > * + * { margin-top: 1rem; }

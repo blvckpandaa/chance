@@ -2,7 +2,7 @@
 version: 1
 slug: "frontend-src-app-tsx"
 primary_target: "frontend/src/App.tsx"
-related_targets: ["frontend/src/styles.css"]
+related_targets: ["frontend/src/styles/index.css"]
 ---
 
 ## Scope

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { api, errorText } from "../../api";
-import { useAuth } from "../../auth";
+import { api, errorText } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
 import StaffShell, { PageHead } from "../../components/StaffShell";
 
 interface Stats {

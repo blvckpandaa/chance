@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchImageUrl } from "../api";
+import { fetchImageUrl } from "../lib/api";
 
 export default function AuthImage({ path, alt }: { path: string; alt: string }) {
   const [src, setSrc] = useState<string | null>(null);

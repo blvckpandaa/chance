@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import App from "./App";
-import { mockFetch, renderAt } from "./testUtils";
+import { mockFetch, renderAt } from "./test/utils";
 
 const patient = {
   id: 1,

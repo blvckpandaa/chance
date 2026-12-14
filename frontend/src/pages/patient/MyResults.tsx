@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { api } from "../api";
-import AuthImage from "../components/AuthImage";
-import { fmtDate, fmtDateTime } from "../format";
-import { activeAppointment, type Appointment } from "./Appointments";
+import { api } from "../../lib/api";
+import AuthImage from "../../components/AuthImage";
+import { fmtDate, fmtDateTime } from "../../lib/format";
+import { activeAppointment, type Appointment } from "../../lib/appointments";
+import { biradsTone } from "../../lib/birads";
 
 export interface MyMammogram {
   id: number;
@@ -12,8 +13,6 @@ export interface MyMammogram {
   view: string;
   report: { birads: number; text: string; needs_followup: boolean; doctor_name: string };
 }
-
-export const biradsTone = (b: number) => (b >= 4 ? "b-urgent" : [0, 3].includes(b) ? "b-wait" : "b-ok");
 
 export function ResultItem({ m, visit }: { m: MyMammogram; visit?: Appointment | null }) {
   const { t } = useTranslation();

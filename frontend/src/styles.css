@@ -70,7 +70,13 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table-wrap { overflow-x: auto; }
 .images { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.images img { width: 100%; border-radius: 8px; background: #000; }
+.images img {
+  width: 100%;
+  max-height: 70vh; /* one image without a heatmap must not fill several screens */
+  object-fit: contain;
+  border-radius: 8px;
+  background: #000;
+}
 
 .narrow { max-width: 28rem; }
 .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }

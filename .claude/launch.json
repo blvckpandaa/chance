@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd /d backend && set DJANGO_ENV=dev&& set DEV_OTP_CODE=111111&& set CELERY_TASK_ALWAYS_EAGER=1&& set DATABASE_URL=sqlite:///demo.sqlite3&& set MEDIA_ROOT=media&& .venv\\Scripts\\python manage.py runserver 127.0.0.1:8000 --noreload"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d frontend && npm run dev -- --port 5173 --strictPort"],
+      "port": 5173
+    }
+  ]
+}

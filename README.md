@@ -68,6 +68,20 @@ cd backend && python manage.py migrate && python manage.py seed_demo
 Создаёт демо-клинику и по аккаунту на каждую роль: суперадмин `+998900000001`,
 админ клиники `…02`, врач `…03`, пациентка `…04`. В dev-режиме код входа — `DEV_OTP_CODE`.
 
+`seed_demo --content` дополнительно заполняет кабинеты: 6 пациенток с оценкой риска,
+снимки, заключения и слоты записи. Снимки **синтетические** (нарисованы программой),
+результатов AI нет: без обученной модели подсказка показывается как «AI недоступен».
+
+Без Docker (SQLite, задачи Celery выполняются сразу):
+
+```
+cd backend
+set DJANGO_ENV=dev& set DEV_OTP_CODE=111111& set CELERY_TASK_ALWAYS_EAGER=1
+python manage.py migrate && python manage.py seed_demo --content
+python manage.py runserver
+cd ..\frontend && npm run dev      # http://localhost:5173
+```
+
 ## Безопасность (этап 8)
 
 - **Шифрование.** Имя и фамилия пациентки, текст заключения врача, файлы снимков, превью и

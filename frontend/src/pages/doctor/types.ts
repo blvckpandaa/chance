@@ -3,6 +3,7 @@ export interface PatientBrief {
   phone: string;
   full_name: string;
   birth_date: string | null;
+  journey_stage?: string;
 }
 
 export interface AIResult {

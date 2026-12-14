@@ -96,6 +96,7 @@ def test_full_path_upload_ai_report_patient_sees(
     assert detail["status"] == "analyzed"
     assert detail["ai_result"]["probability"] == 0.83
     assert detail["ai_result"]["label"] == "suspicious"
+    assert detail["patient"]["journey_stage"] == "screening"  # doctor sees the current stage
     for kind in ("image", "overlay", "ai-image"):
         r = doctor.get(f"/api/doctor/mammograms/{mid}/{kind}/")
         assert r.status_code == 200 and r.content[:4] == b"\x89PNG"

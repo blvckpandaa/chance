@@ -45,6 +45,7 @@ class PatientBriefSerializer(serializers.Serializer):
     phone = serializers.CharField(source="user.phone")
     full_name = serializers.CharField()
     birth_date = serializers.DateField()
+    journey_stage = serializers.CharField(read_only=True)
 
 
 class MammogramSerializer(serializers.ModelSerializer):

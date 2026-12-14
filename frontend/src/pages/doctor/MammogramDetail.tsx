@@ -67,9 +67,9 @@ function ReportForm({ m, onSaved }: { m: Mammogram; onSaved: () => void }) {
   );
 }
 
-function JourneyControl({ patientId }: { patientId: number }) {
+function JourneyControl({ patientId, initial }: { patientId: number; initial?: string }) {
   const { t } = useTranslation();
-  const [stage, setStage] = useState("");
+  const [stage, setStage] = useState(initial ?? "");
   const [saved, setSaved] = useState(false);
   const save = async (value: string) => {
     setStage(value);
@@ -151,7 +151,11 @@ export default function MammogramDetail() {
         </div>
       </section>
       <ReportForm m={m} onSaved={() => void load()} />
-      <JourneyControl patientId={m.patient.id} />
+      <JourneyControl
+        key={`${m.patient.id}-${m.patient.journey_stage}`}
+        patientId={m.patient.id}
+        initial={m.patient.journey_stage}
+      />
     </>
   );
 }

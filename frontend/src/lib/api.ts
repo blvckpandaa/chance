@@ -23,6 +23,9 @@ export interface User {
   profile: PatientProfile | null;
 }
 
+// Keep Mini App credentials scoped to its webview, separate from browser sign-in.
+if (location.pathname === "/telegram") sessionStorage.setItem("chance.mini", "1");
+const storage = sessionStorage.getItem("chance.mini") ? sessionStorage : localStorage;
 const ACCESS = "access";
 const REFRESH = "refresh";
 let sessionVersion = 0;
@@ -32,10 +35,10 @@ export const tokens = {
     return sessionVersion;
   },
   get access() {
-    return localStorage.getItem(ACCESS);
+    return storage.getItem(ACCESS);
   },
   get refresh() {
-    return localStorage.getItem(REFRESH);
+    return storage.getItem(REFRESH);
   },
   start(access: string, refresh: string) {
     sessionVersion++;
@@ -43,14 +46,14 @@ export const tokens = {
     tokens.set(access, refresh);
   },
   set(access: string, refresh?: string) {
-    localStorage.setItem(ACCESS, access);
-    if (refresh) localStorage.setItem(REFRESH, refresh);
+    storage.setItem(ACCESS, access);
+    if (refresh) storage.setItem(REFRESH, refresh);
   },
   clear() {
     sessionVersion++;
     clearQuizDrafts();
-    localStorage.removeItem(ACCESS);
-    localStorage.removeItem(REFRESH);
+    storage.removeItem(ACCESS);
+    storage.removeItem(REFRESH);
   },
 };
 

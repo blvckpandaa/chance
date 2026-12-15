@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, errorText, type User } from "../lib/api";
@@ -7,6 +7,8 @@ import { readStart, startPath } from "../lib/start";
 import { LanguageMenu } from "../components/Account";
 import { Tulip, Wordmark } from "../components/Brand";
 import Icon from "../components/Icon";
+import TelegramLogin from "./TelegramLogin";
+import type { AuthMethods } from "../lib/telegram";
 
 interface VerifyResponse {
   access: string;
@@ -14,10 +16,24 @@ interface VerifyResponse {
   user: User;
 }
 
-export default function Login() {
+export default function Login({ mini = false }: { mini?: boolean }) {
   const { t, i18n } = useTranslation();
   const { user, setSession } = useAuth();
-  const task = readStart(useLocation().search);
+  const { search, hash } = useLocation();
+  const task = readStart(search);
+  const inTelegram = mini && new URLSearchParams(hash.slice(1)).has("tgWebAppData");
+  const [methods, setMethods] = useState<AuthMethods | null>();
+  const [sms, setSms] = useState(false);
+  useEffect(() => {
+    if (inTelegram || user) return;
+    let current = true;
+    api<AuthMethods>("/auth/methods/").then(
+      data => { if (current) setMethods(data); },
+      () => { if (current) setMethods(null); },
+    );
+    return () => { current = false; };
+  }, [inTelegram, user]);
+  const telegram = inTelegram || (methods?.telegram && !sms);
   const [phone, setPhone] = useState("+998");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"phone" | "code">("phone");
@@ -72,7 +88,16 @@ export default function Login() {
         <section className="auth-card">
           <h1>{t("login.title")}</h1>
           {task && <p className="login-task">{t(`landing.actions.${task}.title`)}</p>}
-          {step === "phone" ? (
+          {telegram ? (
+            <TelegramLogin mini={inTelegram} />
+          ) : methods === undefined ? (
+            <p role="status">{t("common.loading")}</p>
+          ) : !methods?.sms ? (
+            <>
+              <p role="alert" className="error">{t("telegram.unavailable")}</p>
+              <button type="button" className="btn" onClick={() => location.reload()}>{t("common.retry")}</button>
+            </>
+          ) : step === "phone" ? (
             <>
               <p className="muted">{t("login.lead")}</p>
               <form onSubmit={requestCode}>
@@ -123,6 +148,14 @@ export default function Login() {
                 </div>
               </form>
             </>
+          )}
+          {!inTelegram && methods?.telegram && methods.sms && (
+            <div className="form-actions">
+              <button type="button" className="linklike" disabled={busy}
+                onClick={() => { setError(""); setSms(!sms); setStep("phone"); setCode(""); }}>
+                {t(sms ? "telegram.open" : "telegram.sms")}
+              </button>
+            </div>
           )}
           {error && (
             <p className="error" role="alert" style={{ marginTop: "1rem" }}>

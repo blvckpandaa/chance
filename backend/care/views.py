@@ -2,6 +2,7 @@ import hmac
 import logging
 
 from django.conf import settings
+from django.core.cache import cache
 from django.utils import timezone
 from rest_framework import serializers
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
@@ -9,11 +10,13 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from accounts import telegram_login
 from accounts.models import User
+from accounts.sms import sms_enabled
 from accounts.views import HasConsent
 from core.permissions import IsPatient
 
-from . import telegram
+from . import bot, telegram
 from .messages import render
 from .models import Reminder
 from .schedule import current_due_date, last_mammogram_date, refresh_mammogram_reminder
@@ -46,6 +49,7 @@ class ScreeningView(APIView):
             "last_mammogram_date": last_mammogram_date(user),
             "next_due": current_due_date(user),
             "telegram_linked": bool(user.telegram_chat_id),
+            "sms_enabled": sms_enabled(),
             "telegram_enabled": bool(settings.TELEGRAM_BOT_USERNAME),
             "reminders": ReminderSerializer(user.reminders.all()[:20], many=True).data,
         }
@@ -69,6 +73,10 @@ class TelegramLinkView(APIView):
     def post(self, request):
         if not settings.TELEGRAM_BOT_USERNAME:
             return Response({"detail": "Telegram-бот не настроен"}, status=503)
+        if request.user.telegram_user_id:
+            request.user.telegram_chat_id = str(request.user.telegram_user_id)
+            request.user.save(update_fields=["telegram_chat_id"])
+            return Response({"linked": True})
         token = telegram.create_link_token(request.user.id)
         return Response({"url": telegram.deep_link(token)})
 
@@ -82,18 +90,39 @@ class TelegramLinkView(APIView):
 @authentication_classes([])
 @permission_classes([AllowAny])
 def telegram_webhook(request):
-    """Handles '/start <token>' to link a chat to an account."""
+    """Accept private, authenticated Telegram updates only."""
     secret = settings.TELEGRAM_WEBHOOK_SECRET
     header = request.headers.get("X-Telegram-Bot-Api-Secret-Token", "")
-    if not secret or not hmac.compare_digest(header, secret):
+    if not secret or not hmac.compare_digest(header.encode(), secret.encode()):
         return Response(status=403)
     message = request.data.get("message") or {}
+    chat = message.get("chat") or {}
+    sender = message.get("from") or {}
+    uid = sender.get("id")
+    if (
+        chat.get("type") != "private"
+        or type(uid) is not int
+        or uid <= 0
+        or chat.get("id") != uid
+        or sender.get("is_bot")
+    ):
+        return Response({"ok": True})
+    update_id = request.data.get("update_id")
+    key = f"tg:update:{update_id}"
+    if type(update_id) is not int or not cache.add(key, True, 86400):
+        return Response({"ok": True})
+    try:
+        if telegram_login.enabled() and bot.handle(message, uid):
+            return Response({"ok": True})
+    except telegram.TelegramError:
+        cache.delete(key)
+        return Response(status=503)
     text = (message.get("text") or "").strip()
     chat_id = str((message.get("chat") or {}).get("id", ""))
     if text.startswith("/start ") and chat_id:
         user_id = telegram.consume_link_token(text.split(maxsplit=1)[1])
         user = User.objects.filter(pk=user_id).first() if user_id else None
-        if user:
+        if user and user.is_active and user.telegram_user_id in (None, uid):
             user.telegram_chat_id = chat_id
             user.save(update_fields=["telegram_chat_id"])
             try:

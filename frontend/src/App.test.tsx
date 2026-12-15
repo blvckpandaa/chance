@@ -37,21 +37,24 @@ test("home page renders in Russian by default and links to login", () => {
   expect(screen.getByRole("link", { name: /Посмотреть результаты/ })).toHaveAttribute("href", "/login?start=results");
 });
 
-test("protected page redirects anonymous user to login", () => {
+test("protected page redirects anonymous user to login", async () => {
+  mockFetch(() => ({ body: { sms: true, telegram: false } }));
   renderAt(<App />, "/doctor");
+  expect(await screen.findByLabelText("Номер телефона")).toBeVisible();
   expect(screen.getByRole("heading", { name: "Вход" })).toBeInTheDocument();
 });
 
 test("phone + SMS code login opens the patient cabinet", async () => {
   const fetchMock = mockFetch((url) => {
     if (url.endsWith("/auth/otp/request/")) return { body: { sent: true } };
+    if (url.endsWith("/auth/methods/")) return { body: { sms: true, telegram: false } };
     if (url.endsWith("/auth/otp/verify/"))
       return { body: { access: "a", refresh: "r", user: patient } };
     if (url.endsWith("/me/")) return { body: patient };
     return { status: 404 };
   });
   renderAt(<App />, "/login");
-  fireEvent.change(screen.getByLabelText("Номер телефона"), {
+  fireEvent.change(await screen.findByLabelText("Номер телефона"), {
     target: { value: "+998901234567" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Получить код" }));
@@ -112,6 +115,7 @@ test("switching the cabinet language persists it for reminders and updates html"
 
 test("a visitor choosing results goes straight to reports after SMS login", async () => {
   mockFetch((url) => {
+    if (url.endsWith("/auth/methods/")) return { body: { sms: true, telegram: false } };
     if (url.endsWith("/auth/otp/verify/")) return { body: { access: "a", refresh: "r", user: patient } };
     if (url.endsWith("/me/")) return { body: patient };
     if (url.endsWith("/me/mammograms/")) return { body: [] };
@@ -119,7 +123,7 @@ test("a visitor choosing results goes straight to reports after SMS login", asyn
   });
   renderAt(<App />);
   fireEvent.click(screen.getByRole("link", { name: /Посмотреть результаты/ }));
-  fireEvent.change(screen.getByLabelText("Номер телефона"), { target: { value: patient.phone } });
+  fireEvent.change(await screen.findByLabelText("Номер телефона"), { target: { value: patient.phone } });
   fireEvent.click(screen.getByRole("button", { name: "Получить код" }));
   fireEvent.change(await screen.findByLabelText("Код из SMS"), { target: { value: "123456" } });
   fireEvent.click(screen.getByRole("button", { name: "Войти" }));

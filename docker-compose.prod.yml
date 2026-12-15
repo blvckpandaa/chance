@@ -1,0 +1,75 @@
+# Use with -p chance -f docker-compose.yml -f docker-compose.prod.yml --env-file ...
+x-live: &live
+  DJANGO_ENV: prod
+  DJANGO_DEBUG: "0"
+  DEV_OTP_CODE: ""
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?required}
+  FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?required}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?required}
+  SITE_URL: ${SITE_URL:?required}
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?required}
+  TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:?required}
+  TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:?required}
+  ML_SERVICE_URL: ${CHANCE_ML_URL:-}
+
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    restart: unless-stopped
+  redis:
+    command: redis-server --save "" --appendonly no
+    restart: unless-stopped
+  backend:
+    image: chance-backend:local
+    environment: *live
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; host=os.environ['DJANGO_ALLOWED_HOSTS'].split(',')[0]; urllib.request.urlopen(urllib.request.Request('http://localhost:8000/api/health/',headers={'Host':host,'X-Forwarded-Proto':'https'}),timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 9
+  worker:
+    image: chance-backend:local
+    command: celery -A config worker -l info --concurrency=2
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping -d celery@$$HOSTNAME --timeout=4 | grep -q pong"]
+      interval: 60s
+      start_period: 25s
+      timeout: 10s
+      retries: 3
+    environment: *live
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+  beat:
+    image: chance-backend:local
+    environment: *live
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+  frontend:
+    ports: ["127.0.0.1:18437:8080"]
+    networks:
+      default: {}
+      edge:
+        aliases: [chance-ui]
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+  backup:
+    environment:
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:?required}
+    volumes:
+      - ../backups:/backups
+      - media:/data/media:ro
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+  ml:
+    profiles: [ml]
+    restart: unless-stopped
+
+networks:
+  edge:
+    internal: true

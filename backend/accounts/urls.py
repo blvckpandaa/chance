@@ -1,9 +1,12 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from . import views
+from . import telegram_login, views
 
 urlpatterns = [
+    path("auth/methods/", telegram_login.MethodsView.as_view()),
+    path("auth/telegram/start/", telegram_login.TelegramStart.as_view()),
+    path("auth/telegram/verify/", telegram_login.TelegramVerify.as_view()),
     path("auth/otp/request/", views.OTPRequestView.as_view(), name="otp-request"),
     path("auth/otp/verify/", views.OTPVerifyView.as_view(), name="otp-verify"),
     path("auth/refresh/", TokenRefreshView.as_view(), name="token-refresh"),

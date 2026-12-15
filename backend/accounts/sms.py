@@ -1,4 +1,4 @@
-"""SMS via Eskiz (notify.eskiz.uz). Without credentials messages go to the log only."""
+"""SMS via Eskiz (notify.eskiz.uz). Only development and tests may use the stub."""
 
 import logging
 
@@ -35,8 +35,16 @@ def _eskiz_token(force: bool = False) -> str:
     return token
 
 
+def sms_enabled() -> bool:
+    return settings.DJANGO_ENV in {"dev", "test"} or bool(
+        settings.ESKIZ_EMAIL and settings.ESKIZ_PASSWORD
+    )
+
+
 def send_sms(phone: str, text: str) -> None:
     if not (settings.ESKIZ_EMAIL and settings.ESKIZ_PASSWORD):
+        if not sms_enabled():
+            raise SmsError("SMS is not configured")
         logger.info("[SMS stub] to %s: %s", phone, text)
         return
     payload = {"mobile_phone": phone.lstrip("+"), "message": text, "from": settings.ESKIZ_FROM}

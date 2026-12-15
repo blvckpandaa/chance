@@ -77,16 +77,17 @@ function BookingExample({ value, choose }: { value: Booking; choose: (v: Booking
 
 function ReminderExample({ value }: { value: Booking }) {
   const { t } = useTranslation();
-  const [telegram, setTelegram] = useState(false);
+  const showSms = import.meta.env.DEV || import.meta.env.VITE_SMS_ENABLED === "1";
+  const [telegram, setTelegram] = useState(!showSms);
   return (
     <>
-      <div className="sample-options channel" role="group" aria-label={t("landing.example.channel")}>
+      {showSms && <div className="sample-options channel" role="group" aria-label={t("landing.example.channel")}>
         {[false, true].map((tg) => (
           <button type="button" key={String(tg)} aria-pressed={telegram === tg} onClick={() => setTelegram(tg)}>
             {tg ? "Telegram" : "SMS"}
           </button>
         ))}
-      </div>
+      </div>}
       <div aria-live="polite">
         <div key={String(telegram)} className="sample-message">
           <span className="message-symbol">

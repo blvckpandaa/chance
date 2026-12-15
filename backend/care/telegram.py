@@ -16,16 +16,24 @@ class TelegramError(Exception):
     pass
 
 
-def send_message(chat_id: str, text: str) -> None:
+def send_message(chat_id: str, text: str, *, markup: dict | None = None) -> None:
     token = settings.TELEGRAM_BOT_TOKEN
     if not token:
+        if settings.DJANGO_ENV not in {"dev", "test"}:
+            raise TelegramError("Telegram unavailable")
         logger.info("[Telegram stub] to %s: %s", chat_id, text)
         return
-    resp = requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        json={"chat_id": chat_id, "text": text},
-        timeout=10,
-    )
+    payload = {"chat_id": chat_id, "text": text}
+    if markup:
+        payload["reply_markup"] = markup
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json=payload,
+            timeout=8,
+        )
+    except requests.RequestException:
+        raise TelegramError("Telegram transport unavailable") from None
     if resp.status_code != 200:
         raise TelegramError(f"Telegram sendMessage failed: {resp.status_code}")
 

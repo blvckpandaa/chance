@@ -122,7 +122,12 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 50,
-    "DEFAULT_THROTTLE_RATES": {"otp": "5/hour", "otp_verify": "20/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "otp": "5/hour",
+        "otp_verify": "20/hour",
+        "tg_start": "30/minute",
+        "tg_verify": "90/minute",
+    },
 }
 
 SIMPLE_JWT = {
@@ -153,7 +158,7 @@ if env("REDIS_URL") and DJANGO_ENV != "test":
         "default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL}
     }
 
-# Integrations: empty values switch to log-only stubs.
+# Never advertise test delivery in a live environment.
 ESKIZ_EMAIL = env("ESKIZ_EMAIL")
 ESKIZ_PASSWORD = env("ESKIZ_PASSWORD")
 ESKIZ_FROM = env("ESKIZ_FROM", "4546")
@@ -162,7 +167,9 @@ TELEGRAM_BOT_USERNAME = env("TELEGRAM_BOT_USERNAME")
 TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET")
 SITE_URL = env("SITE_URL", "http://localhost:8080")
 ML_SERVICE_URL = env("ML_SERVICE_URL", "http://localhost:8001")
-DEV_OTP_CODE = env("DEV_OTP_CODE") if DEBUG else ""
+DEV_OTP_CODE = env("DEV_OTP_CODE") if DEBUG and DJANGO_ENV == "dev" else ""
+if DJANGO_ENV in {"staging", "prod"} and DEBUG:
+    raise ImproperlyConfigured("Debug must be disabled outside development")
 
 if DJANGO_ENV in {"staging", "prod"}:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

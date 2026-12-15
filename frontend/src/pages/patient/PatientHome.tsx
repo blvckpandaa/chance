@@ -72,15 +72,15 @@ interface HomeData {
   appointments: Appointment[];
 }
 
-function useHomeData(): HomeData | null {
+function useHomeData(consent: boolean): HomeData | null {
   const [data, setData] = useState<HomeData | null>(null);
   useEffect(() => {
     const safe = <T,>(p: Promise<T>, fallback: T) => p.catch(() => fallback);
     void Promise.all([
-      safe(api<{ results: Assessment[] }>("/risk/assessments/"), { results: [] }),
-      safe(api<Screening | null>("/me/screening/"), null),
+      consent ? safe(api<{ results: Assessment[] }>("/risk/assessments/"), { results: [] }) : null,
+      consent ? safe(api<Screening | null>("/me/screening/"), null) : null,
       safe(api<MyMammogram[]>("/me/mammograms/"), []),
-      safe(api<Appointment[]>("/me/appointments/"), []),
+      consent ? safe(api<Appointment[]>("/me/appointments/"), []) : [],
     ]).then(([a, screening, results, appointments]) =>
       setData({
         latest: a?.results?.[0] ?? null,
@@ -91,7 +91,7 @@ function useHomeData(): HomeData | null {
         appointments: Array.isArray(appointments) ? appointments : [],
       }),
     );
-  }, []);
+  }, [consent]);
   return data;
 }
 
@@ -311,7 +311,7 @@ function Home() {
   const { user } = useAuth();
   const p = user?.profile;
   const ready = Boolean(p?.consent_given && p?.birth_date);
-  const data = useHomeData();
+  const data = useHomeData(Boolean(p?.consent_given));
   const title = p?.first_name ? t("patient.hello", { name: p.first_name }) : t("nav.patient");
   const action = data && pickNext(ready, data);
   const visit = data ? activeAppointment(data.appointments) : undefined;
@@ -444,7 +444,7 @@ function Profile() {
             </Link>
           </section>
         )}
-        <Reminders />
+        {user?.profile?.consent_given && <Reminders />}
         <button
           type="button"
           className="btn danger block"
@@ -460,6 +460,7 @@ function Profile() {
 
 export default function PatientHome() {
   const { t } = useTranslation();
+  const { user } = useAuth();
   return (
     <Routes>
       <Route index element={<Home />} />
@@ -483,7 +484,9 @@ export default function PatientHome() {
       <Route path="visits" element={<Visits />} />
       <Route path="visits/results" element={<Visits resultsFirst />} />
       <Route path="profile/reminders" element={
-        <Shell title={t("patient.plan.bell")}><Reminders /></Shell>
+        user?.profile?.consent_given
+          ? <Shell title={t("patient.plan.bell")}><Reminders /></Shell>
+          : <Navigate to="/patient/profile" replace />
       } />
       <Route path="profile" element={<Profile />} />
     </Routes>

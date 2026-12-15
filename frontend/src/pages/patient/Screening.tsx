@@ -9,6 +9,7 @@ export interface Screening {
   next_due: string | null;
   telegram_linked: boolean;
   telegram_enabled: boolean;
+  sms_enabled?: boolean;
   reminders: { id: number; kind: string; scheduled_for: string; status: string; sent_via: string }[];
 }
 
@@ -50,8 +51,9 @@ export default function Reminders() {
 
   const linkTelegram = async () => {
     try {
-      const { url } = await api<{ url: string }>("/me/telegram-link/", { method: "POST" });
-      window.open(url, "_blank", "noopener");
+      const { url, linked } = await api<{ url?: string; linked?: boolean }>("/me/telegram-link/", { method: "POST" });
+      if (linked) setData(current => current && { ...current, telegram_linked: true });
+      else if (url) window.open(url, "_blank", "noopener");
     } catch (err) {
       setError(errorText(err, t("common.error")));
     }
@@ -82,7 +84,7 @@ export default function Reminders() {
       </div>
       {saved && <p className="ok small" style={{ marginTop: "0.5rem" }}>{t("profile.saved")}</p>}
       <p className="note" style={{ marginTop: "1.25rem" }}>
-        {data.telegram_linked ? t("screening.telegramLinked") : t("screening.smsDefault")}
+        {data.telegram_linked ? t("screening.telegramLinked") : data.sms_enabled ? t("screening.smsEnabled") : t("screening.smsDefault")}
       </p>
       {data.telegram_enabled && !data.telegram_linked && (
         <button className="btn ghost block" type="button" onClick={linkTelegram} style={{ marginTop: "0.75rem" }}>

@@ -153,7 +153,14 @@ def test_telegram_linking_via_webhook(patient, settings):
     url = client_for(patient).post("/api/me/telegram-link/").json()["url"]
     assert url.startswith("https://t.me/rak_bot?start=")
     token = url.split("start=")[1]
-    update = {"message": {"text": f"/start {token}", "chat": {"id": 777}}}
+    update = {
+        "update_id": 123,
+        "message": {
+            "text": f"/start {token}",
+            "chat": {"id": 777, "type": "private"},
+            "from": {"id": 777},
+        },
+    }
     anon = APIClient()
     assert anon.post("/api/telegram/webhook/", update, format="json").status_code == 403
     with mock.patch("care.views.telegram.send_message"):

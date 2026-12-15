@@ -15,6 +15,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/telegram" element={<Login mini />} />
       <Route path="/login" element={<Login />} />
       <Route
         path="/patient/*"

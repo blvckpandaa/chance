@@ -48,6 +48,8 @@ def analyze_mammogram(self, mammogram_id: int) -> str:
     ai, _ = AIResult.objects.get_or_create(mammogram=mammo)
     _set_status(mammo, Mammogram.Status.ANALYZING)
     try:
+        if not settings.ML_SERVICE_URL:
+            raise ModelUnavailable("No validated model configured")
         data = anonymize_for_ai(read_decrypted(mammo.file), mammo.file_format)
         result = call_ml(data)
     except ModelUnavailable as exc:

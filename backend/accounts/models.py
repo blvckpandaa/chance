@@ -52,7 +52,7 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    """Login is by phone + SMS code; password is used only for Django admin."""
+    """Login via a verified Telegram identity or phone OTP. Password is for Django admin."""
 
     phone = models.CharField(max_length=13, unique=True, validators=[phone_validator])
     role = models.CharField(max_length=20, choices=Role.CHOICES, default=Role.PATIENT)
@@ -60,6 +60,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     clinic = models.ForeignKey(
         "clinics.Clinic", null=True, blank=True, on_delete=models.SET_NULL, related_name="staff"
     )
+    # Verified sign-in identity is distinct from the optional reminder destination.
+    telegram_user_id = models.PositiveBigIntegerField(null=True, blank=True, unique=True)
     telegram_chat_id = models.CharField(max_length=32, blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)

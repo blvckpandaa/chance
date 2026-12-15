@@ -28,8 +28,8 @@ Risk assessment, reminders, booking, doctor's report and AI hint in one place, i
 - A doctor's stage decision or a later study in the same clinic with all projections reported and no repeat referral closes the follow-up. A booking or attendance alone leaves it open.
 - Link a follow-up booking to the specific referral. Only an upcoming linked booking pauses its reminders. An ordinary booking keeps its own purpose.
 - Attaching an existing patient cannot change her assigned clinic.
-- Login by phone number and SMS code; roles: patient, doctor, clinic admin, superadmin.
-- Reminders go by Telegram if linked, otherwise SMS.
+- Patients, doctors, clinic admins and the platform admin sign in via Telegram. The Mini App validates the launch signature. A browser also requires the one-time code from the bot. On first use the account holder shares their own +998 contact in Telegram. The server assigns the role from the verified account.
+- Telegram reminders require a separate opt-in. SMS sign-in and fallback delivery require a configured provider in production.
 
 ## Capabilities and Constraints
 

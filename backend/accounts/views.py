@@ -21,7 +21,7 @@ from .serializers import (
     PatientProfileSerializer,
     UserSerializer,
 )
-from .sms import SmsError, send_sms
+from .sms import SmsError, send_sms, sms_enabled
 
 OTP_TEXT = {
     "ru": "Код для входа: {code}. Никому его не сообщайте.",
@@ -44,6 +44,8 @@ class OTPRequestView(APIView):
     throttle_scope = "otp"
 
     def post(self, request):
+        if not sms_enabled():
+            return Response({"detail": "SMS unavailable"}, status=503)
         ser = OTPRequestSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         phone = ser.validated_data["phone"]
@@ -67,6 +69,8 @@ class OTPVerifyView(APIView):
     throttle_scope = "otp_verify"
 
     def post(self, request):
+        if not sms_enabled():
+            return Response({"detail": "SMS unavailable"}, status=503)
         ser = OTPVerifySerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         phone, code = ser.validated_data["phone"], ser.validated_data["code"]
@@ -99,17 +103,23 @@ class OTPVerifyView(APIView):
             user.language = language
             user.save(update_fields=["language"])
 
-        audit(request, "auth.login", actor=user, status_code=200)
-        refresh = RefreshToken.for_user(user)
-        refresh["role"] = user.role
-        return Response(
-            {
-                "access": str(refresh.access_token),
-                "refresh": str(refresh),
-                "created": created,
-                "user": UserSerializer(user).data,
-            }
-        )
+        return signed_in(request, user, created)
+
+
+def signed_in(request, user: User, created: bool, method: str = "login") -> Response:
+    audit(request, f"auth.{method}", actor=user, status_code=200)
+    refresh = RefreshToken.for_user(user)
+    refresh["role"] = user.role
+    response = Response(
+        {
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+            "created": created,
+            "user": UserSerializer(user).data,
+        }
+    )
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 class MeView(APIView):

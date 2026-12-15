@@ -130,7 +130,8 @@
     "nextDue": "Navbatdagi mammografiya: {{date}}. Shu kuni eslatma yuboramiz.",
     "noSchedule": "Jadval xavfni baholashdan keyin paydo boʻladi. Agar maslahat tavsiya etilgan boʻlsa, muddatni shifokor belgilaydi.",
     "lastMammogram": "Oxirgi mammografiya qachon boʻlgan",
-    "smsDefault": "Eslatmalar SMS orqali keladi.",
+    "smsEnabled": "Eslatmalar SMS orqali keladi.",
+    "smsDefault": "Telegram orqali eslatma olish uchun botni ulang.",
     "telegramLinked": "Eslatmalar Telegramga keladi.",
     "linkTelegram": "Eslatmalarni Telegramda olish"
   },
@@ -371,7 +372,7 @@
       "tab": "Eslatmalar",
       "title": "Tekshiruv rejangiz doim yoningizda",
       "text": "Klinika qabulni tasdiqlagach, Chance sana va vaqtni eslatadi. Oxirgi mammografiya sanasini kiritgan boʻlsangiz, keyingi sana hisoblanganda u ham inobatga olinadi.",
-      "more": "Profilingizda Telegramni ulang yoki kirgan raqamingizga SMS oling. Xabar qanday koʻrinishini bilish uchun misolda kanalni almashtiring.",
+      "more": "Profilingizda eslatmalarni yoqing. Ular Telegram’da Chance botidan keladi.",
       "sample": "Qabul eslatmasi",
       "next": "Eslatmani koʻrish"
     },
@@ -396,7 +397,7 @@
     "faq": {
       "start": {
         "q": "Chance xizmatidan qanday foydalanaman?",
-        "a": "Telefon raqamingizni va SMS orqali kelgan kodni kiriting. Profilingizda tugʻilgan sanangizni koʻrsating va maʼlumotlarga ishlov berishga rozilik bering. Keyin soʻrovnomani toʻldirishingiz mumkin."
+        "a": "Telegram orqali kiring. Saytda bot yuborgan kodni kiriting. Soʻrovnomani toʻldirish uchun profilda tugʻilgan sanangizni kiriting va maʼlumotlarga ishlov berishga rozilik bering."
       },
       "data": {
         "q": "Kimlar xavf darajasini bilishi mumkin?",
@@ -416,11 +417,11 @@
       },
       "reminders": {
         "q": "Telegramni qanday ulayman?",
-        "a": "Profilingizdagi eslatmalar boʻlimini oching. Ulash imkoniyati mavjud boʻlsa, havola orqali oʻting va botni ishga tushiring. Telegram ulanmaguncha eslatmalar SMS orqali keladi."
+        "a": "Profilingizdagi «Eslatmalar» boʻlimidan «Telegram’ni ulash» tugmasini bosing. Kirish va eslatmalarga obuna boʻlish alohida amalga oshiriladi."
       },
       "clinic": {
         "q": "Shifokor yoki administrator qanday kiradi?",
-        "a": "Klinikada vazifangiz uchun roʻyxatga olingan telefon raqamingizdan foydalaning. SMS kodini kiritgach, ish kabinetingiz ochiladi. Hali ruxsat berilmagan boʻlsa, klinika administratoriga murojaat qiling."
+        "a": "Klinikada roʻyxatdan oʻtgan raqamingizga bogʻlangan Telegram hisobi bilan kiring. Ruxsat hali berilmagan boʻlsa, klinika administratoriga murojaat qiling."
       }
     },
     "source": "NCI saytida Gail modeli haqida (inglizcha)",
@@ -530,5 +531,25 @@
     "less": "Kamroq",
     "more": "Koʻproq",
     "why": "Bu nimani anglatadi?"
+  },
+  "telegram": {
+    "open": "Telegram orqali kirish",
+    "lead": "Chance botini oching. U saytga kirish uchun bir martalik kod yuboradi.",
+    "instructions": "Botda «Start»ni bosing. Birinchi marta kirishda +998 raqamingizni ulashing, keyin kodni shu yerga kiriting.",
+    "openAgain": "Botga qaytish",
+    "code": "Telegramdagi kod",
+    "badCode": "Botning oxirgi xabaridagi kodni tekshiring.",
+    "expired": "Soʻrov muddati tugadi. Yangi kod soʻrang.",
+    "contact": "Chance hisobingizni topish yoki yaratish uchun +998 raqamingizni tasdiqlang. Bu faqat birinchi marta kirishda kerak.",
+    "share": "Raqamni ulashish",
+    "reopen": "Ilovani yoping va bot menyusidan qayta oching.",
+    "limited": "Urinishlar juda koʻp. Bir daqiqadan soʻng qayta urinib koʻring.",
+    "blocked": "Hisobni ochib boʻlmadi. Chance administratoriga murojaat qiling.",
+    "invalid": "Telegram’dagi oʻz +998 raqamingizni tasdiqlang.",
+    "declined": "Birinchi marta kirishda raqamni tasdiqlash kerak.",
+    "wait": "Telegram tasdigʻini kutyapmiz. Yana tekshirib koʻring.",
+    "update": "Raqamingizni tasdiqlash uchun Telegram’ni yangilang.",
+    "sms": "SMS orqali kirish",
+    "unavailable": "Kirish vaqtincha ishlamayapti. Keyinroq urinib koʻring."
   }
 }

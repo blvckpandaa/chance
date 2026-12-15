@@ -70,6 +70,27 @@ docker compose up --build
 
 Кабинет суперадминистратора доступен по пути `/admin`, служебная панель Django по `/django-admin/`. При обновлении без Docker выполните `python manage.py migrate` в каталоге `backend` до запуска новой версии API.
 
+## Telegram и рабочее окружение
+
+Сайт и Mini App используют общую базу аккаунтов. Первый вход требует подтверждения собственного контакта +998 в личном чате с ботом. На сайте одноразовый код связан с запросом в браузере. В Mini App сервер проверяет подпись и время запуска. Запрос действует пять минут. Подписка на уведомления включается отдельно в профиле.
+
+Рабочее окружение использует каталог `/opt/chance/src` и закрытый файл `/opt/chance/.env.prod` с правами 600. Задайте случайные секреты Django, Fernet, БД и бэкапов, `SITE_URL` с HTTPS, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `TELEGRAM_BOT_USERNAME` без @, `TELEGRAM_BOT_TOKEN` и случайный `TELEGRAM_WEBHOOK_SECRET`. Храните ключи восстановления отдельно от сервера. Для рабочей БД не запускайте `seed_demo`. При отсутствии реквизитов Eskiz доступен только Telegram. Для ML нужны проверенные веса и отдельный профиль `ml`.
+
+```sh
+cd /opt/chance/src
+chance_compose() {
+  docker compose -p chance --env-file ../.env.prod -f docker-compose.yml -f docker-compose.prod.yml "$@"
+}
+chance_compose config -q
+chance_compose build backend frontend backup
+chance_compose up -d --no-build --wait --wait-timeout 175
+chance_compose exec -T backend python manage.py configure_telegram
+```
+
+Прокси подключается к изолированной сети `chance_edge` и видит только `chance-ui:8080`. Если контейнер общего прокси пересоздан, проверьте его подключение к сети. В конфигурацию HTTP включается отдельная маска `/etc/letsencrypt/chance/sites/*.conf`. В каталоге размещены `http.conf` из `deploy/chance-edge.conf` и два файла по имени доменов. До выдачи сертификата каждый из них отклоняет TLS для своего домена. Входной прокси перезаписывает заголовки Host, X-Forwarded-For и X-Forwarded-Proto.
+
+Для проверки пути ACME задайте `CHANCE_PROXY` именем контейнера и выполните `bash deploy/chance-tls.sh chance2live.uz --local-check`. После появления DNS тот же скрипт без флага получает или обновляет сертификат. Для `api.chance2live.uz` используется отдельный вызов. Сертификаты Chance хранятся в собственном каталоге. Для автоматического продления запускайте скрипт по расписанию. Когда публичный HTTPS открывается, команда `chance_compose exec -T backend python manage.py configure_telegram --apply` проверяет доступность сервиса, задаёт вебхук и меню и подтверждает результат в Telegram.
+
 ## Разработка без Docker
 
 ```

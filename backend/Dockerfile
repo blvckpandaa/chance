@@ -12,7 +12,7 @@ RUN if [ "$INSTALL_DEV" = "1" ]; then pip install --no-cache-dir -r requirements
     else pip install --no-cache-dir -r requirements.txt; fi
 
 COPY . .
-RUN useradd -m app && chown -R app /app
+RUN useradd -m app && mkdir -p /data/media && chown -R app /app /data/media
 USER app
 
 EXPOSE 8000

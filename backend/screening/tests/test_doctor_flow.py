@@ -183,9 +183,19 @@ def test_patient_cannot_use_doctor_api(patient_user):
     assert c.get("/api/doctor/mammograms/").status_code == 403
 
 
-def test_attach_refuses_staff_phone(doctor):
-    resp = doctor.post("/api/doctor/patients/", {"phone": "+998901000001"}, format="json")
-    assert resp.status_code == 400
+@pytest.mark.parametrize("role", [Role.DOCTOR, Role.CLINIC_ADMIN, Role.SUPERADMIN])
+def test_attach_uses_separate_patient_record_for_staff_phone(doctor, clinic, role):
+    other = Clinic.objects.create(name="Клиника Б") if role != Role.SUPERADMIN else None
+    staff = User.objects.create_user("+998901000002", role=role, clinic=other)
+    result = attach(doctor, phone=staff.phone)
+    patient = User.objects.get(phone=staff.phone, role=Role.PATIENT)
+    assert result["id"] == patient.pk != staff.pk
+    assert patient.patient_profile.clinic == clinic
+    staff.refresh_from_db()
+    assert staff.role == role and staff.clinic == other
+    assert not PatientProfile.objects.filter(user=staff).exists()
+    assert attach(doctor, phone=staff.phone)["id"] == patient.pk
+    assert doctor.get("/api/doctor/patients/").json() == [result]
 
 
 def test_call_ml_polls_queue(settings):
@@ -263,6 +273,7 @@ def test_reanalysis_preserves_doctor_report(doctor, patient_user, unavailable):
 
 def test_attach_does_not_transfer_a_patient(doctor, patient_user):
     other = Clinic.objects.create(name="Other")
+    User.objects.create_user(patient_user.phone, role=Role.CLINIC_ADMIN, clinic=other)
     profile = patient_user.patient_profile
     profile.clinic = other
     profile.save()

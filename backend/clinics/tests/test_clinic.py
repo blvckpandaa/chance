@@ -58,12 +58,16 @@ def test_clinic_admin_cannot_touch_other_clinic(admin_user):
     assert c.get("/api/clinic/doctors/").json() == []
 
 
-def test_patient_phone_cannot_become_doctor(admin_user):
-    User.objects.create_user("+998903000030", role=Role.PATIENT)
+def test_doctor_gets_separate_identity_for_patient_phone(admin_user):
+    patient = User.objects.create_user("+998903000030", role=Role.PATIENT)
     resp = client(admin_user).post(
         "/api/clinic/doctors/", {"phone": "+998903000030", "full_name": "X"}, format="json"
     )
-    assert resp.status_code == 400
+    assert resp.status_code == 201
+    patient.refresh_from_db()
+    assert patient.role == Role.PATIENT and not patient.clinic_id
+    assert Doctor.objects.get().user_id != patient.id
+    assert resp.json()["credentials"]["login"] != patient.login
 
 
 def test_doctor_and_patient_have_no_access(clinic):

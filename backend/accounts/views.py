@@ -5,6 +5,7 @@ from django.conf import settings
 from django.db import transaction
 from django.utils.translation import gettext as _
 from rest_framework import status
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -14,6 +15,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from audit.log import audit
 from core.permissions import IsPatient, Role
 
+from .authentication import work_account_enabled, work_session
 from .models import OTPCode, PatientProfile, User
 from .serializers import (
     OTPRequestSerializer,
@@ -24,8 +26,8 @@ from .serializers import (
 from .sms import SmsError, send_sms, sms_enabled
 
 OTP_TEXT = {
-    "ru": "Код для входа: {code}. Никому его не сообщайте.",
-    "uz": "Kirish kodi: {code}. Uni hech kimga aytmang.",
+    "ru": "Код входа в кабинет пациентки Chance — {code}. Никому его не сообщайте.",
+    "uz": "Chance bemor kabinetiga kirish kodi — {code}. Uni hech kimga aytmang.",
 }
 
 
@@ -50,7 +52,7 @@ class OTPRequestView(APIView):
         ser.is_valid(raise_exception=True)
         phone = ser.validated_data["phone"]
         _otp, code = OTPCode.issue(phone)
-        user = User.objects.filter(phone=phone).first()
+        user = User.objects.filter(phone=phone, role=Role.PATIENT).first()
         lang = ser.validated_data.get("language", user.language if user else "ru")
         try:
             send_sms(phone, OTP_TEXT.get(lang, OTP_TEXT["ru"]).format(code=code))
@@ -81,35 +83,37 @@ class OTPVerifyView(APIView):
             otp = OTPCode.objects.filter(phone=phone, used=False).order_by("-created_at").first()
             ok = bool(otp and otp.verify(code))
         if not ok:
-            failed_user = User.objects.filter(phone=phone).first()
+            failed_user = User.objects.filter(phone=phone, role=Role.PATIENT).first()
             audit(request, "auth.login_failed", actor=failed_user, status_code=400)
             return Response({"detail": _("Неверный или устаревший код")}, status=400)
 
         with transaction.atomic():
-            user, created = User.objects.get_or_create(
+            user, created = User.objects.select_for_update().get_or_create(
                 phone=phone,
-                defaults={
-                    "role": Role.PATIENT,
-                    "language": ser.validated_data.get("language", "ru"),
-                },
+                role=Role.PATIENT,
+                defaults={"language": ser.validated_data.get("language", "ru")},
             )
-            if user.role == Role.PATIENT:
-                PatientProfile.objects.get_or_create(user=user)
-        if not user.is_active:
-            return Response({"detail": _("Аккаунт заблокирован")}, status=403)
+            if not user.is_active:
+                return Response({"detail": _("Аккаунт заблокирован")}, status=403)
+            PatientProfile.objects.get_or_create(user=user)
 
-        language = ser.validated_data.get("language")
-        if language and language != user.language:
-            user.language = language
-            user.save(update_fields=["language"])
+            language = ser.validated_data.get("language")
+            if language and language != user.language:
+                user.language = language
+                user.save(update_fields=["language"])
 
         return signed_in(request, user, created)
 
 
 def signed_in(request, user: User, created: bool, method: str = "login") -> Response:
+    work = method in {"staff", "staff_password"}
+    if (work and not work_account_enabled(user)) or (not work and user.role != Role.PATIENT):
+        raise PermissionDenied("account_unavailable")
     audit(request, f"auth.{method}", actor=user, status_code=200)
     refresh = RefreshToken.for_user(user)
     refresh["role"] = user.role
+    if work:
+        refresh["work_session"] = work_session(user)
     response = Response(
         {
             "access": str(refresh.access_token),

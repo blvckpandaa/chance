@@ -117,7 +117,7 @@ CORS_ALLOWED_ORIGINS = env_list(
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "accounts.authentication.AccountAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
@@ -127,10 +127,14 @@ REST_FRAMEWORK = {
         "otp_verify": "20/hour",
         "tg_start": "30/minute",
         "tg_verify": "90/minute",
+        "staff_login": "30/minute",
+        "staff_account": "10/minute",
+        "staff_password": "10/minute",
     },
 }
 
 SIMPLE_JWT = {
+    "TOKEN_REFRESH_SERIALIZER": "accounts.authentication.AccountRefreshSerializer",
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=14),
     "ROTATE_REFRESH_TOKENS": True,

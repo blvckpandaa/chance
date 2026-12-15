@@ -24,6 +24,7 @@
 .greeting::before { content: ""; position: absolute; top: 0; bottom: -3.125rem; left: calc(50% - 50vw); width: 100vw; background: var(--lavender); }
 .patient { overflow-x: clip; }
 .greeting > div { position: relative; }
+.patient-label { display: block; margin-bottom: 0.375rem; color: var(--action-hover); font-size: 0.9375rem; font-weight: 600; }
 .greeting p { color: var(--ink-2); margin-top: 0.75rem; max-width: 42rem; }
 .greeting h1 { font-weight: 570; }
 .greeting .demo-notice { margin: 0.5rem 0 0; font-weight: 500; font-size: 0.8125rem; color: var(--ink-2); }

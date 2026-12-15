@@ -1,0 +1,761 @@
+[
+  {
+    "region": "AN",
+    "name": "Shox Med Center",
+    "city": "Андижан",
+    "address": "ул. Юсуфа Отабекова, 5",
+    "phone": "+998552010300",
+    "service": "mammology",
+    "source": "https://andijan.clinics.uz/catalog/medical-centers/mammalogy",
+    "city_uz": "Andijon",
+    "address_uz": "Yusuf Otabekov ko‘chasi, 5",
+    "doctors": [
+      {
+        "name": "Расулова Дилфузахон Комилжон кизи",
+        "specialty": "oncomammologist",
+        "source": "https://andijan.clinics.uz/catalog/medical-centers/shox-med-center-andijan"
+      }
+    ]
+  },
+  {
+    "region": "AN",
+    "name": "MedicalPro",
+    "city": "Андижан",
+    "address": "ул. Абдулазиза Юлдашева, 51",
+    "phone": "+998952044004",
+    "service": "mammology",
+    "source": "https://andijan.clinics.uz/catalog/medical-centers/medicalpro",
+    "city_uz": "Andijon",
+    "address_uz": "Abdulaziz Yo‘ldoshev ko‘chasi, 51",
+    "doctors": [
+      {
+        "name": "Худайбердиева Мадина Жаббаровна",
+        "specialty": "mammologist",
+        "source": "https://ydoc.uz/andizhan/lpu/3772-klinika-medical-pro/vrachi/"
+      }
+    ]
+  },
+  {
+    "region": "AN",
+    "name": "Zam-zam med servis",
+    "city": "Андижан",
+    "address": "ул. Олтинкул, 36",
+    "phone": "+998883891313",
+    "service": "breast_ultrasound",
+    "source": "https://andijan.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Andijon",
+    "address_uz": "Oltinko‘l ko‘chasi, 36",
+    "doctors": [
+      {
+        "name": "Раззаков Джахонгир",
+        "specialty": "sonographer",
+        "source": "https://andijan.clinics.uz/catalog/medical-centers/zam-zam-med-servis"
+      }
+    ]
+  },
+  {
+    "region": "BU",
+    "name": "Бухарский филиал РСНПМЦ онкологии и радиологии",
+    "city": "Бухара",
+    "address": "ул. Гиждуван, 71",
+    "phone": "+998652285850",
+    "service": "mammology",
+    "source": "https://onko-bukhara.uz/polyclinic",
+    "name_uz": "Onkologiya va radiologiya markazining Buxoro filiali",
+    "city_uz": "Buxoro",
+    "address_uz": "G‘ijduvon ko‘chasi, 71",
+    "doctors": [
+      {
+        "name": "Islomova Muharram Rasulovna",
+        "specialty": "mammologist",
+        "source": "https://onko-bukhara.uz/polyclinic"
+      },
+      {
+        "name": "Ruziyeva Shaxlo Durdukulovna",
+        "specialty": "mammologist",
+        "source": "https://onko-bukhara.uz/polyclinic"
+      }
+    ]
+  },
+  {
+    "region": "BU",
+    "name": "Himchan Hospital",
+    "city": "Бухара",
+    "address": "ул. М. Икбола, 1А",
+    "phone": "+998787700830",
+    "service": "breast_ultrasound",
+    "source": "https://buhara.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Buxoro",
+    "address_uz": "M. Iqbol ko‘chasi, 1A",
+    "doctors": [
+      {
+        "name": "Жахонов Мирзохид Мустаким угли",
+        "specialty": "radiologist",
+        "source": "https://buhara.clinics.uz/catalog/medical-centers/himchan-hospital"
+      }
+    ]
+  },
+  {
+    "region": "BU",
+    "name": "Carmen Plus",
+    "city": "Бухара",
+    "address": "ул. Намозгох, 110",
+    "phone": "+998655050103",
+    "service": "mammography",
+    "source": "https://buhara.clinics.uz/catalog/medical-centers/carmen-plus",
+    "city_uz": "Buxoro",
+    "address_uz": "Namozgoh ko‘chasi, 110",
+    "doctors": []
+  },
+  {
+    "region": "JI",
+    "name": "Джизакский филиал Республиканского центра онкологии и радиологии",
+    "city": "Джизак",
+    "address": "ул. Саилгох, 26",
+    "phone": "+998722226401",
+    "service": "oncology",
+    "source": "https://djizak.clinics.uz/catalog/medical-centers/oncology/dzhizakskiy-filial-respublikanskogo-tsentra-onkologii-i-radiologii",
+    "name_uz": "Respublika onkologiya va radiologiya markazining Jizzax filiali",
+    "city_uz": "Jizzax",
+    "address_uz": "Sayilgoh ko‘chasi, 26",
+    "doctors": [
+      {
+        "name": "Ибрагимов Дилшод",
+        "specialty": "oncomammologist",
+        "source": "https://www.adm.uz/yangiliklar/pink-power-day-at-adm-global.htm"
+      }
+    ]
+  },
+  {
+    "region": "JI",
+    "name": "Диагностический центр Doctor A",
+    "city": "Джизак",
+    "address": "ул. Улугбек, 8А",
+    "phone": "+998722241055",
+    "service": "breast_ultrasound",
+    "source": "https://djizak.clinics.uz/catalog/medical-centers/doctor-a-djizak",
+    "name_uz": "Doctor A diagnostika markazi",
+    "city_uz": "Jizzax",
+    "address_uz": "Ulug‘bek ko‘chasi, 8A",
+    "doctors": [
+      {
+        "name": "Шомурадов Ахрор Ахмедович",
+        "specialty": "sonographer",
+        "source": "https://djizak.clinics.uz/catalog/medical-centers/doctor-a-djizak/doc/shomurodov-ahror-axmedovich"
+      },
+      {
+        "name": "Кодиркулова Наргис Эгамбердиевна",
+        "specialty": "sonographer",
+        "source": "https://djizak.clinics.uz/catalog/medical-centers/doctor-a-djizak/doc/qodirqulova-nargis-egamberdiyevna"
+      }
+    ]
+  },
+  {
+    "region": "JI",
+    "name": "Fast Med",
+    "city": "Джизак",
+    "address": "ул. Пахтакорская, 24",
+    "phone": "+998955040044",
+    "service": "oncology",
+    "source": "https://djizak.clinics.uz/catalog/medical-centers/fast-med",
+    "city_uz": "Jizzax",
+    "address_uz": "Paxtakor ko‘chasi, 24",
+    "doctors": []
+  },
+  {
+    "region": "QA",
+    "name": "Brosmed",
+    "city": "Карши",
+    "address": "ул. Насаф, 31",
+    "phone": "+998970704747",
+    "service": "mammography",
+    "source": "https://karshi.clinics.uz/catalog/medical-centers/brosmed",
+    "city_uz": "Qarshi",
+    "address_uz": "Nasaf ko‘chasi, 31",
+    "doctors": [
+      {
+        "name": "Хамраев Бекзод Джурамуродович",
+        "specialty": "oncomammologist",
+        "source": "https://karshi.clinics.uz/catalog/medical-centers/brosmed/doc/hamraev-bekzod-dzhuramurodovich"
+      },
+      {
+        "name": "Бозорова Азиза Илесовна",
+        "specialty": "mammologist",
+        "source": "https://karshi.clinics.uz/catalog/medical-centers/brosmed/doc/bozorova-aziza-ilesovna"
+      }
+    ]
+  },
+  {
+    "region": "QA",
+    "name": "Nasaf Medical Center",
+    "city": "Карши",
+    "address": "3-й микрорайон, ул. Алишера Навои, 49А",
+    "phone": "+998752210275",
+    "service": "breast_ultrasound",
+    "source": "https://karshi.clinics.uz/catalog/medical-centers/nasaf-medical-center",
+    "city_uz": "Qarshi",
+    "address_uz": "3-mavze, Alisher Navoiy ko‘chasi, 49A",
+    "doctors": [
+      {
+        "name": "Элбеков Элдор Фарход угли",
+        "specialty": "sonographer",
+        "source": "https://karshi.clinics.uz/catalog/medical-centers/nasaf-medical-center/doc/elbekov-eldor-farhod-ugli"
+      }
+    ]
+  },
+  {
+    "region": "QA",
+    "name": "Alfa Med Test",
+    "city": "Карши",
+    "address": "ул. Насаф, 7/48",
+    "phone": "+998752278100",
+    "service": "breast_ultrasound",
+    "source": "https://karshi.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Qarshi",
+    "address_uz": "Nasaf ko‘chasi, 7/48",
+    "doctors": []
+  },
+  {
+    "region": "NW",
+    "name": "Навоийский филиал РСНПМЦ онкологии и радиологии",
+    "city": "Навои",
+    "address": "ул. Жанубий, 5А",
+    "phone": "+998795321088",
+    "service": "oncology",
+    "source": "https://reg.ssv.uz/Home/HospitalDetailInfo?hospitalINN=203129954",
+    "name_uz": "Onkologiya va radiologiya markazining Navoiy filiali",
+    "city_uz": "Navoiy",
+    "address_uz": "Janubiy ko‘chasi, 5A",
+    "doctors": [
+      {
+        "name": "Шавқиддин Нурмаматов",
+        "specialty": "oncomammologist",
+        "source": "https://t.me/cancercenteruz/16160"
+      }
+    ]
+  },
+  {
+    "region": "NW",
+    "name": "Orient Clinic",
+    "city": "Навои",
+    "address": "р-н Кармана, ул. Навои, 227",
+    "phone": "+998792220003",
+    "service": "breast_ultrasound",
+    "source": "https://orimed.uz/clinics/orient-clinic-navoi",
+    "city_uz": "Navoiy",
+    "address_uz": "Karmana tumani, Navoiy ko‘chasi, 227",
+    "doctors": [
+      {
+        "name": "Otamurod Bobomurodov",
+        "specialty": "sonographer",
+        "source": "https://orimed.uz/clinics/orient-clinic-navoi"
+      },
+      {
+        "name": "Shononova Gavhar",
+        "specialty": "sonographer",
+        "source": "https://orimed.uz/doctors?specialty=uzi"
+      }
+    ]
+  },
+  {
+    "region": "NW",
+    "name": "Erkin Nurota Shifo",
+    "city": "Навои",
+    "address": "ул. Махмуд Тараби, 109Б",
+    "phone": "+998913381731",
+    "service": "breast_ultrasound",
+    "source": "https://navoi.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Navoiy",
+    "address_uz": "Mahmud Torobiy ko‘chasi, 109B",
+    "doctors": []
+  },
+  {
+    "region": "NG",
+    "name": "Андрология-Н",
+    "city": "Наманган",
+    "address": "ул. Тинчлик, 62",
+    "phone": "+998692101414",
+    "service": "mammology",
+    "source": "https://namangan.clinics.uz/catalog/medical-centers/mammalogy",
+    "name_uz": "Andrologiya-N",
+    "city_uz": "Namangan",
+    "address_uz": "Tinchlik ko‘chasi, 62",
+    "doctors": [
+      {
+        "name": "Икрамова Муаттар Махмудовна",
+        "specialty": "mammologist",
+        "source": "https://med24.uz/klinika/andrologiya-n/mammolog"
+      }
+    ]
+  },
+  {
+    "region": "NG",
+    "name": "Doctor A",
+    "city": "Наманган",
+    "address": "ул. Бабуршох, 2",
+    "phone": "+998787774125",
+    "service": "breast_ultrasound",
+    "source": "https://namangan.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Namangan",
+    "address_uz": "Baburshoh ko‘chasi, 2",
+    "doctors": [
+      {
+        "name": "Хамраев Ботиржон Одилжонович",
+        "specialty": "sonographer",
+        "source": "https://namangan.clinics.uz/catalog/medical-centers/doctor-a"
+      }
+    ]
+  },
+  {
+    "region": "NG",
+    "name": "Fotima Medical Plaza",
+    "city": "Наманган",
+    "address": "ул. Бобуршох, 137А",
+    "phone": "+998505005455",
+    "service": "breast_ultrasound",
+    "source": "https://namangan.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Namangan",
+    "address_uz": "Boburshoh ko‘chasi, 137A",
+    "doctors": [
+      {
+        "name": "Юсупова Дилбар",
+        "specialty": "sonographer",
+        "source": "https://namangan.clinics.uz/catalog/medical-centers/fotima-medical-plaza"
+      }
+    ]
+  },
+  {
+    "region": "QR",
+    "name": "Каракалпакский филиал РСНПМЦ онкологии и радиологии",
+    "city": "Нукус",
+    "address": "ул. Джуманазарова, 29",
+    "phone": "+998612226059",
+    "service": "oncology",
+    "source": "https://qronkologiya.uz/ru/",
+    "name_uz": "Onkologiya va radiologiya markazining Qoraqalpog‘iston filiali",
+    "city_uz": "Nukus",
+    "address_uz": "Jumanazarov ko‘chasi, 29",
+    "doctors": [
+      {
+        "name": "Аллабергенов Алишер Жумамуротович",
+        "specialty": "oncomammologist",
+        "source": "https://api-portal.gov.uz/uploads/edd0fc7c-6ea9-2cbd-737e-c9a6578fea4d_media_2928.pdf#page=14"
+      }
+    ]
+  },
+  {
+    "region": "QR",
+    "name": "Innova Expert",
+    "city": "Нукус",
+    "address": "ул. А. Шамуратова, 94А",
+    "phone": "+998551070077",
+    "service": "breast_ultrasound",
+    "source": "https://nks.innova.uz/rus/prices",
+    "city_uz": "Nukus",
+    "address_uz": "A. Shamuratov ko‘chasi, 94A",
+    "doctors": [
+      {
+        "name": "Бердимбетов Дамир Муратович",
+        "specialty": "sonographer",
+        "source": "https://nukus.clinics.uz/catalog/medical-centers/innova-expert-nukus/doc/berdimbetov-damir-muratovich"
+      },
+      {
+        "name": "Юсупова Зайда Юсуповна",
+        "specialty": "sonographer",
+        "source": "https://nukus.clinics.uz/catalog/medical-centers/innova-expert-nukus"
+      }
+    ]
+  },
+  {
+    "region": "QR",
+    "name": "My Doctor Lab",
+    "city": "Нукус",
+    "address": "ул. Коклемзар, 113",
+    "phone": "+998913838863",
+    "service": "breast_ultrasound",
+    "source": "https://nukus.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Nukus",
+    "address_uz": "Ko‘klemzar ko‘chasi, 113",
+    "doctors": []
+  },
+  {
+    "region": "SA",
+    "name": "Marokand Hospital",
+    "city": "Самарканд",
+    "address": "шоссе М-37 Самарканд — Бухара, 42",
+    "phone": "+998557020303",
+    "service": "mammography",
+    "source": "https://samarkand.clinics.uz/catalog/medical-centers/marokand-hospital",
+    "city_uz": "Samarqand",
+    "address_uz": "M-37 Samarqand — Buxoro shossesi, 42",
+    "doctors": [
+      {
+        "name": "Ильесова Камола Ибадуллаевна",
+        "specialty": "oncomammologist",
+        "source": "https://med24.uz/doctor/ilyosova-kamola-ibadullaevna"
+      }
+    ]
+  },
+  {
+    "region": "SA",
+    "name": "Doctor O Medical Center",
+    "city": "Самарканд",
+    "address": "массив Согдианы, 10А",
+    "phone": "+998662228600",
+    "service": "mammology",
+    "source": "https://samarkand.clinics.uz/catalog/medical-centers/doctor-o-medical-center",
+    "city_uz": "Samarqand",
+    "address_uz": "Sug‘diyona mavzesi, 10A",
+    "doctors": [
+      {
+        "name": "Рахмонов Камол",
+        "specialty": "mammologist",
+        "source": "https://samarkand.clinics.uz/catalog/medical-centers/doctor-o-medical-center/doc/rahmonov-kamol"
+      }
+    ]
+  },
+  {
+    "region": "SA",
+    "name": "Shifokor - LDA",
+    "city": "Самарканд",
+    "address": "ул. Термез, 67А",
+    "phone": "+998662353344",
+    "service": "mammology",
+    "source": "https://samarkand.clinics.uz/catalog/medical-centers/shifokor-lda",
+    "city_uz": "Samarqand",
+    "address_uz": "Termiz ko‘chasi, 67A",
+    "doctors": [
+      {
+        "name": "Азизова Мадина Султанмурадовна",
+        "specialty": "oncomammologist",
+        "source": "https://samarkand.clinics.uz/catalog/medical-centers/shifokor-lda/doc/azizova-madina-sultanmuradovna"
+      }
+    ]
+  },
+  {
+    "region": "SU",
+    "name": "Mashhura Med Servis",
+    "city": "Термез",
+    "address": "ул. Беруни, 2",
+    "phone": "+998554524990",
+    "service": "mammography",
+    "source": "https://termez.clinics.uz/catalog/medical-centers/mashhura-med-servis",
+    "city_uz": "Termiz",
+    "address_uz": "Beruniy ko‘chasi, 2",
+    "doctors": [
+      {
+        "name": "Рамазонов Шерзод Бозорович",
+        "specialty": "radiologist",
+        "source": "https://ydoc.uz/termez/lpu/4055-klinika-mashhura-med-servis/vrachi/"
+      }
+    ]
+  },
+  {
+    "region": "SU",
+    "name": "Диагностический центр Shukrona",
+    "city": "Денауский район",
+    "address": "махалля Водий, ул. Шифокорлар",
+    "phone": "+998956500535",
+    "service": "mammography",
+    "source": "https://termez.clinics.uz/catalog/medical-centers/shukrona-diagnosticheskiy-tsentr",
+    "name_uz": "Shukrona diagnostika markazi",
+    "city_uz": "Denov tumani",
+    "address_uz": "Vodiy mahallasi, Shifokorlar ko‘chasi",
+    "doctors": [
+      {
+        "name": "Нуров Нодиржон Чоршанбиевич",
+        "specialty": "sonographer",
+        "source": "https://termez.clinics.uz/catalog/medical-centers/shukrona-diagnosticheskiy-tsentr"
+      }
+    ]
+  },
+  {
+    "region": "SU",
+    "name": "Shifo Dil",
+    "city": "Денауский район",
+    "address": "сельский сход граждан Фергана, ул. Янги Рузгор-2, 1",
+    "phone": "+998993400039",
+    "service": "breast_ultrasound",
+    "source": "https://termez.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Denov tumani",
+    "address_uz": "Farg‘ona QFY, Yangi Ro‘zg‘or-2 ko‘chasi, 1",
+    "doctors": [
+      {
+        "name": "Абдуллаева Дилбар Чориевна",
+        "specialty": "sonographer",
+        "source": "https://termez.clinics.uz/catalog/medical-centers/shifo-dil/doc/abdullaeva-dilbar-chorievna"
+      }
+    ]
+  },
+  {
+    "region": "SI",
+    "name": "RDM клиника",
+    "city": "Гулистан",
+    "address": "ул. Ибн Сина, 21",
+    "phone": "+998957771080",
+    "service": "breast_ultrasound",
+    "source": "https://gulistan.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "name_uz": "RDM klinikasi",
+    "city_uz": "Guliston",
+    "address_uz": "Ibn Sino ko‘chasi, 21",
+    "doctors": [
+      {
+        "name": "Рисбоев Ильхом Таджикулович",
+        "specialty": "oncologist",
+        "source": "https://gulistan.clinics.uz/catalog/medical-centers/rdm-klinika/doc/risboev-ilhom-tadzhikulovich"
+      },
+      {
+        "name": "Узайдуллаева Турсуной Ибрагимовна",
+        "specialty": "sonographer",
+        "source": "https://gulistan.clinics.uz/catalog/medical-centers/rdm-klinika/doc/uzajdullaeva-tursunoj-ibragimovna"
+      }
+    ]
+  },
+  {
+    "region": "SI",
+    "name": "MDS-Darmon",
+    "city": "Гулистан",
+    "address": "ул. Халклар Дустлиги, 9",
+    "phone": "+998943507755",
+    "service": "breast_ultrasound",
+    "source": "https://gulistan.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Guliston",
+    "address_uz": "Xalqlar Do‘stligi ko‘chasi, 9",
+    "doctors": [
+      {
+        "name": "Шамшутдинова Динара Сапаровна",
+        "specialty": "sonographer",
+        "source": "https://ydoc.uz/gulistan/lpu/3965-klinika-darmon-klinika/vrachi/"
+      }
+    ]
+  },
+  {
+    "region": "SI",
+    "name": "Xanifa Med",
+    "city": "Гулистан",
+    "address": "махалля Дустлик, ул. Равнак, 103А",
+    "phone": "+998954100909",
+    "service": "breast_ultrasound",
+    "source": "https://gulistan.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Guliston",
+    "address_uz": "Do‘stlik mahallasi, Ravnaq ko‘chasi, 103A",
+    "doctors": []
+  },
+  {
+    "region": "TK",
+    "name": "MDS Service",
+    "city": "Ташкент",
+    "address": "Яшнабадский район, ул. Боткина, 110/3",
+    "phone": "+998781132562",
+    "service": "mammography",
+    "source": "https://clinics.uz/catalog/medical-centers/diagnostic-center/mammography",
+    "city_uz": "Toshkent",
+    "address_uz": "Yashnobod tumani, Botkin ko‘chasi, 110/3",
+    "doctors": [
+      {
+        "name": "Шофайзиева Зухра Шомурадовна",
+        "specialty": "oncomammologist",
+        "source": "https://mds.uz/services/mammolog/"
+      }
+    ]
+  },
+  {
+    "region": "TK",
+    "name": "Women’s Life Clinic",
+    "city": "Ташкент",
+    "address": "Яшнабадский район, ул. Олтинтепа, 32",
+    "phone": "+998781136828",
+    "service": "mammography",
+    "source": "https://womenslife.uz/category/uslugi/",
+    "city_uz": "Toshkent",
+    "address_uz": "Yashnobod tumani, Oltintepa ko‘chasi, 32",
+    "doctors": [
+      {
+        "name": "Захидова Азиза Ходжиакбаровна",
+        "specialty": "oncomammologist",
+        "source": "https://womenslife.uz/speczialisty/"
+      }
+    ]
+  },
+  {
+    "region": "TK",
+    "name": "Ташкентский городской филиал РСНПМЦОиР",
+    "city": "Ташкент",
+    "address": "Чиланзарский район, ул. Багистан, 1",
+    "phone": "+998712787319",
+    "service": "mammology",
+    "source": "https://tashoncocenter.uz/",
+    "name_uz": "Onkologiya va radiologiya markazining Toshkent shahar filiali",
+    "city_uz": "Toshkent",
+    "address_uz": "Chilonzor tumani, Bog‘iston ko‘chasi, 1",
+    "doctors": [
+      {
+        "name": "Алиева Дилфуза Рустамовна",
+        "specialty": "oncomammologist",
+        "source": "https://tashoncocenter.uz/otdelenie-opuxoley-molochnx-jelez"
+      }
+    ]
+  },
+  {
+    "region": "TO",
+    "name": "Savriya diagnostika markazi",
+    "city": "Чирчик",
+    "address": "ул. Ал-Фаргоний, 5",
+    "phone": "+998717171772",
+    "service": "breast_ultrasound",
+    "source": "https://chirchik.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Chirchiq",
+    "address_uz": "Al-Farg‘oniy ko‘chasi, 5",
+    "doctors": [
+      {
+        "name": "Султанбаева Дилноза",
+        "specialty": "sonographer",
+        "source": "https://chirchik.clinics.uz/catalog/medical-centers/savriya-diagnostika-markazi"
+      }
+    ]
+  },
+  {
+    "region": "TO",
+    "name": "Ventra Med",
+    "city": "Чирчик",
+    "address": "ул. П. Юсупова, 22",
+    "phone": "+998717166159",
+    "service": "breast_ultrasound",
+    "source": "https://chirchik.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Chirchiq",
+    "address_uz": "P. Yusupov ko‘chasi, 22",
+    "doctors": [
+      {
+        "name": "Муслимова Ситора Ашуровна",
+        "specialty": "sonographer",
+        "source": "https://chirchik.clinics.uz/catalog/medical-centers/uzi"
+      }
+    ]
+  },
+  {
+    "region": "TO",
+    "name": "NANOMED",
+    "city": "Чирчик",
+    "address": "ул. Амира Темура, 2А",
+    "phone": "+998990060880",
+    "service": "breast_ultrasound",
+    "source": "https://chirchik.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Chirchiq",
+    "address_uz": "Amir Temur ko‘chasi, 2A",
+    "doctors": [
+      {
+        "name": "Гулямова Гульноза Рустамовна",
+        "specialty": "sonographer",
+        "source": "https://ydoc.uz/chirchik/lpu/3841-medicinskiy-centr-nanomed/vrachi/"
+      }
+    ]
+  },
+  {
+    "region": "FA",
+    "name": "Sher Med Clinic",
+    "city": "Коканд",
+    "address": "ул. Мунаввар, 7",
+    "phone": "+998916913940",
+    "service": "mammology",
+    "source": "https://kokand.clinics.uz/uzb/catalog/medical-centers/sher-med-clinic",
+    "city_uz": "Qo‘qon",
+    "address_uz": "Munavvar ko‘chasi, 7",
+    "doctors": [
+      {
+        "name": "Usmonaliev Xasanjon Foziljon ugli",
+        "specialty": "oncomammologist",
+        "source": "https://kokand.clinics.uz/uzb/catalog/medical-centers/sher-med-clinic/doc/usmanaliyev-xasanjon-foziljon-ugli"
+      }
+    ]
+  },
+  {
+    "region": "FA",
+    "name": "Ibn Sino Klinika",
+    "city": "Фергана",
+    "address": "ул. Комус, 51А",
+    "phone": "+998954019400",
+    "service": "breast_ultrasound",
+    "source": "https://fergana.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Farg‘ona",
+    "address_uz": "Qomus ko‘chasi, 51A",
+    "doctors": [
+      {
+        "name": "Турсунов Сайфур Холматжанович",
+        "specialty": "sonographer",
+        "source": "https://fergana.clinics.uz/catalog/medical-centers/ibn-sino-klinika/doc/tursunov-sayfur-holmatzhanovich"
+      }
+    ]
+  },
+  {
+    "region": "FA",
+    "name": "MDM — Maslahat Diagnostika Markazi",
+    "city": "Фергана",
+    "address": "ул. Узбекистон Овози, 1А",
+    "phone": "+998732449100",
+    "service": "breast_ultrasound",
+    "source": "https://fergana.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
+    "city_uz": "Farg‘ona",
+    "address_uz": "O‘zbekiston Ovozi ko‘chasi, 1A",
+    "doctors": [
+      {
+        "name": "Кушакова Музайё Хусановна",
+        "specialty": "sonographer",
+        "source": "https://fergana.clinics.uz/catalog/medical-centers/mdm-maslahat-diagnostika-markazi"
+      }
+    ]
+  },
+  {
+    "region": "XO",
+    "name": "SurgeMed",
+    "city": "Ургенч",
+    "address": "ул. Аль-Хорезми, 96А",
+    "phone": "+998622277026",
+    "service": "mammology",
+    "source": "https://surgemed.uz/napravleniya/mammology/",
+    "city_uz": "Urganch",
+    "address_uz": "Al-Xorazmiy ko‘chasi, 96A",
+    "doctors": [
+      {
+        "name": "Хакимова Гулнора Абдушарибовна",
+        "specialty": "oncomammologist",
+        "source": "https://surgemed.uz/doctors/doctor-hakimova/"
+      },
+      {
+        "name": "Собиров Нуриддин Абдуллаевич",
+        "specialty": "mammologist",
+        "source": "https://surgemed.uz/doctors/sobirov-nuraddin-abdullaevich/"
+      }
+    ]
+  },
+  {
+    "region": "XO",
+    "name": "IBN SINO MED CENTER",
+    "city": "Ургенч",
+    "address": "ул. Узбекистон Овози, 35/2",
+    "phone": "+998972110371",
+    "service": "mammography",
+    "source": "https://urgench.clinics.uz/catalog/medical-centers/ibn-sino-med-center-urgench",
+    "city_uz": "Urganch",
+    "address_uz": "O‘zbekiston Ovozi ko‘chasi, 35/2",
+    "doctors": []
+  },
+  {
+    "region": "XO",
+    "name": "Хорезмский филиал РСНПМЦ онкологии и радиологии",
+    "city": "Ургенч",
+    "address": "ул. Абдульгази Бахадырхана, 176",
+    "phone": "+998555155568",
+    "service": "oncology",
+    "source": "https://yandex.uz/maps/org/47655134553/",
+    "name_uz": "Onkologiya va radiologiya markazining Xorazm filiali",
+    "city_uz": "Urganch",
+    "address_uz": "Abulg‘ozi Bahodirxon ko‘chasi, 176",
+    "doctors": [
+      {
+        "name": "Ражапов Жамшид Бахтиёрович",
+        "specialty": "oncologic_surgeon",
+        "source": "https://onco.tj/%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%B8-%D1%81%D1%8A%D0%B5%D0%B7%D0%B4%D0%B0/?participants_page=5"
+      }
+    ]
+  }
+]

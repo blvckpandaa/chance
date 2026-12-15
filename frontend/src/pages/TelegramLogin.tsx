@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import Icon from "../components/Icon";
 import { ApiError } from "../lib/api";
-import { useAuth } from "../lib/auth";
 import { beginLogin, exchange, loadBridge, type Session, type Ticket } from "../lib/telegram";
 
 function failure(err: unknown, mini: boolean) {
@@ -15,9 +14,8 @@ function failure(err: unknown, mini: boolean) {
   return mini ? "telegram.reopen" : "telegram.expired";
 }
 
-export default function TelegramLogin({ mini }: { mini: boolean }) {
+export default function TelegramLogin({ mini, onSession }: { mini: boolean; onSession: (data: Session) => void }) {
   const { t, i18n } = useTranslation();
-  const { setSession } = useAuth();
   const [challenge, setChallenge] = useState<Ticket>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,8 +27,8 @@ export default function TelegramLogin({ mini }: { mini: boolean }) {
   const active = useRef(false);
   // StrictMode remounts effects. A signed Mini App launch is redeemable only once.
   const miniStart = useRef<Promise<Ticket | Session>>();
-  const accept = useRef(setSession);
-  accept.current = setSession;
+  const accept = useRef(onSession);
+  accept.current = onSession;
 
   useEffect(() => {
     let ignore = false;
@@ -48,7 +46,7 @@ export default function TelegramLogin({ mini }: { mini: boolean }) {
     void start().then(data => {
       if (ignore) return;
       if ("access" in data) {
-        accept.current(data.access, data.refresh, data.user);
+        accept.current(data);
         return;
       }
       setChallenge(data);
@@ -74,7 +72,7 @@ export default function TelegramLogin({ mini }: { mini: boolean }) {
         const data = await exchange(ticket, value);
         if (!active.current) return;
         if ("access" in data) {
-          setSession(data.access, data.refresh, data.user);
+          onSession(data);
           return;
         }
         await new Promise(resolve => window.setTimeout(resolve, 1000));

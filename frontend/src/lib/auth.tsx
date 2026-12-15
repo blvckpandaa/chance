@@ -1,6 +1,6 @@
 import { Fragment, createContext, startTransition, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-import { api, tokens, type Role, type User } from "./api";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { api, miniApp, tokens, type Role, type User } from "./api";
 import { setLang, type Lang } from "./i18n";
 import { clearQuizDrafts } from "./quizDraft";
 
@@ -17,6 +17,7 @@ const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(Boolean(tokens.access));
 
@@ -30,6 +31,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const current = await api<User>("/me/");
       if (version !== tokens.version) return;
+      if (miniApp() && current.role !== "patient") {
+        tokens.clear();
+        setUser(null);
+        return;
+      }
       clearQuizDrafts(current.id);
       setUser(current);
       if (current.language) setLang(current.language);
@@ -54,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const changeLanguage = async (language: Lang) => {
-    if (user) {
+    if (user && !/^\/(staff\/login|login|telegram)\/?$/i.test(pathname)) {
       await api("/me/", { method: "PATCH", body: { language } });
       setUser((current) => current?.id === user.id ? { ...current, language } : current);
     }
@@ -86,7 +92,8 @@ export function useAuth(): AuthState {
 export function RequireRole({ roles, children }: { roles: Role[]; children: ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) return null;
-  if (!user) return <Navigate to="/login" replace />;
-  if (!roles.includes(user.role)) return <Navigate to="/" replace />;
+  if (!user || !roles.includes(user.role) || (miniApp() && user.role !== "patient")) {
+    return <Navigate to={roles.includes("patient") || miniApp() ? "/login" : "/staff/login"} replace />;
+  }
   return <Fragment key={user.id}>{children}</Fragment>;
 }

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorText, type PatientProfile } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
+import RegionSelect from "../../components/RegionSelect";
 
 export default function ProfileForm({ onSaved }: { onSaved?: () => void }) {
   const { t } = useTranslation();
@@ -10,6 +11,7 @@ export default function ProfileForm({ onSaved }: { onSaved?: () => void }) {
   const [firstName, setFirstName] = useState(p?.first_name ?? "");
   const [lastName, setLastName] = useState(p?.last_name ?? "");
   const [birthDate, setBirthDate] = useState(p?.birth_date ?? "");
+  const [region, setRegion] = useState(p?.region ?? "");
   const [consent, setConsent] = useState(p?.consent_given ?? false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -27,6 +29,7 @@ export default function ProfileForm({ onSaved }: { onSaved?: () => void }) {
           first_name: firstName,
           last_name: lastName,
           birth_date: birthDate || null,
+          region,
           consent_given: consent,
         },
       });
@@ -56,7 +59,9 @@ export default function ProfileForm({ onSaved }: { onSaved?: () => void }) {
           <label htmlFor="birth_date">{t("profile.birthDate")}</label>
           <input id="birth_date" type="date" autoComplete="bday" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
         </div>
+        <RegionSelect value={region} onChange={setRegion} optional />
       </div>
+      <p className="small muted">{t("directory.preference")}</p>
       <label className="check" style={{ marginTop: "1.25rem" }}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>{t("profile.consent")}</span>

@@ -54,7 +54,9 @@ class DoctorPatientsView(APIView):
 
     def get(self, request):
         clinic = doctor_clinic(request.user)
-        qs = PatientProfile.objects.filter(clinic=clinic).select_related("user")
+        qs = PatientProfile.objects.filter(clinic=clinic, user__role=Role.PATIENT).select_related(
+            "user"
+        )
         q = request.query_params.get("q", "").strip()
         if q.startswith("+") or q.isdigit():
             qs = qs.filter(user__phone__contains=q.lstrip("+"))
@@ -69,9 +71,7 @@ class DoctorPatientsView(APIView):
         ser = AttachPatientSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         d = ser.validated_data
-        user, _ = User.objects.get_or_create(phone=d["phone"], defaults={"role": Role.PATIENT})
-        if user.role != Role.PATIENT:
-            raise ValidationError({"phone": "Этот номер принадлежит сотруднику"})
+        user, _ = User.objects.get_or_create(phone=d["phone"], role=Role.PATIENT)
         profile, _ = PatientProfile.objects.select_for_update().get_or_create(user=user)
         if profile.clinic_id and profile.clinic_id != clinic.pk:
             raise ValidationError({"phone": "Нельзя изменить клинику пациентки при добавлении"})

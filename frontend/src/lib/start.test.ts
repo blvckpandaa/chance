@@ -9,12 +9,12 @@ const account: User = {
   },
 };
 
-test("public tasks stay inside the current role and cannot provide arbitrary redirect URLs", () => {
+test("patient tasks require a patient session and cannot provide arbitrary redirect URLs", () => {
   expect(readStart("?start=https://example.com")).toBeNull();
   expect(readStart("?start=/admin")).toBeNull();
-  expect(startPath({ ...account, role: "doctor" }, "risk")).toBe("/doctor");
-  expect(startPath({ ...account, role: "clinic_admin" }, "visit")).toBe("/clinic");
-  expect(startPath({ ...account, role: "superadmin" }, "results")).toBe("/admin");
+  expect(startPath({ ...account, role: "doctor" }, "risk")).toBe("/login?start=risk");
+  expect(startPath({ ...account, role: "clinic_admin" }, "visit")).toBe("/login?start=visit");
+  expect(startPath({ ...account, role: "superadmin" }, "results")).toBe("/login?start=results");
 });
 
 test("the questionnaire needs a birth date, booking needs consent, and reports have a direct path", () => {

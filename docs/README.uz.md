@@ -18,13 +18,17 @@ Bu misolda qabul vaqti band qilinmaydi va xabar yuborilmaydi.
 
 ## Shaxsiy kabinetda
 
-Ilk bor kirganingizda Telegram orqali oʻz +998 raqamingizni tasdiqlaysiz. Soʻrovnomani toʻldirib, klinika va qabul vaqtini tanlashingiz mumkin. Telegram orqali eslatma olish uchun profilingizda bu imkoniyatni yoqing.
+[Sayt](https://chance2live.uz/login) va [Telegram Mini App](https://t.me/chance_med_bot) orqali bir xil shaxsiy kabinetga kirasiz. Birinchi marta kirganingizda Telegram orqali oʻz +998 raqamingizni tasdiqlang. Saytga kirish uchun bot yuborgan kodni ham kiriting. Soʻrovnomani toʻldirib, klinika va qabul vaqtini tanlashingiz mumkin. Telegram orqali eslatma olish uchun profilingizda bu imkoniyatni yoqing.
 
 ![Soʻrovnoma, shifokor qabuli va tekshiruv xulosasi](media/patient.jpg)
 
 *Rasmlarda ilovaning ruscha versiyasi koʻrsatilgan. Undagi bemorlar va tekshiruv natijalari misol uchun oʻylab topilgan.*
 
 Shifokor mammografiya suratlarini koʻrib, xulosa yozadi. Siz «Qabul» boʻlimida suratni, xulosani va BI-RADS toifasining izohini koʻrasiz. Qoʻshimcha tekshiruv kerak boʻlsa, tegishli yoʻllanma boʻyicha yana qabulga yozilishingiz mumkin.
+
+## Klinikalar uchun kirish
+
+Shifokorlar va administratorlar [ish kabinetiga](https://chance2live.uz/staff/login) klinika kodi, shaxsiy login va parol bilan kiradi. Bu maʼlumotlarni sizni taklif qilgan administrator beradi. Telefon raqami bir xil boʻlsa ham, ish kabineti va bemorning shaxsiy kabineti alohida ishlaydi.
 
 ## Baholashning chegaralari
 

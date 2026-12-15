@@ -11,6 +11,7 @@ interface Clinic {
   id: number;
   name: string;
   city: string;
+  region?: string;
   address: string;
 }
 
@@ -74,6 +75,8 @@ export default function AppointmentsCard({
   onVisit?: (visit?: Appointment) => void;
 }) {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const region = user?.profile?.region;
   const [mine, setMine] = useState<Appointment[]>([]);
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const selected = referrals.find((m) => m.id === selectedId);
@@ -99,7 +102,7 @@ export default function AppointmentsCard({
     api<Clinic[]>("/clinics/").then(
       (list) => {
         setClinics(list);
-        if (list.length === 1) setClinic(String(list[0].id));
+        if (list.length === 1) setClinic(current => current || String(list[0].id));
       },
       () => setClinics([]),
     );
@@ -175,19 +178,27 @@ export default function AppointmentsCard({
     );
   }
 
+  const local = region ? clinics.filter(c => c.region === region) : [];
+  const other = clinics.filter(c => c.region !== region);
+  const option = (c: Clinic) => (
+    <option key={c.id} value={c.id}>
+      {c.name}{c.city && ` (${c.city})`}
+    </option>
+  );
+
   return (
     <section className="stall">
-      <h2>{t("appointments.title")}</h2>
+      <h2>{t("directory.online")}</h2>
       <div className="field">
         <label htmlFor="clinic">{t("appointments.clinic")}</label>
         <select id="clinic" value={clinic} onChange={(e) => setClinic(e.target.value)}>
           <option value="">{t("appointments.chooseClinic")}</option>
-          {clinics.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-              {c.city && ` (${c.city})`}
-            </option>
-          ))}
+          {local.length ? (
+            <>
+              <optgroup label={t("directory.local")}>{local.map(option)}</optgroup>
+              {other.length > 0 && <optgroup label={t("directory.others")}>{other.map(option)}</optgroup>}
+            </>
+          ) : clinics.map(option)}
         </select>
       </div>
       {referral && (

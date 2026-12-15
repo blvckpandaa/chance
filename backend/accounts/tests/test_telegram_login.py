@@ -3,14 +3,18 @@ import hmac
 import json
 import re
 import time
+from importlib import import_module
 from unittest.mock import patch
 from urllib.parse import urlencode
 
 import pytest
 from django.core.cache import cache
+from django.db import connection
+from django.db.migrations.executor import MigrationExecutor
 from rest_framework.test import APIClient
 
 from accounts.models import PatientProfile, User
+from care.telegram import create_link_token
 from core.permissions import Role
 
 UID = 5101234567
@@ -113,8 +117,46 @@ def test_mini_requires_personal_contact_once(send):
     assert post(START, init_data=launch(query="blocked")).status_code == 403
 
 
+def test_mini_opens_personal_account_when_phone_is_also_used_by_staff():
+    admin = User.objects.create_user(phone=PHONE, role=Role.SUPERADMIN)
+    ticket = post(START, init_data=launch()).json()["ticket"]
+    contact(1)
+    result = post(VERIFY, ticket=ticket).json()
+    user = User.objects.get(telegram_user_id=UID)
+    assert user.pk != admin.pk and user.role == Role.PATIENT
+    assert result["user"]["id"] == user.pk
+    assert result["user"]["clinic"] is None
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {result['access']}")
+    assert client.get("/api/me/profile/").status_code == 200
+    assert client.get("/api/admin/clinics/").status_code == 403
+    assert client.get("/api/clinic/doctors/").status_code == 403
+    assert post(START, init_data=launch(query="again")).json()["user"]["id"] == user.pk
+    admin.refresh_from_db()
+    assert admin.role == Role.SUPERADMIN and admin.telegram_user_id is None
+
+
+def test_migrated_superadmin_launches_mini_app_as_patient_without_sharing_contact_again():
+    # Reproduce an existing verified staff account just before the data migration.
+    migration = import_module("accounts.migrations.0007_split_verified_accounts")
+    before = MigrationExecutor(connection).loader.project_state(migration.Migration.dependencies)
+    old_user = before.apps.get_model("accounts", "User").objects.create(
+        phone=PHONE, role=Role.SUPERADMIN, telegram_user_id=UID, language="uz"
+    )
+    migration.separate_identities(before.apps, connection.schema_editor())
+
+    result = post(START, init_data=launch()).json()
+    admin = User.objects.get(pk=old_user.pk)
+    patient = User.objects.get(telegram_user_id=UID)
+    assert admin.role == Role.SUPERADMIN and admin.telegram_user_id is None
+    assert patient.role == Role.PATIENT and patient.phone == admin.phone
+    assert result["user"]["id"] == patient.pk and result["user"]["language"] == "uz"
+    assert not result["user"]["profile"]["consent_given"]
+    assert not patient.has_usable_password()
+
+
 @patch("care.telegram.send_message")
-def test_web_secret_and_code_are_required_for_existing_role(send):
+def test_web_verification_uses_only_the_personal_account(send):
     admin = User.objects.create_user(phone=PHONE, role=Role.SUPERADMIN, telegram_chat_id=str(UID))
     start = post(START, language="uz").json()
     assert start["ticket"] not in start["url"]
@@ -128,9 +170,13 @@ def test_web_secret_and_code_are_required_for_existing_role(send):
     assert post(VERIFY, ticket=post(START).json()["ticket"], code=code).status_code == 400
     assert post(VERIFY, ticket=start["ticket"]).status_code == 400
     result = post(VERIFY, ticket=start["ticket"], code=code)
-    assert result.json()["user"]["role"] == "superadmin"
+    assert result.json()["user"]["role"] == Role.PATIENT
+    patient = User.objects.get(role=Role.PATIENT, phone=PHONE)
+    assert patient.telegram_user_id == UID and patient.language == "uz"
+    assert PatientProfile.objects.filter(user=patient).exists()
     admin.refresh_from_db()
-    assert admin.telegram_user_id == UID and not PatientProfile.objects.exists()
+    assert admin.telegram_user_id is None and admin.language == "ru"
+    assert not PatientProfile.objects.filter(user=admin).exists()
     assert post(VERIFY, ticket=start["ticket"], code=code).status_code == 400
     new_start = post(START).json()
     message(3, text="/start " + new_start["url"].split("?start=")[1])
@@ -151,6 +197,16 @@ def test_different_telegram_identity_cannot_take_over_number():
     assert user.telegram_user_id == UID + 1
 
 
+@patch("care.telegram.send_message")
+def test_reminder_token_for_non_patient_is_ignored(send):
+    staff = User.objects.create_user(phone=PHONE, role=Role.SUPERADMIN)
+    token = create_link_token(staff.pk)
+    assert message(1, text=f"/start {token}").status_code == 200
+    staff.refresh_from_db()
+    assert not staff.telegram_chat_id
+    send.assert_not_called()
+
+
 def test_no_demo_sms_in_production(settings):
     settings.DJANGO_ENV = "prod"
     settings.ESKIZ_EMAIL = ""
@@ -167,3 +223,4 @@ def test_private_start_opens_web_app(send):
     message(88, text="/start")
     button = send.call_args.kwargs["markup"]["inline_keyboard"][0][0]
     assert button["web_app"]["url"] == "https://chance.example/telegram"
+    assert "пациентки" in button["text"]

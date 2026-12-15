@@ -1,6 +1,6 @@
 """Records every authenticated API request (JWT is resolved by DRF, so we re-check it here)."""
 
-from rest_framework_simplejwt.authentication import JWTAuthentication
+from accounts.authentication import AccountAuthentication
 
 from .log import audit
 
@@ -10,7 +10,7 @@ SKIP_PREFIXES = ("/api/health/", "/api/auth/refresh/")
 class AuditMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
-        self.jwt = JWTAuthentication()
+        self.jwt = AccountAuthentication()
 
     def __call__(self, request):
         response = self.get_response(request)

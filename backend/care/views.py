@@ -14,7 +14,7 @@ from accounts import telegram_login
 from accounts.models import User
 from accounts.sms import sms_enabled
 from accounts.views import HasConsent
-from core.permissions import IsPatient
+from core.permissions import IsPatient, Role
 
 from . import bot, telegram
 from .messages import render
@@ -121,7 +121,7 @@ def telegram_webhook(request):
     chat_id = str((message.get("chat") or {}).get("id", ""))
     if text.startswith("/start ") and chat_id:
         user_id = telegram.consume_link_token(text.split(maxsplit=1)[1])
-        user = User.objects.filter(pk=user_id).first() if user_id else None
+        user = User.objects.filter(pk=user_id, role=Role.PATIENT).first() if user_id else None
         if user and user.is_active and user.telegram_user_id in (None, uid):
             user.telegram_chat_id = chat_id
             user.save(update_fields=["telegram_chat_id"])

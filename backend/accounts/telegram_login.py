@@ -100,14 +100,19 @@ def identify(ref: str, uid: int, phone: str | None, *, web: bool) -> str:
     return code
 
 
+def linked_patient(uid: int) -> bool:
+    return User.objects.filter(role=Role.PATIENT, telegram_user_id=uid).exists()
+
+
 def login(request, uid, language, phone=None):
     try:
         with transaction.atomic():
-            user = User.objects.select_for_update().filter(telegram_user_id=uid).first()
+            users = User.objects.select_for_update()
+            user = users.filter(role=Role.PATIENT, telegram_user_id=uid).first()
             created = False
             if user is None and phone:
-                user, created = User.objects.select_for_update().get_or_create(
-                    phone=phone, defaults={"language": language, "role": Role.PATIENT}
+                user, created = users.get_or_create(
+                    phone=phone, role=Role.PATIENT, defaults={"language": language}
                 )
             if (
                 user is None
@@ -119,8 +124,7 @@ def login(request, uid, language, phone=None):
             if user.telegram_user_id is None:
                 user.telegram_user_id = uid
                 user.save(update_fields=["telegram_user_id"])
-            if user.role == Role.PATIENT:
-                PatientProfile.objects.get_or_create(user=user)
+            PatientProfile.objects.get_or_create(user=user)
     except IntegrityError as exc:
         raise PermissionDenied("account_unavailable") from exc
     return signed_in(request, user, created, "telegram")
@@ -153,7 +157,7 @@ class TelegramStart(PublicView):
         args = form.validated_data
         language = args["language"]
         uid = validate_init_data(args["init_data"]) if "init_data" in args else None
-        if uid and User.objects.filter(telegram_user_id=uid).exists():
+        if uid and linked_patient(uid):
             return login(request, uid, language)
         ticket = secrets.token_urlsafe(32)
         ref = reference(ticket)

@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../lib/api";
 import { clinicDate } from "../../lib/format";
 import { useAuth } from "../../lib/auth";
 import StaffShell, { PageHead } from "../../components/StaffShell";
+import RegionSelect from "../../components/RegionSelect";
+import "./staffAccess.css";
 
 interface Stats {
   examinations: number;
@@ -25,6 +27,8 @@ interface DoctorRow {
   full_name: string;
   specialty: string;
   phone: string;
+  login: string;
+  clinic_code: string;
   is_active: boolean;
 }
 
@@ -32,9 +36,18 @@ interface ClinicRow {
   id: number;
   name: string;
   city: string;
+  region: string;
   address: string;
   is_active: boolean;
   doctors_count: number;
+  code: string;
+  admins: { id: number; phone: string; login: string }[];
+}
+
+interface Credentials {
+  clinic_code: string;
+  login: string;
+  password: string;
 }
 
 const pct = (v: number | null) => (v === null ? "—" : `${v}%`);
@@ -133,12 +146,69 @@ export function StatsPanel({ clinicId }: { clinicId?: number }) {
   );
 }
 
+// Unmounting the selected clinic or dismissing the panel discards the password.
+function IssuedCredentials({ data, dismiss }: { data: Credentials; dismiss: () => void }) {
+  const { t } = useTranslation();
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    panel.current?.focus();
+  }, [data]);
+
+  return (
+    <div className="staff-credentials" ref={panel} tabIndex={-1} role="group" aria-label={t("staffAccess.issued")}>
+      <h3>{t("staffAccess.issued")}</h3>
+      <dl>
+        <dt>{t("staffAccess.clinicCode")}</dt><dd>{data.clinic_code}</dd>
+        <dt>{t("staffAccess.login")}</dt><dd>{data.login}</dd>
+        <dt>{t("staffAccess.password")}</dt><dd>{data.password}</dd>
+      </dl>
+      <p className="small">{t("staffAccess.private")}</p>
+      <button type="button" className="btn ghost sm" onClick={dismiss}>{t("staffAccess.hide")}</button>
+    </div>
+  );
+}
+
+function useStaffCredentials() {
+  const { t } = useTranslation();
+  const [data, setData] = useState<Credentials | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const issue = async (url: string, body?: unknown) => {
+    if (busy) return false;
+    setBusy(true);
+    setData(null);
+    setError("");
+    try {
+      const result = await api<{ credentials: Credentials }>(url, { method: "POST", body });
+      setData(result.credentials);
+      return true;
+    } catch (err) {
+      setError(errorText(err, t("common.error")));
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const reset = (url: string, login: string) => {
+    if (window.confirm(t("staffAccess.confirmReset", { login }))) void issue(url);
+  };
+
+  return {
+    busy, issue, reset,
+    result: data ? <IssuedCredentials data={data} dismiss={() => setData(null)} />
+      : error && <p role="alert" className="error">{error}</p>,
+  };
+}
+
 function Doctors({ clinicId }: { clinicId?: number }) {
   const { t } = useTranslation();
   const [items, setItems] = useState<DoctorRow[] | null>(null);
   const [phone, setPhone] = useState("+998");
   const [name, setName] = useState("");
   const [error, setError] = useState("");
+  const access = useStaffCredentials();
   const query = clinicId ? `?clinic=${clinicId}` : "";
 
   const load = useCallback(
@@ -152,22 +222,24 @@ function Doctors({ clinicId }: { clinicId?: number }) {
   const add = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
-    try {
-      await api(`/clinic/doctors/${query}`, {
-        method: "POST",
-        body: { phone, full_name: name, ...(clinicId ? { clinic: clinicId } : {}) },
-      });
+    const added = await access.issue(`/clinic/doctors/${query}`, {
+      phone, full_name: name, ...(clinicId ? { clinic: clinicId } : {}),
+    });
+    if (added) {
       setPhone("+998");
       setName("");
       await load();
-    } catch (err) {
-      setError(errorText(err, t("common.error")));
     }
   };
 
   const toggle = async (d: DoctorRow) => {
-    await api(`/clinic/doctors/${d.id}/`, { method: "PATCH", body: { is_active: !d.is_active } });
-    await load();
+    setError("");
+    try {
+      await api(`/clinic/doctors/${d.id}/`, { method: "PATCH", body: { is_active: !d.is_active } });
+      await load();
+    } catch (err) {
+      setError(errorText(err, t("common.error")));
+    }
   };
 
   return (
@@ -176,7 +248,7 @@ function Doctors({ clinicId }: { clinicId?: number }) {
       {items && items.length === 0 ? (
         <p className="empty">{t("common.empty")}</p>
       ) : (
-        <ul className="people">
+        <ul className="people staff-members">
           {(items ?? []).map((d) => (
             <li key={d.id}>
               <div className="who">
@@ -185,35 +257,48 @@ function Doctors({ clinicId }: { clinicId?: number }) {
                   {d.phone}
                   {d.specialty && ` · ${d.specialty}`}
                 </span>
+                <span>{t("staffAccess.login")} <b>{d.login}</b></span>
+                <span>{t("staffAccess.clinicCode")} <b>{d.clinic_code}</b></span>
                 <span className="state small">
                   <span className={`mark ${d.is_active ? "done" : "struck"}`} aria-hidden="true" />
                   {d.is_active ? t("clinic.active") : t("clinic.inactive")}
                 </span>
               </div>
-              <button type="button" className={d.is_active ? "btn danger sm" : "btn ghost sm"} onClick={() => toggle(d)}>
-                {d.is_active ? t("clinic.deactivate") : t("clinic.activate")}
-              </button>
+              <div className="staff-member-actions">
+                {d.is_active && (
+                  <button type="button" className="btn ghost sm" disabled={access.busy}
+                    onClick={() => access.reset(`/clinic/doctors/${d.id}/reset-password/`, d.login)}>
+                    {t("staffAccess.reset")}
+                  </button>
+                )}
+                <button type="button" className={d.is_active ? "btn danger sm" : "btn ghost sm"}
+                  disabled={access.busy} onClick={() => toggle(d)}>
+                  {d.is_active ? t("clinic.deactivate") : t("clinic.activate")}
+                </button>
+              </div>
             </li>
           ))}
         </ul>
       )}
-      <form onSubmit={add} style={{ marginTop: "1.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--line)" }}>
+      <form onSubmit={add} className="staff-add">
         <h3>{t("clinic.addDoctor")}</h3>
+        <p className="muted small">{t("staffAccess.generated")}</p>
         <div className="fields" style={{ marginTop: "0.75rem" }}>
           <div className="field">
             <label htmlFor="doc_name">{t("clinic.fullName")}</label>
             <input id="doc_name" value={name} onChange={(e) => setName(e.target.value)} required />
           </div>
           <div className="field">
-            <label htmlFor="doc_phone">{t("login.phone")}</label>
-            <input id="doc_phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <label htmlFor="doc_phone">{t("staffAccess.contact")}</label>
+            <input id="doc_phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required />
           </div>
         </div>
         <div className="form-actions">
-          <button className="btn">{t("clinic.add")}</button>
+          <button className="btn" disabled={access.busy}>{t("clinic.add")}</button>
         </div>
         {error && <p className="error" role="alert">{error}</p>}
       </form>
+      {access.result}
     </section>
   );
 }
@@ -236,17 +321,102 @@ export default function ClinicHome() {
   );
 }
 
+function Administrators({ clinic, reload }: { clinic: ClinicRow; reload: () => Promise<void> }) {
+  const { t } = useTranslation();
+  const [phone, setPhone] = useState("+998");
+  const access = useStaffCredentials();
+  const path = `/admin/clinics/${clinic.id}/admins/`;
+
+  const appoint = async (e: FormEvent) => {
+    e.preventDefault();
+    if (await access.issue(path, { phone })) {
+      setPhone("+998");
+      await reload();
+    }
+  };
+
+  return (
+    <section className="stall">
+      <h2>{t("staffAccess.admins")}</h2>
+      <ul className="people staff-members">
+        {clinic.admins.map((admin) => (
+          <li key={admin.id}>
+            <div className="who">
+              <b>{admin.phone}</b>
+              <span>{t("staffAccess.login")} <b>{admin.login}</b></span>
+              <span>{t("staffAccess.clinicCode")} <b>{clinic.code}</b></span>
+            </div>
+            <button type="button" className="btn ghost sm" disabled={access.busy}
+              onClick={() => access.reset(`${path}${admin.id}/reset-password/`, admin.login)}>
+              {t("staffAccess.reset")}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <form onSubmit={appoint} className="staff-add">
+        <h3>{t("admin.appointAdmin")}</h3>
+        <p className="muted small">{t("staffAccess.generated")}</p>
+        <div className="inline-form">
+          <div className="field">
+            <label htmlFor="adm_phone">{t("staffAccess.contact")}</label>
+            <input id="adm_phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+          </div>
+          <button className="btn" disabled={access.busy}>{t("clinic.add")}</button>
+        </div>
+      </form>
+      {access.result}
+    </section>
+  );
+}
+
+function ClinicRegion({ clinic, reload }: { clinic: ClinicRow; reload: () => Promise<void> }) {
+  const { t } = useTranslation();
+  const [region, setRegion] = useState(clinic.region ?? "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      await api(`/admin/clinics/${clinic.id}/region/`, { method: "PATCH", body: { region } });
+      await reload();
+    } catch (err) {
+      setError(errorText(err, t("common.error")));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form className="stall" onSubmit={save}>
+      <h2>{clinic.name}</h2>
+      <RegionSelect value={region} onChange={setRegion} optional />
+      <div className="form-actions">
+        <button className="btn" disabled={busy || region === (clinic.region ?? "")}>{t("common.save")}</button>
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+    </form>
+  );
+}
+
 export function AdminHome() {
   const { t } = useTranslation();
   const [clinics, setClinics] = useState<ClinicRow[]>([]);
   const [selected, setSelected] = useState<number | undefined>(undefined);
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
-  const [adminPhone, setAdminPhone] = useState("+998");
-  const [message, setMessage] = useState("");
+  const [region, setRegion] = useState("");
   const [error, setError] = useState("");
 
-  const load = useCallback(() => api<ClinicRow[]>("/admin/clinics/").then(setClinics, () => setClinics([])), []);
+  const load = useCallback(async () => {
+    try {
+      setClinics(await api<ClinicRow[]>("/admin/clinics/"));
+    } catch (err) {
+      setError(errorText(err, t("common.error")));
+    }
+  }, [t]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -255,24 +425,11 @@ export function AdminHome() {
     e.preventDefault();
     setError("");
     try {
-      await api("/admin/clinics/", { method: "POST", body: { name, city } });
+      await api("/admin/clinics/", { method: "POST", body: { name, city, region } });
       setName("");
       setCity("");
+      setRegion("");
       await load();
-    } catch (err) {
-      setError(errorText(err, t("common.error")));
-    }
-  };
-
-  const appoint = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!selected) return;
-    setError("");
-    setMessage("");
-    try {
-      await api(`/admin/clinics/${selected}/admins/`, { method: "POST", body: { phone: adminPhone } });
-      setMessage(t("admin.adminAdded"));
-      setAdminPhone("+998");
     } catch (err) {
       setError(errorText(err, t("common.error")));
     }
@@ -284,9 +441,14 @@ export function AdminHome() {
     <StaffShell
       home="/admin"
       subtitle={t("nav.admin")}
-      items={[{ to: "/admin", label: t("admin.clinics"), end: true }]}
+      items={[
+        { to: "/admin", label: t("admin.clinics"), end: true },
+        { to: "/clinics", label: t("directory.title") },
+      ]}
     >
-      <PageHead title={current?.name ?? t("admin.allClinics")} lead={current?.city || t("admin.lead")} />
+      <PageHead title={current?.name ?? t("admin.allClinics")} lead={current ? current.city : t("admin.lead")}>
+        {current && <span>{t("staffAccess.clinicCode")} <strong>{current.code}</strong></span>}
+      </PageHead>
       {error && <p className="error" role="alert" style={{ marginBottom: "1rem" }}>{error}</p>}
       <div className="s-cols side">
         <div className="s-grid">
@@ -316,6 +478,7 @@ export function AdminHome() {
               ))}
             </ul>
           </section>
+          {current && <ClinicRegion key={current.id} clinic={current} reload={load} />}
           <form className="stall" onSubmit={create}>
             <h2>{t("admin.newClinic")}</h2>
             <div className="field">
@@ -326,27 +489,16 @@ export function AdminHome() {
               <label htmlFor="cl_city">{t("admin.city")}</label>
               <input id="cl_city" value={city} onChange={(e) => setCity(e.target.value)} />
             </div>
+            <RegionSelect value={region} onChange={setRegion} optional />
             <div className="form-actions">
               <button className="btn">{t("admin.create")}</button>
             </div>
           </form>
         </div>
-        <div className="s-grid">
+        <div className="s-grid" key={selected ?? "all"}>
           <StatsPanel clinicId={selected} />
-          {selected && <Doctors clinicId={selected} />}
-          {selected && (
-            <form className="stall" onSubmit={appoint}>
-              <h2>{t("admin.appointAdmin")}</h2>
-              <div className="inline-form">
-                <div className="field">
-                  <label htmlFor="adm_phone">{t("login.phone")}</label>
-                  <input id="adm_phone" type="tel" value={adminPhone} onChange={(e) => setAdminPhone(e.target.value)} />
-                </div>
-                <button className="btn">{t("clinic.add")}</button>
-              </div>
-              {message && <p className="ok" style={{ marginTop: "0.75rem" }}>{message}</p>}
-            </form>
-          )}
+          {current && <Doctors clinicId={current.id} />}
+          {current && <Administrators clinic={current} reload={load} />}
         </div>
       </div>
     </StaffShell>

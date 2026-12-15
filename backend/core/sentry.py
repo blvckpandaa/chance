@@ -7,6 +7,7 @@ SENSITIVE_KEYS = {
     "phone", "code", "first_name", "last_name", "birth_date", "text", "answers", "access",
     "refresh", "authorization", "cookie", "patient_phone", "telegram_chat_id",
     "telegram_user_id", "init_data", "ticket", "x-telegram-bot-api-secret-token",
+    "password", "current_password", "new_password", "credentials", "login", "clinic_code",
 }  # fmt: skip
 FILTERED = "[filtered]"
 

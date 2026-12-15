@@ -55,6 +55,31 @@ test("patient picks a clinic, a time, confirms and sees the booking", async () =
 });
 
 
+test("a preferred region comes first but cannot override an out-of-region referral", async () => {
+  localStorage.setItem("access", "active");
+  mockFetch(url => {
+    if (url.endsWith("/me/")) return { body: { id: 1, role: "patient", profile: { region: "TK" } } };
+    if (url.endsWith("/clinics/")) return { body: [
+      { id: 1, name: "Направление", region: "BU" },
+      { id: 2, name: "Местная", region: "TK" },
+      { id: 3, name: "Без региона", region: "" },
+    ] };
+    if (url.includes("/slots/?clinic=1")) return { body: [slot] };
+    return { body: [] };
+  });
+  const referral: MyMammogram = {
+    id: 8, clinic: 1, followup_open: true, study_date: "2026-01-01", laterality: "L", view: "CC",
+    report: { birads: 4, text: "", needs_followup: true, doctor_name: "" },
+  };
+  renderAt(<AppointmentsCard referrals={[referral]} selectedId={8} />);
+  await screen.findByText("Др. Юсупова");
+  expect(screen.getAllByRole("option").slice(1).map(e => e.textContent)).toEqual([
+    "Местная", "Направление", "Без региона",
+  ]);
+  expect(screen.getByLabelText("Клиника")).toHaveValue("1");
+  expect(screen.getByRole("checkbox")).toBeChecked();
+});
+
 test("only an explicitly linked booking is displayed on a referral", () => {
   const m: MyMammogram = {
     id: 8, clinic: 1, followup_open: true, study_date: "2026-01-01", laterality: "L", view: "CC",

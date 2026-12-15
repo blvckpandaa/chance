@@ -1,0 +1,91 @@
+.directory { min-height: 100dvh; overflow-x: clip; }
+.directory .p-main { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+.directory .greeting { padding-top: .5rem; }
+.directory .greeting > div:first-child { width: min(76%, 45rem); z-index: 1; }
+.directory .greeting h1 { font-size: clamp(1.625rem, 3.5vw, 2.875rem); }
+.directory .greeting a, .directory-contact a:not(.btn) {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem;
+  color: var(--ink-2); font-weight: 550; text-decoration: none;
+}
+.directory .greeting a:hover, .directory-contact a:not(.btn):hover { color: var(--action); }
+.directory .greeting a { margin-bottom: .5rem; }
+.directory .greeting .bloom { bottom: 0; }
+.directory .greeting p { font-size: 1.0625rem; }
+.directory-link {
+  display: flex; gap: .875rem; align-items: center; padding: 1rem 1.25rem;
+  color: var(--ink); text-decoration: none;
+}
+.directory-link:hover { border-color: var(--blush-line); }
+.directory-link > span, :is(.directory-doctor, .directory-inquiry) > .icon:first-child {
+  border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--action);
+  width: 2.875rem; height: 2.875rem; background: var(--blush);
+}
+.directory-link strong { font-size: 1.125rem; }
+.directory-link small, .directory-doctor small { color: var(--ink-2); display: block; font-size: .9375rem; }
+.directory-link > .icon { margin-left: auto; color: var(--action); }
+.directory-link + .visits-layout { margin-top: 1.25rem; }
+.directory-filters { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 1rem; }
+.directory-toggle { display: none; }
+.directory-note {
+  display: flex; gap: .625rem; color: var(--ink-2); align-items: flex-start;
+  margin-block: 1.25rem .75rem; max-width: 60rem; font-size: .9375rem;
+}
+.directory-note .icon { color: var(--pending-ink); }
+.directory-count {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  min-height: 2.75rem; margin-bottom: .75rem; column-gap: .75rem;
+}
+.directory-count strong { font-size: 1.0625rem; }
+.directory-count button { min-height: 2.75rem; font-size: .9375rem; }
+.directory-grid {
+  display: grid; gap: 1.125rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+.directory-card { display: flex; flex-direction: column; padding-bottom: .75rem; overflow-wrap: anywhere; }
+.directory-service {
+  display: flex; gap: .5rem; align-items: center; color: var(--action-hover);
+  font-weight: 625; font-size: .9375rem; margin-bottom: .75rem;
+}
+.directory-card h2 { font: 690 1.375rem/1.22 var(--text); text-wrap: pretty; }
+.directory-card p { margin: .5rem 0 .75rem; }
+.directory-doctor, .directory-inquiry {
+  display: flex; align-items: center; gap: .75rem; font-size: 1rem; line-height: 1.35;
+  padding-block: .875rem; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink);
+}
+.directory-doctor strong { font-weight: 610; }
+:is(.directory-doctor, .directory-inquiry) > .icon:first-child { background: var(--lilac); color: var(--pending-ink); padding: .625rem; width: 2.625rem; height: 2.625rem; }
+.directory-inquiry small { color: var(--ink-2); font-size: .9375rem; }
+.directory-doctor > .icon:last-child { width: 1.0625rem; color: var(--ink-3); margin-left: auto; }
+.directory-doctor small { margin-top: .15rem; }
+.directory-contact { margin-top: auto; padding-top: .75rem; }
+.directory-contact .btn { width: 100%; font-size: 1rem; font-variant-numeric: tabular-nums; padding-inline: .5rem; }
+.directory-contact > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: .375rem; }
+.directory-contact a:not(.btn) { font-size: .9375rem; }
+.directory-contact a:not(.btn) .icon { width: 1.125rem; }
+@media (max-width: 54rem) {
+  .directory-filters { grid-template-columns: minmax(0,1fr); }
+  .directory-filters .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 37rem) {
+  .directory .greeting > div:first-child { width: 100%; }
+  .directory .greeting .bloom { width: 5.5rem; height: 6.2rem; bottom: auto; top: .1rem; right: -.5rem; }
+  .directory .greeting h1 { max-width: calc(100% - 5.5rem); }
+  .directory .greeting { padding-block: 0 1.25rem; }
+  .directory .greeting p { display: none; }
+  .directory-filters { gap: .375rem; padding: 1rem 1rem .5rem; }
+  .directory-toggle {
+    background: transparent; border: 0; display: flex; align-items: center; gap: .5rem;
+    font: 575 .9375rem var(--text); color: var(--action); cursor: pointer; padding: 0; min-height: 2.75rem;
+  }
+  .directory-toggle .icon:last-child { margin-left: auto; }
+  .directory-toggle[aria-expanded=true] .icon:last-child { transform: rotate(180deg); }
+  .directory-toggle[aria-expanded=false] + .fields { display: none; }
+  .directory-filters .fields { grid-template-columns: minmax(0,1fr); padding-bottom: .5rem; }
+  .directory-note { font-size: .875rem; margin-block: 1rem .375rem; }
+  .directory-grid { gap: 1rem; }
+}
+@media (min-width: 64.01rem) and (max-width: 79rem) {
+  .landing .public-bar, .landing #landing-nav { gap: 1.125rem; }
+  .landing #landing-nav { font-size: .9375rem; }
+  .landing .public-bar .sign-in { padding-inline: 1rem; gap: .625rem; }
+}

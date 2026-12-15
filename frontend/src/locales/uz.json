@@ -1,4 +1,78 @@
 {
+  "regions": {
+    "AN": "Andijon viloyati",
+    "BU": "Buxoro viloyati",
+    "JI": "Jizzax viloyati",
+    "QA": "Qashqadaryo viloyati",
+    "NW": "Navoiy viloyati",
+    "NG": "Namangan viloyati",
+    "QR": "Qoraqalpog‘iston Respublikasi",
+    "SA": "Samarqand viloyati",
+    "SU": "Surxondaryo viloyati",
+    "SI": "Sirdaryo viloyati",
+    "TK": "Toshkent shahri",
+    "TO": "Toshkent viloyati",
+    "FA": "Farg‘ona viloyati",
+    "XO": "Xorazm viloyati"
+  },
+  "directory": {
+    "nav": "Klinikalar",
+    "title": "Klinikalar va shifokorlar",
+    "region": "Hudud",
+    "all": "Barcha hududlar",
+    "optionalRegion": "Hudud (ixtiyoriy)",
+    "noRegion": "Ko‘rsatilmagan",
+    "preference": "Ma’lumotnomada va qabulga yozilishda avval hududingizdagi klinikalar ko‘rsatiladi.",
+    "lead": "Hududingizni tanlang va ko‘krak salomatligi bo‘yicha qayerga murojaat qilishni bilib oling.",
+    "instructions": "Bu klinikalarga telefon orqali yoziling. Kerakli tekshiruvni kim o‘tkazishi va qabul vaqtini aniqlang.",
+    "askDoctor": "Mutaxassis ismini registraturadan so‘rashingiz mumkin.",
+    "moreFilters": "Qidiruv va yo‘nalish",
+    "byPhone": "Manzillar, mutaxassislar va telefon orqali yozilish",
+    "back": "Bosh sahifaga",
+    "backVisits": "Qabullarga",
+    "backAdmin": "Boshqaruvga",
+    "service": "Yo‘nalish",
+    "allServices": "Barcha yo‘nalishlar",
+    "search": "Qidiruv",
+    "placeholder": "Shifokor, klinika yoki shahar",
+    "source": "Manba",
+    "map": "Xaritada",
+    "call": "Qo‘ng‘iroq qilish",
+    "total": "Klinikalar — {{clinics}} · Shifokorlar — {{doctors}}",
+    "empty": "Bu shartlar bo‘yicha hech narsa topilmadi.",
+    "reset": "Filtrlarni tozalash",
+    "failed": "Ma’lumotnomani yuklab bo‘lmadi.",
+    "online": "Onlayn yozilish",
+    "others": "Boshqa hududlar",
+    "local": "Hududingizda",
+    "services": {
+      "mammography": "Mammografiya",
+      "mammology": "Mammologiya",
+      "oncology": "Onkologiya",
+      "breast_ultrasound": "Sut bezlari UTT"
+    },
+    "specialties": {
+      "mammologist": "Mammolog",
+      "oncomammologist": "Onkomammolog",
+      "oncologist": "Onkolog",
+      "sonographer": "UTT shifokori",
+      "radiologist": "Radiolog",
+      "oncologic_surgeon": "Jarroh-onkolog"
+    }
+  },
+  "staffAccess": {
+    "clinicCode": "Klinika kodi",
+    "login": "Login",
+    "password": "Parol",
+    "contact": "Xodimning telefon raqami",
+    "generated": "Xodimni qoʻshganingizdan soʻng uning login va parolini olasiz.",
+    "issued": "Kirish maʼlumotlari",
+    "private": "Maʼlumotlarni xodimning oʻziga topshiring. Parol faqat hozir koʻrinadi. Xodim tizimga kirgach, hisob menyusida parolni oʻzgartirishi mumkin.",
+    "hide": "Maʼlumotlarni yashirish",
+    "reset": "Parolni yangilash",
+    "confirmReset": "{{login}} loginli xodimning paroli yangilansinmi? Eski parol ishlamay qoladi.",
+    "admins": "Klinika administratorlari"
+  },
   "app": {
     "name": "chance",
     "demo": "Demo · Maʼlumotlar namunaviy",
@@ -9,7 +83,7 @@
     "home": "Asosiy",
     "login": "Kirish",
     "logout": "Chiqish",
-    "patient": "Mening kabinetim",
+    "patient": "Bemor kabineti",
     "doctor": "Shifokor kabineti",
     "clinic": "Klinika kabineti",
     "admin": "Boshqaruv",
@@ -19,6 +93,17 @@
     "riskTitle": "Mening xavfim",
     "visitsTitle": "Shifokor qabuli",
     "account": "Profil menyusi"
+  },
+  "staffPassword": {
+    "change": "Parolni oʻzgartirish",
+    "current": "Joriy parol",
+    "new": "Yangi parol",
+    "hint": "Kamida 12 ta belgi kiriting. Login, telefon raqamingiz yoki faqat raqamlardan foydalanmang.",
+    "wrong": "Joriy parol notoʻgʻri. Tekshirib, qaytadan kiriting.",
+    "weak": "Kamida 12 ta belgidan iborat boshqa parol tanlang. Joriy parol, oddiy birikmalar yoki faqat raqamlardan foydalanmang.",
+    "limit": "Urinishlar soni oshib ketdi. Keyinroq qayta urinib koʻring.",
+    "done": "Parolingiz oʻzgartirildi. Kabinetga qayta kirishingiz shart emas.",
+    "close": "Yopish"
   },
   "common": {
     "retry": "Qayta urinish",
@@ -34,7 +119,13 @@
     "cta": "Xavfni baholashdan oʻtish"
   },
   "login": {
-    "title": "Kirish",
+    "title": "Bemorlar uchun kirish",
+    "staffLead": "Shifokorlar va administratorlarning ish kabineti.",
+    "clinicCode": "Klinika kodi",
+    "username": "Xodim logini",
+    "password": "Parol",
+    "invalidStaff": "Klinika kodi, login va parolni tekshiring.",
+    "limited": "Kirishga urinishlar juda koʻp. Keyinroq qayta urinib koʻring.",
     "phone": "Telefon raqami",
     "phoneHint": "Kirish kodi bilan SMS yuboramiz",
     "getCode": "Kodni olish",
@@ -43,7 +134,7 @@
     "signIn": "Kirish",
     "changePhone": "Boshqa raqam",
     "badCode": "Kod notoʻgʻri yoki muddati oʻtgan",
-    "lead": "Parolsiz: SMS orqali kod yuboramiz."
+    "lead": "Telefon raqamingizni kiriting. Kirish kodini SMS orqali yuboramiz."
   },
   "profile": {
     "title": "Profil",
@@ -348,7 +439,7 @@
     "how": "Chance qanday ishlaydi?",
     "cabinet": "Kabinetga oʻtish",
     "lead": "Koʻkrak salomatligingiz uchun Chance sizga qanday yordam berishini tanlang.",
-    "staff": "Shifokorlar va klinikalar uchun kirish",
+    "staff": "Klinikalar uchun kirish",
     "menu": "Menyu",
     "after": "Mammografiyadan soʻng",
     "questions": "Koʻp soʻraladigan savollar",
@@ -397,7 +488,7 @@
     "faq": {
       "start": {
         "q": "Chance xizmatidan qanday foydalanaman?",
-        "a": "Telegram orqali kiring. Saytda bot yuborgan kodni kiriting. Soʻrovnomani toʻldirish uchun profilda tugʻilgan sanangizni kiriting va maʼlumotlarga ishlov berishga rozilik bering."
+        "a": "Birinchi marta kirishda Telegram orqali raqamingizni tasdiqlang. Saytda bot yuborgan kodni kiriting. Soʻrovnomani toʻldirish uchun profilda tugʻilgan sanangizni kiriting va maʼlumotlarga ishlov berishga rozilik bering."
       },
       "data": {
         "q": "Kimlar xavf darajasini bilishi mumkin?",
@@ -421,7 +512,7 @@
       },
       "clinic": {
         "q": "Shifokor yoki administrator qanday kiradi?",
-        "a": "Klinikada roʻyxatdan oʻtgan raqamingizga bogʻlangan Telegram hisobi bilan kiring. Ruxsat hali berilmagan boʻlsa, klinika administratoriga murojaat qiling."
+        "a": "Saytda «Klinikalar uchun kirish»ni tanlang. Klinika kodi, xodim logini va parolni kiriting. Bu maʼlumotlar sizda boʻlmasa, klinika administratoriga murojaat qiling."
       }
     },
     "source": "NCI saytida Gail modeli haqida (inglizcha)",
@@ -534,13 +625,13 @@
   },
   "telegram": {
     "open": "Telegram orqali kirish",
-    "lead": "Chance botini oching. U saytga kirish uchun bir martalik kod yuboradi.",
+    "lead": "Telegramda Chance botini oching. Birinchi marta kirishda telefon raqamingizni tasdiqlang. Bot saytga kirish uchun kod yuboradi.",
     "instructions": "Botda «Start»ni bosing. Birinchi marta kirishda +998 raqamingizni ulashing, keyin kodni shu yerga kiriting.",
     "openAgain": "Botga qaytish",
     "code": "Telegramdagi kod",
     "badCode": "Botning oxirgi xabaridagi kodni tekshiring.",
     "expired": "Soʻrov muddati tugadi. Yangi kod soʻrang.",
-    "contact": "Chance hisobingizni topish yoki yaratish uchun +998 raqamingizni tasdiqlang. Bu faqat birinchi marta kirishda kerak.",
+    "contact": "Bemor kabinetini ochish uchun +998 raqamingizni ulashing. Bu faqat birinchi marta kirishda kerak.",
     "share": "Raqamni ulashish",
     "reopen": "Ilovani yoping va bot menyusidan qayta oching.",
     "limited": "Urinishlar juda koʻp. Bir daqiqadan soʻng qayta urinib koʻring.",

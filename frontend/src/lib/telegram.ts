@@ -1,4 +1,4 @@
-import { api, type User } from "./api";
+import { loginRequest, type User } from "./api";
 
 export interface AuthMethods {
   telegram: boolean;
@@ -54,11 +54,7 @@ export function loadBridge(): Promise<Bridge> {
 }
 
 export const beginLogin = (language: string, initData?: string) =>
-  api<Session | Ticket>("/auth/telegram/start/", {
-    method: "POST", retry: false, body: { language, init_data: initData },
-  });
+  loginRequest<Session | Ticket>("telegram/start", { language, init_data: initData });
 
 export const exchange = (ticket: string, code?: string) =>
-  api<Session | { pending: true }>("/auth/telegram/verify/", {
-    method: "POST", retry: false, body: { ticket, code },
-  });
+  loginRequest<Session | { pending: true }>("telegram/verify", { ticket, code });

@@ -36,6 +36,7 @@ class PatientProfileSerializer(serializers.ModelSerializer):
             "first_name",
             "last_name",
             "birth_date",
+            "region",
             "age",
             "consent_given",
             "consent_at",

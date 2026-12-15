@@ -23,13 +23,18 @@ Risk assessment, reminders, booking, doctor's report and AI hint in one place, i
 
 ## Operating Context
 
+- The [regional directory](../backend/clinics/directory.json) lists 42 facilities and 42 clinicians from public sources reviewed on 15 December 2026. Each region has three of each. The service belongs to the facility. A clinician's specialty alone does not establish who performs a particular examination. Confirm availability by phone.
+- Patients can browse `/clinics` without signing in, or save an optional region in their profile. A different selection in the directory affects that visit only. In online booking, local clinics appear first and the referring clinic stays available.
+- `GET /api/clinics/directory/` reads the versioned data file. The optional `region` query accepts a [region code](../backend/core/regions.py). To update a listing, recheck the facility phone, address, service and staff affiliation against the linked sources, edit the file and restart the API. Directory updates never provision accounts, slots or access to records.
 - Patient journey stages: screening → follow-up → diagnosis → treatment.
 - Group projections by patient, clinic and study date. BI-RADS 0, 3, 4 or 5 on any projection opens a follow-up.
 - A doctor's stage decision or a later study in the same clinic with all projections reported and no repeat referral closes the follow-up. A booking or attendance alone leaves it open.
 - Link a follow-up booking to the specific referral. Only an upcoming linked booking pauses its reminders. An ordinary booking keeps its own purpose.
 - Attaching an existing patient cannot change her assigned clinic.
-- Patients, doctors, clinic admins and the platform admin sign in via Telegram. The Mini App validates the launch signature. A browser also requires the one-time code from the bot. On first use the account holder shares their own +998 contact in Telegram. The server assigns the role from the verified account.
-- Telegram reminders require a separate opt-in. SMS sign-in and fallback delivery require a configured provider in production.
+- Patients share their own +998 contact on their first Telegram sign-in. The Mini App opens `/telegram`, where the server verifies the launch signature and timestamp. On the website, patients enter the one-time code from the bot at `/login`. Both routes open the same patient account.
+- Telegram reminders require a separate opt-in. SMS sign-in is limited to patients, including in development. Production SMS delivery requires a configured provider.
+- Doctors and clinic administrators sign in at `/staff/login` with a clinic code, an individual login and a password. The platform administrator uses the same form with the code `CHANCE`. A staff phone number is for contact only. A patient using that number has a separate account.
+- The platform administrator invites clinic administrators and can reset their passwords. Clinic administrators invite doctors and can reset passwords for doctors at their clinic. The issuer shares the generated credentials privately. Staff can change their own password from the account menu. A change or reset invalidates previous work sessions.
 
 ## Capabilities and Constraints
 

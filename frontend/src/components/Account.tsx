@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../lib/auth";
 import Icon from "./Icon";
 import { LangSwitch } from "./Brand";
+import StaffPassword from "./StaffPassword";
 
 function Popup({ label, trigger, children }: { label: string; trigger: ReactNode; children: ReactNode }) {
   const id = useId();
@@ -67,9 +68,11 @@ export function AccountMenu({ subtitle }: { subtitle?: string | null }) {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
   const patient = user?.role === "patient";
+  const staff = user && !patient;
+  const [changingPassword, setChangingPassword] = useState(false);
   const initial = user?.profile?.first_name?.trim()[0]?.toUpperCase();
   const role = user?.role === "doctor" ? "doctor" : user?.role === "clinic_admin" ? "clinic" : "admin";
-  return (
+  return <>
     <Popup label={t("nav.account")} trigger={<>
       <span className="avatar">{initial || <Icon name={patient ? "user" : role === "doctor" ? "doctor" : "building"} />}</span>
       {!patient && <><span className="identity"><b>{t(`nav.${role}`)}</b>{subtitle && subtitle !== t(`nav.${role}`) && <small>{subtitle}</small>}</span><Icon name="down" /></>}
@@ -79,10 +82,16 @@ export function AccountMenu({ subtitle }: { subtitle?: string | null }) {
         {!patient && <span className="muted">{subtitle}</span>}
         {patient && <Link to="/patient/profile"><Icon name="user" />{t("nav.profile")}</Link>}
         {patient && <LangSwitch />}
+        {staff && (
+          <button type="button" aria-haspopup="dialog" onClick={() => setChangingPassword(true)}>
+            <Icon name="login" />{t("staffPassword.change")}
+          </button>
+        )}
         <button type="button" onClick={logout}>
           <Icon name="logout" />{t("nav.logout")}
         </button>
       </div>
     </Popup>
-  );
+    {staff && changingPassword && <StaffPassword onDismiss={() => setChangingPassword(false)} />}
+  </>;
 }

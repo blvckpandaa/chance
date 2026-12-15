@@ -15,6 +15,7 @@ from django.utils import timezone
 from PIL import Image
 
 from accounts.models import CONSENT_VERSION, PatientProfile, User
+from accounts.staff import clinic_code, issue_credentials
 from care import journey
 from care.models import Appointment
 from clinics.models import Clinic, Doctor
@@ -89,7 +90,7 @@ class Command(BaseCommand):
             raise CommandError("seed_demo is for dev only")
         clinic, _ = Clinic.objects.get_or_create(name="Демо-клиника", defaults={"city": "Ташкент"})
         for role, phone in DEMO.items():
-            user, _ = User.objects.get_or_create(phone=phone, defaults={"role": role})
+            user, _ = User.objects.get_or_create(phone=phone, role=role)
             if role in (Role.DOCTOR, Role.CLINIC_ADMIN):
                 user.clinic = clinic
                 user.save(update_fields=["clinic"])
@@ -102,10 +103,17 @@ class Command(BaseCommand):
                 )
             if role == Role.PATIENT:
                 PatientProfile.objects.get_or_create(user=user, defaults={"clinic": clinic})
-            self.stdout.write(f"{role:13} {phone}")
+                self.stdout.write(f"{role:13} {phone}")
+            else:
+                info = f"{role:13} {clinic_code(user)} {user.login}"
+                if not user.password or not user.has_usable_password():
+                    info += " " + issue_credentials(user)["password"]
+                self.stdout.write(info)
         if options["content"]:
-            self._content(clinic, User.objects.get(phone=DEMO[Role.DOCTOR]))
-        self.stdout.write(self.style.SUCCESS("Готово. В dev-режиме код входа: DEV_OTP_CODE"))
+            self._content(clinic, User.objects.get(phone=DEMO[Role.DOCTOR], role=Role.DOCTOR))
+        self.stdout.write(
+            self.style.SUCCESS("Готово. DEV_OTP_CODE действует только для пациенток.")
+        )
 
     def _content(self, clinic, doctor):
         if Mammogram.objects.filter(clinic=clinic).exists():
@@ -113,7 +121,7 @@ class Command(BaseCommand):
             return
         today = timezone.localdate()
         for i, (suffix, first, last, born, ans, study) in enumerate(PATIENTS):
-            user, _ = User.objects.get_or_create(phone=f"+9989000000{suffix}")
+            user, _ = User.objects.get_or_create(phone=f"+9989000000{suffix}", role=Role.PATIENT)
             profile, _ = PatientProfile.objects.get_or_create(user=user)
             profile.first_name, profile.last_name, profile.birth_date = first, last, born
             profile.clinic = clinic
@@ -157,7 +165,7 @@ class Command(BaseCommand):
                 )
         first_free = Appointment.objects.filter(doctor=doctor, status="free").order_by("starts_at")
         slot = first_free.first()
-        slot.patient = User.objects.get(phone="+998900000011")
+        slot.patient = User.objects.get(phone="+998900000011", role=Role.PATIENT)
         slot.followup = slot.patient.mammograms.filter(report__needs_followup=True).first()
         slot.status, slot.booked_at, slot.reason = "booked", timezone.now(), "Биопсия"
         slot.save()

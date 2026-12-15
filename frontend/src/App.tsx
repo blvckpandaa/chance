@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { RequireRole } from "./lib/auth";
 import Landing from "./pages/Landing";
+import Directory from "./pages/Directory";
 import DoctorHome from "./pages/doctor/DoctorHome";
 import Login from "./pages/Login";
 import PatientHome from "./pages/patient/PatientHome";
@@ -15,8 +16,10 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/clinics" element={<Directory />} />
       <Route path="/telegram" element={<Login mini />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/staff/login" element={<Login key="staff" staff />} />
       <Route
         path="/patient/*"
         element={

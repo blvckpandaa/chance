@@ -8,31 +8,32 @@ from django.conf import settings
 from django.core.cache import cache
 
 from accounts import telegram_login as auth
-from accounts.models import User
 
 from . import telegram
 
 MESSAGES = {
     "ru": {
-        "open": "Открыть Chance",
-        "welcome": "Добро пожаловать в Chance! Откройте приложение для входа в кабинет.",
-        "ask": "Для первого входа подтвердите свой номер +998 кнопкой ниже. "
-        "Он нужен, чтобы найти или создать ваш аккаунт Chance.",
+        "open": "Открыть кабинет пациентки",
+        "welcome": "Добро пожаловать в Chance! Здесь можно записаться к врачу "
+        "и посмотреть результаты обследований.",
+        "ask": "Для входа в кабинет пациентки на сайте Chance подтвердите свой номер +998 "
+        "кнопкой ниже.",
         "share": "Поделиться моим номером",
         "invalid": "Нужен ваш собственный номер Telegram в формате +998. "
         "Используйте кнопку отправки номера.",
-        "code": "Код входа на {host} — {code}. Действует до 5 минут. "
+        "code": "Код входа в кабинет пациентки на {host} — {code}. Действует до 5 минут. "
         "Никому не сообщайте код. Если вы не входили на сайт, проигнорируйте его.",
         "expired": "Запрос уже закрыт. Для входа на сайт начните заново в браузере.",
     },
     "uz": {
-        "open": "Chance’ni ochish",
-        "welcome": "Chance’ga xush kelibsiz! Kabinetga kirish uchun ilovani oching.",
-        "ask": "Birinchi marta kirish uchun quyidagi tugma orqali +998 raqamingizni tasdiqlang. "
-        "Bu Chance hisobingizni topish yoki yaratish uchun kerak.",
+        "open": "Bemor kabinetini ochish",
+        "welcome": "Chance’ga xush kelibsiz! Bu yerda shifokor qabuliga yozilishingiz "
+        "va tekshiruv natijalarini koʻrishingiz mumkin.",
+        "ask": "Chance saytida bemor kabinetiga kirish uchun quyidagi tugma orqali "
+        "oʻz +998 raqamingizni tasdiqlang.",
         "share": "Raqamimni ulashish",
         "invalid": "Telegram’dagi oʻz +998 raqamingiz kerak. Raqamni yuborish tugmasini bosing.",
-        "code": "{host} saytiga kirish kodi — {code}. 5 daqiqagacha amal qiladi. "
+        "code": "{host} saytida bemor kabinetiga kirish kodi — {code}. 5 daqiqa amal qiladi. "
         "Kodni hech kimga bermang. Saytga kirmagan boʻlsangiz, bu xabarni e’tiborsiz qoldiring.",
         "expired": "Soʻrov yopilgan. Saytga kirishni brauzerda qayta boshlang.",
     },
@@ -72,7 +73,7 @@ def handle(message, uid):
             telegram.send_message(str(uid), texts["expired"])
             return True
         texts = MESSAGES[state["language"]]
-        if User.objects.filter(telegram_user_id=uid).exists():
+        if auth.linked_patient(uid):
             send_code(ref, uid, None, texts)
         else:
             auth.wait_for_contact(uid, ref)

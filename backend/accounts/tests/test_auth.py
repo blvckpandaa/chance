@@ -8,6 +8,8 @@ from django.db import connection
 from rest_framework.test import APIClient
 
 from accounts.models import OTPCode, PatientProfile, User
+from accounts.staff import issue_credentials
+from audit.models import AuditLog
 from clinics.models import Clinic, Doctor
 from core.permissions import Role
 
@@ -116,20 +118,55 @@ def test_profile_rejects_future_birth_date():
     assert resp.status_code == 400
 
 
-def test_roles_see_different_cabinets():
+def test_otp_opens_a_separate_patient_account_for_a_doctor():
     clinic = Clinic.objects.create(name="Клиника 1")
-    doctor_user = User.objects.create_user("+998901111111", role=Role.DOCTOR, clinic=clinic)
+    doctor_user = User.objects.create_user(PHONE, role=Role.DOCTOR, clinic=clinic)
     Doctor.objects.create(user=doctor_user, clinic=clinic, full_name="Dr A")
+    credentials = issue_credentials(doctor_user)
 
     patient = APIClient()
-    login(patient)
-    doctor = APIClient()
-    data = login(doctor, "+998901111111")
-    assert data["user"]["role"] == Role.DOCTOR
-    assert data["user"]["clinic_name"] == "Клиника 1"
-
+    result = login(patient)
+    assert result["created"] is True
+    assert result["user"]["role"] == Role.PATIENT
+    assert result["user"]["id"] != doctor_user.id
+    assert result["user"]["clinic"] is None
     assert patient.get("/api/me/profile/").status_code == 200
+    assert patient.get("/api/doctor/patients/").status_code == 403
+    assert login(APIClient())["user"]["id"] == result["user"]["id"]
+    assert not PatientProfile.objects.filter(user=doctor_user).exists()
+
+    doctor = APIClient()
+    work = doctor.post("/api/auth/staff/login/", credentials, format="json")
+    assert work.status_code == 200
+    assert work.json()["user"]["id"] == doctor_user.pk
+    doctor.credentials(HTTP_AUTHORIZATION=f"Bearer {work.json()['access']}")
+    assert doctor.get("/api/me/").json()["clinic_name"] == "Клиника 1"
     assert doctor.get("/api/me/profile/").status_code == 403
+
+
+def test_otp_never_falls_back_to_staff_for_disabled_patient():
+    User.objects.create_user(PHONE, role=Role.SUPERADMIN)
+    user = User.objects.create_user(PHONE, role=Role.PATIENT, is_active=False)
+    client = APIClient()
+    body = {"phone": PHONE, "code": request_code(client)}
+    response = client.post("/api/auth/otp/verify/", body, format="json")
+    assert response.status_code == 403
+    assert "access" not in response.json()
+    assert not PatientProfile.objects.filter(user=user).exists()
+
+
+def test_otp_language_and_failure_audit_belong_to_patient_only():
+    User.objects.create_user(PHONE, role=Role.CLINIC_ADMIN)
+    patient = User.objects.create_user(PHONE, language="uz")
+    client = APIClient()
+    with mock.patch("accounts.views.send_sms") as send:
+        client.post("/api/auth/otp/request/", {"phone": PHONE}, format="json")
+    message = send.call_args.args[1]
+    assert "bemor kabinetiga" in message
+    wrong_code = "000000" if "000000" not in message else "111111"
+    body = {"phone": PHONE, "code": wrong_code}
+    assert client.post("/api/auth/otp/verify/", body, format="json").status_code == 400
+    assert AuditLog.objects.get(action="auth.login_failed").actor == patient
 
 
 def test_role_cannot_be_changed_by_user():

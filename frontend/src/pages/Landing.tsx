@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LanguageMenu } from "../components/Account";
 import { Tulip, Wordmark } from "../components/Brand";
 import Icon from "../components/Icon";
+import { miniApp } from "../lib/api";
 import { startPath } from "../lib/start";
 import { useInViewOnce } from "../lib/useInViewOnce";
 import { useAuth } from "../lib/auth";
@@ -54,11 +55,18 @@ function LandingHeader({ destination }: { destination: string }) {
           {navigation.map(([id, key]) => (
             <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t(`landing.nav.${key}`)}</a>
           ))}
-          {!user && <Link className="nav-staff" to="/login">{t("landing.staff")}</Link>}
+          <Link to="/clinics">{t("directory.nav")}</Link>
+          {!miniApp() && <Link to="/staff/login">{t("landing.staff")}</Link>}
         </nav>
         <LanguageMenu />
-        <Link className="btn sign-in" to={destination}>
-          {user ? t("landing.cabinet") : t("nav.login")}
+        <Link className="btn sign-in" to={destination}
+          aria-label={user?.role === "patient" ? t("landing.cabinet") : t("login.title")}>
+          {user?.role === "patient" ? t("landing.cabinet") : (
+            <>
+              <span className="login-full">{t("login.title")}</span>
+              <span className="login-short">{t("nav.login")}</span>
+            </>
+          )}
           <Icon name="forward" />
         </Link>
         <button
@@ -79,10 +87,9 @@ const tasks = [
   ["results", "file"],
 ] as const;
 
-function StartChoices({ showStep }: { showStep: (step: number) => void }) {
+function StartChoices() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const staff = user && user.role !== "patient";
   return (
     <section className="hero-stage" aria-labelledby="welcome">
       <div className="landing-hero">
@@ -91,27 +98,16 @@ function StartChoices({ showStep }: { showStep: (step: number) => void }) {
           <h1 id="welcome">{t("landing.startTitle")}</h1>
           <p>{t("landing.lead")}</p>
           <div className="start-choices">
-            {tasks.map(([key, icon]) => {
-              const contents = (
-                <>
-                  <span className="choice-icon"><Icon name={icon} /></span>
-                  <span className="choice-text">
-                    <b>{t(`landing.actions.${key}.title`)}</b>
-                    <small>{t(`landing.actions.${key}.hint`)}</small>
-                  </span>
-                  <span className="choice-go"><Icon name="forward" /></span>
-                </>
-              );
-              // Staff can inspect the patient walkthrough without leaving their own session.
-              return staff ? (
-                <a key={key} href={key === "results" ? "#results" : "#steps"}
-                  onClick={() => showStep(key === "visit" ? 1 : 0)}>
-                  {contents}
-                </a>
-              ) : (
-                <Link key={key} to={startPath(user, key)}>{contents}</Link>
-              );
-            })}
+            {tasks.map(([key, icon]) => (
+              <Link key={key} to={startPath(user, key)}>
+                <span className="choice-icon"><Icon name={icon} /></span>
+                <span className="choice-text">
+                  <b>{t(`landing.actions.${key}.title`)}</b>
+                  <small>{t(`landing.actions.${key}.hint`)}</small>
+                </span>
+                <span className="choice-go"><Icon name="forward" /></span>
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -161,6 +157,7 @@ function Questions() {
       </div>
       <div className="answers">
         {topics.map((key) => {
+          if (key === "clinic" && miniApp()) return null;
           const open = expanded === key;
           return (
             <div className="answer" key={key}>
@@ -206,21 +203,22 @@ export default function Landing() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [step, setStep] = useState(0);
+  const patient = user?.role === "patient";
   const destination = startPath(user, null);
   return (
     <div className="landing" id="top">
       <LandingHeader destination={destination} />
       <main>
-        <StartChoices showStep={setStep} />
+        <StartChoices />
         <LandingTour index={step} setIndex={setStep} />
         <Consultation />
         <Questions />
         <section className="invitation" aria-labelledby="invitation-title">
           <div className="landing-width">
-            <h2 id="invitation-title">{user ? t("landing.returnTitle") : t("landing.begin")}</h2>
+            <h2 id="invitation-title">{patient ? t("landing.returnTitle") : t("landing.begin")}</h2>
             <InvitationRibbon />
-            <Link className="btn start" to={user ? destination : startPath(null, "risk")}>
-              {user ? t("landing.return") : t("landing.beginAction")}<Icon name="forward" />
+            <Link className="btn start" to={patient ? destination : startPath(null, "risk")}>
+              {patient ? t("landing.return") : t("landing.beginAction")}<Icon name="forward" />
             </Link>
           </div>
         </section>
@@ -228,7 +226,7 @@ export default function Landing() {
       <footer className="landing-foot landing-width">
         <img alt="Chance" src="/chance.svg" width="356" height="73" />
         <p>{t("app.disclaimer")}</p>
-        {!user && <Link to="/login" className="staff-link">{t("landing.staff")}</Link>}
+        {!miniApp() && <Link to="/staff/login" className="staff-link">{t("landing.staff")}</Link>}
         <a className="to-top" href="#top">{t("landing.top")}<Icon name="forward" /></a>
       </footer>
     </div>

@@ -1,0 +1,31 @@
+.staff-members li { flex-wrap: wrap; }
+.staff-members .who { overflow-wrap: anywhere; }
+.staff-member-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.staff-add:not(:first-child) { margin-top: 1.25rem; }
+.staff-members:not(:empty) + .staff-add { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.staff-add p { margin-top: .375rem; }
+.staff-add .inline-form { margin-top: .75rem; }
+.staff-credentials {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--lavender);
+  border-radius: var(--r-ctl);
+  color: var(--plum);
+  scroll-margin-block: 1rem;
+}
+.staff-credentials dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .375rem .875rem; }
+.staff-credentials dt { color: var(--ink-2); }
+.staff-credentials dd {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.staff-credentials button { margin-top: .875rem; }
+@media (max-width: 40rem) {
+  .staff-credentials dl { display: block; }
+  .staff-credentials dt { font-size: .875rem; }
+  .staff-credentials dd + dt { margin-top: .5rem; }
+  .staff-members .btn, .staff-credentials button { min-height: 2.75rem; }
+}

@@ -4,11 +4,11 @@ import { BrowserRouter } from "react-router-dom";
 import "./lib/i18n";
 import "./styles/index.css";
 import App from "./App";
-import { tokens } from "./lib/api";
+import { telegramLaunch, tokens } from "./lib/api";
 import { AuthProvider } from "./lib/auth";
 
 // A Telegram webview may be reused by another account on this device.
-if (location.pathname === "/telegram") tokens.clear();
+if (telegramLaunch) tokens.clear();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

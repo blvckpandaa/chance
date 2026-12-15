@@ -201,7 +201,9 @@ class ClinicListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        clinics = Clinic.objects.filter(is_active=True).values("id", "name", "city", "address")
+        clinics = Clinic.objects.filter(is_active=True).values(
+            "id", "name", "region", "city", "address"
+        )
         return Response(list(clinics))
 
 

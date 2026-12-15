@@ -33,7 +33,8 @@
 
 ## Что работает в MVP
 
-- **Вход через Telegram.** Сайт и Mini App используют один аккаунт. При первом входе нужно подтвердить свой номер +998. Напоминания в Telegram включаются отдельно в профиле.
+- **Кабинет пациентки.** [Сайт](https://chance2live.uz/login) и [Telegram Mini App](https://t.me/chance_med_bot) открывают один кабинет. При первом входе подтвердите свой номер +998 в Telegram. На сайте введите код из бота. Напоминания включаются отдельно в профиле.
+- **[Вход для клиник](https://chance2live.uz/staff/login).** Врач и администратор получают код клиники, личный логин и пароль по приглашению. Рабочий кабинет и кабинет пациентки разделены, даже если у них один контактный номер.
 - **Оценка риска.** Модель Gail (NCI BCRAT) рассчитывает риск на пять лет и до 90 лет. [Тесты](backend/risk/tests/test_gail.py) сверяют расчёт с [14 примерами NCI](backend/risk/tests/bcrat_reference.csv). В основе лежат данные США. Для женщин Узбекистана модель пока не валидирована.
 - **Работа со снимками.** Врач загружает DICOM, PNG или JPEG, указывает категорию BI-RADS и пишет заключение. В [сервисе анализа снимков](ml/README.md) ещё нет обученной модели. В рабочей версии подсказки ИИ отключены.
 
@@ -46,7 +47,7 @@
 | Компонент | Что посмотреть в коде |
 | --- | --- |
 | [React и TypeScript](frontend/src) | [Маршруты четырёх ролей](frontend/src/App.tsx) и [переводы](frontend/src/locales) |
-| [Django REST Framework](backend) | [Вход через Telegram](backend/accounts/telegram_login.py), [анкета](backend/risk/service.py) и [дообследования](backend/care/tests/test_appointments.py) |
+| [Django REST Framework](backend) | [Вход пациентки](backend/accounts/telegram_login.py), [доступ сотрудников](backend/accounts/staff.py), [анкета](backend/risk/service.py) и [дообследования](backend/care/tests/test_appointments.py) |
 | [PostgreSQL, Redis и Celery](docker-compose.yml) | [Запись на приём и напоминания](backend/care) |
 | [FastAPI и PyTorch](ml) | [Подготовка снимков](ml/app/preprocess.py) и [обучение модели](ml/train) |
 | [Защита данных](docs/DEVELOPMENT.md#защита-данных) | [Журнал доступа](backend/audit) и [резервные копии](deploy/backup.sh) |
@@ -65,6 +66,9 @@ docker compose up -d --build frontend worker beat
 docker compose exec backend python manage.py seed_demo --content
 ```
 
-Откройте [localhost:8080](http://localhost:8080) в двух профилях браузера. Войдите как пациентка и как врач с [тестовыми номерами](docs/DEVELOPMENT.md#тестовые-аккаунты), выберите время и найдите эту запись в расписании врача.
+Сохраните данные для входа из терминала. Пароли сотрудников видны только при первой выдаче. Проверьте одну запись в двух профилях браузера.
+
+1. [Войдите как пациентка](http://localhost:8080/login) по [тестовому номеру](docs/DEVELOPMENT.md#тестовые-аккаунты) и выберите время приёма.
+2. [Войдите как врач](http://localhost:8080/staff/login) с кодом клиники, логином и паролем из строки `doctor`. Найдите запись в расписании.
 
 [Руководство разработчика](docs/DEVELOPMENT.md) · [Проверки](docs/DEVELOPMENT.md#проверки) · [Продукт](docs/PRODUCT.md) · [Дизайн](docs/DESIGN.md)

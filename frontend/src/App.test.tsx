@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import App from "./App";
 import { setLang } from "./lib/i18n";
 import { mockFetch, renderAt } from "./test/utils";
@@ -23,6 +23,7 @@ const patient = {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -35,13 +36,103 @@ test("home page renders in Russian by default and links to login", () => {
   expect(screen.getByRole("link", { name: /Узнать свой риск/ })).toHaveAttribute("href", "/login?start=risk");
   expect(screen.getByRole("link", { name: /Записаться к врачу/ })).toHaveAttribute("href", "/login?start=visit");
   expect(screen.getByRole("link", { name: /Посмотреть результаты/ })).toHaveAttribute("href", "/login?start=results");
+  expect(screen.getByRole("link", { name: "Вход для пациенток" })).toHaveAttribute("href", "/login");
+  const links = screen.getAllByRole("link", { name: "Вход для клиник" });
+  expect(links).toHaveLength(2);
+  for (const link of links) expect(link).toHaveAttribute("href", "/staff/login");
 });
 
-test("protected page redirects anonymous user to login", async () => {
+test("protected patient pages only offer patient sign-in", async () => {
   mockFetch(() => ({ body: { sms: true, telegram: false } }));
-  renderAt(<App />, "/doctor");
+  renderAt(<App />, "/patient");
   expect(await screen.findByLabelText("Номер телефона")).toBeVisible();
-  expect(screen.getByRole("heading", { name: "Вход" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Вход для пациенток" })).toBeVisible();
+  expect(screen.queryByLabelText("Код клиники")).toBeNull();
+  expect(screen.queryByLabelText("Пароль")).toBeNull();
+});
+
+test.each(["/doctor", "/clinic", "/admin", "/staff/login"])("%s opens staff sign-in without starting Telegram", async path => {
+  const fetch = mockFetch(() => ({ status: 403 }));
+  renderAt(<App />, path);
+  expect(await screen.findByRole("heading", { name: "Вход для клиник" })).toBeVisible();
+  expect(screen.getByLabelText("Код клиники")).toBeVisible();
+  expect(screen.getByLabelText("Логин сотрудника")).toBeVisible();
+  expect(screen.getByLabelText("Пароль")).toHaveAttribute("type", "password");
+  expect(screen.queryByLabelText("Номер телефона")).toBeNull();
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+function signInStaff() {
+  fireEvent.change(screen.getByLabelText("Код клиники"), { target: { value: " CL-06 " } });
+  fireEvent.change(screen.getByLabelText("Логин сотрудника"), { target: { value: " employee " } });
+  fireEvent.change(screen.getByLabelText("Пароль"), { target: { value: " password " } });
+  fireEvent.click(screen.getByRole("button", { name: "Войти" }));
+}
+
+test.each([["doctor", "/doctor"], ["clinic_admin", "/clinic"], ["superadmin", "/admin"]])(
+  "staff credentials open the %s dashboard for the server-provided role", async (role, home) => {
+    const user = { ...patient, profile: null, role };
+    const fetch = mockFetch(url => url === "/api/auth/staff/login/"
+      ? { body: { access: "staff-access", refresh: "staff-refresh", user } }
+      : { status: 404 });
+    renderAt(<App />, "/staff/login");
+    signInStaff();
+    await waitFor(() => expect(screen.getByRole("link", { name: "chance" })).toHaveAttribute("href", home));
+    expect(fetch.mock.calls[0][1]?.method).toBe("POST");
+    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({
+      clinic_code: "CL-06", login: "employee", password: " password ",
+    });
+    expect(localStorage.getItem("access")).toBe("staff-access");
+  },
+);
+
+test.each([400, 401, 429])("staff error %i leaves any previous patient session untouched", async status => {
+  localStorage.setItem("access", "patient-session");
+  localStorage.setItem("refresh", "patient-refresh");
+  const fetch = mockFetch(url => url.endsWith("/me/") ? { body: patient } : { status, body: { detail: "private" } });
+  renderAt(<App />, "/staff/login");
+  await screen.findByLabelText("Пароль");
+  signInStaff();
+  expect(await screen.findByRole("alert")).toHaveTextContent(status === 429
+    ? "Слишком много попыток" : "Проверьте код клиники, логин и пароль");
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(fetch.mock.calls[1][1]?.headers).not.toHaveProperty("Authorization");
+  expect(localStorage.getItem("access")).toBe("patient-session");
+});
+
+test("switching between the forms preserves the selected patient task", async () => {
+  mockFetch(() => ({ body: { sms: true, telegram: false } }));
+  renderAt(<App />, "/login?start=risk");
+  await screen.findByLabelText("Номер телефона");
+  fireEvent.click(screen.getByRole("link", { name: "Вход для клиник" }));
+  const back = await screen.findByRole("link", { name: "Вход для пациенток" });
+  expect(back).toHaveAttribute("href", "/login?start=risk");
+  fireEvent.click(back);
+  expect(await screen.findByText("Узнать свой риск")).toBeVisible();
+});
+
+test("a late staff response cannot log in after switching to the patient form", async () => {
+  let finish!: (response: Response) => void;
+  const pending = new Promise<Response>(resolve => { finish = resolve; });
+  vi.stubGlobal("fetch", (url: string) => url.endsWith("/auth/staff/login/")
+    ? pending : Promise.resolve(Response.json({ sms: true, telegram: false })));
+  renderAt(<App />, "/staff/login");
+  signInStaff();
+  fireEvent.click(screen.getByRole("link", { name: "Вход для пациенток" }));
+  await screen.findByLabelText("Номер телефона");
+  await act(async () => finish(Response.json({
+    access: "staff-token", refresh: "staff-refresh", user: { ...patient, role: "superadmin" },
+  })));
+  expect(localStorage.getItem("access")).toBeNull();
+  expect(screen.getByLabelText("Номер телефона")).toBeVisible();
+});
+
+test("staff sign-in refuses a patient token", async () => {
+  mockFetch(() => ({ body: { access: "patient-token", refresh: "patient-refresh", user: patient } }));
+  renderAt(<App />, "/staff/login");
+  signInStaff();
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(localStorage.getItem("access")).toBeNull();
 });
 
 test("phone + SMS code login opens the patient cabinet", async () => {
@@ -62,22 +153,35 @@ test("phone + SMS code login opens the patient cabinet", async () => {
   fireEvent.change(codeInput, { target: { value: "123456" } });
   fireEvent.click(screen.getByRole("button", { name: "Войти" }));
   await waitFor(() =>
-    expect(screen.getByRole("heading", { name: "Мой кабинет" })).toBeInTheDocument(),
+    expect(screen.getByRole("heading", { name: "Кабинет пациентки" })).toBeInTheDocument(),
   );
   expect(localStorage.getItem("access")).toBe("a");
   const verifyCall = fetchMock.mock.calls.find(([u]) => String(u).endsWith("/otp/verify/"));
   expect(JSON.parse(String(verifyCall?.[1]?.body))).toMatchObject({ code: "123456" });
 });
 
-test("doctor cannot open the patient cabinet", async () => {
+test.each(["/patient", "/login", "/telegram"])("a saved staff session does not take over %s", async path => {
   localStorage.setItem("access", "a");
-  mockFetch(() => ({ body: { ...patient, role: "doctor", profile: null } }));
-  renderAt(<App />, "/patient");
-  await waitFor(() =>
-    expect(screen.getByRole("link", { name: "Открыть кабинет" })).toHaveAttribute("href", "/doctor"),
-  );
+  mockFetch(url => url.endsWith("/me/")
+    ? { body: { ...patient, role: "superadmin", profile: null } }
+    : { body: { sms: true, telegram: false } });
+  renderAt(<App />, path);
+  expect(await screen.findByLabelText("Номер телефона")).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Вход для пациенток" })).toBeVisible();
+  expect(screen.queryByLabelText("Код клиники")).toBeNull();
 });
 
+test("Mini App hides staff routes and links even after navigation", async () => {
+  sessionStorage.setItem("chance.mini", "1");
+  mockFetch(() => ({ body: { sms: true, telegram: false } }));
+  renderAt(<App />, "/staff/login");
+  expect(await screen.findByLabelText("Номер телефона")).toBeVisible();
+  expect(screen.queryByText("Вход для клиник")).toBeNull();
+  fireEvent.click(screen.getByRole("link", { name: "chance" }));
+  expect(await screen.findByRole("heading", { name: /С чего\s+начнём\?/ })).toBeVisible();
+  expect(screen.queryByText("Вход для клиник")).toBeNull();
+  expect(screen.queryByText("Как войти врачу или администратору?")).toBeNull();
+});
 
 test("questionnaire drafts do not cross patient sessions and logout removes the answers", async () => {
   sessionStorage.clear();
@@ -145,6 +249,7 @@ test("the personal plan shows the actual booking state and opens the reminders p
   });
   renderAt(<App />, "/patient");
   expect(await screen.findByText("Визит подтверждён")).toBeVisible();
+  expect(screen.getByText("Кабинет пациентки")).toBeVisible();
   expect(screen.getByText("17 марта в 14:00")).toBeVisible();
   expect(screen.getByRole("link", { name: "Посмотреть запись" })).toHaveAttribute("href", "/patient/visits");
   fireEvent.click(screen.getByRole("link", { name: "Напоминания" }));

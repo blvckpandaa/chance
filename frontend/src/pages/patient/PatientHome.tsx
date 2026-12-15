@@ -15,6 +15,7 @@ import MyResults, { ResultItem, type MyMammogram } from "./MyResults";
 import ProfileForm from "./ProfileForm";
 import { History, Questionnaire, ResultPage, ResultView, type Assessment } from "./Risk";
 import Reminders, { type Screening } from "./Screening";
+import { DirectoryLink } from "../Directory";
 
 const TABS: { to: string; key: string; icon: IconName; end?: boolean }[] = [
   { to: "/patient", key: "home", icon: "home", end: true },
@@ -51,6 +52,7 @@ function Shell({ title, lead, children, home = false, demoInPlan = false }: {
       <main className="p-main">
         <div className="greeting">
           <div>
+            {title !== t("nav.patient") && <span className="patient-label">{t("nav.patient")}</span>}
             <h1>{title}</h1>
             {lead && <p>{lead}</p>}
             {home && !demoInPlan && <DemoNotice />}
@@ -329,6 +331,7 @@ function Home() {
             {action.kind === "visit" && <DemoNotice />}
           </div>
           <div className="col info-col">
+            <DirectoryLink />
             {last && (
               <section className="stall">
                 <div className="stall-head">
@@ -415,6 +418,7 @@ function Visits({ resultsFirst = false }: { resultsFirst?: boolean }) {
   const reports = results !== undefined && <MyResults key="reports" items={results} visit={visit} />;
   return (
     <Shell title={t(resultsFirst ? "landing.actions.results.title" : "nav.visitsTitle")}>
+      {!resultsFirst && !state?.followup && <DirectoryLink />}
       <div className="visits-layout">
         {results === undefined ? <p>{t("common.loading")}</p> : resultsFirst ? [reports, booking] : [booking, reports]}
       </div>

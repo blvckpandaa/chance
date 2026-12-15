@@ -11,10 +11,15 @@ from django.utils import timezone
 
 from core.fields import EncryptedTextField
 from core.permissions import Role
+from core.regions import REGIONS
 
 phone_validator = RegexValidator(r"^\+998\d{9}$", "Номер в формате +998XXXXXXXXX")
 
 CONSENT_VERSION = "2026-01"
+
+
+def new_login():
+    return "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(10))
 
 
 class Language(models.TextChoices):
@@ -37,6 +42,8 @@ class UserManager(BaseUserManager):
     def create_user(self, phone, role=Role.PATIENT, password=None, **extra):
         if not phone:
             raise ValueError("phone is required")
+        if "login" in extra:
+            extra["login"] = extra["login"].strip().lower()
         user = self.model(phone=phone, role=role, **extra)
         if password:
             user.set_password(password)
@@ -52,9 +59,10 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    """Login via a verified Telegram identity or phone OTP. Password is for Django admin."""
+    """Patient and work identities have separate IDs, even for the same phone."""
 
-    phone = models.CharField(max_length=13, unique=True, validators=[phone_validator])
+    login = models.CharField(max_length=32, default=new_login, unique=True)
+    phone = models.CharField(max_length=13, validators=[phone_validator])
     role = models.CharField(max_length=20, choices=Role.CHOICES, default=Role.PATIENT)
     language = models.CharField(max_length=2, choices=Language.choices, default=Language.RU)
     clinic = models.ForeignKey(
@@ -69,8 +77,13 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     objects = UserManager()
 
-    USERNAME_FIELD = "phone"
-    REQUIRED_FIELDS: list[str] = []
+    USERNAME_FIELD = "login"
+    REQUIRED_FIELDS = ["phone"]
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["phone", "role"], name="unique_phone_per_role"),
+        ]
 
     def __str__(self):
         return f"{self.phone} ({self.role})"
@@ -81,6 +94,7 @@ class PatientProfile(models.Model):
     first_name = EncryptedTextField(blank=True)
     last_name = EncryptedTextField(blank=True)
     birth_date = models.DateField(null=True, blank=True)
+    region = models.CharField(max_length=2, choices=REGIONS, blank=True, db_default="")
     clinic = models.ForeignKey(
         "clinics.Clinic", null=True, blank=True, on_delete=models.SET_NULL, related_name="patients"
     )

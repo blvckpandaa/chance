@@ -3,6 +3,7 @@ import { clearQuizDrafts } from "./quizDraft";
 export type Role = "patient" | "doctor" | "clinic_admin" | "superadmin";
 
 export interface PatientProfile {
+  region?: string;
   first_name: string;
   last_name: string;
   birth_date: string | null;
@@ -24,8 +25,10 @@ export interface User {
 }
 
 // Keep Mini App credentials scoped to its webview, separate from browser sign-in.
-if (location.pathname === "/telegram") sessionStorage.setItem("chance.mini", "1");
-const storage = sessionStorage.getItem("chance.mini") ? sessionStorage : localStorage;
+export const telegramLaunch = /^\/telegram\/?$/i.test(location.pathname);
+if (telegramLaunch) sessionStorage.setItem("chance.mini", "1");
+export const miniApp = () => sessionStorage.getItem("chance.mini") === "1";
+const storage = miniApp() ? sessionStorage : localStorage;
 const ACCESS = "access";
 const REFRESH = "refresh";
 let sessionVersion = 0;
@@ -101,13 +104,14 @@ async function rotateTokens(refresh: string): Promise<boolean> {
 
 export async function api<T = unknown>(
   path: string,
-  options: { method?: string; body?: unknown; retry?: boolean } = {},
+  options: { method?: string; body?: unknown; retry?: boolean; anonymous?: boolean } = {},
 ): Promise<T> {
   const { method = "GET", body, retry = true } = options;
   const headers: Record<string, string> = {};
   const isForm = body instanceof FormData;
   if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
-  const { access, version } = tokens;
+  const access = options.anonymous ? null : tokens.access;
+  const { version } = tokens;
   if (access) headers.Authorization = `Bearer ${access}`;
   const lang = localStorage.getItem("lang");
   if (lang) headers["Accept-Language"] = lang;
@@ -123,6 +127,11 @@ export async function api<T = unknown>(
   const data = resp.status === 204 ? null : await resp.json().catch(() => null);
   if (!resp.ok) throw new ApiError(resp.status, data);
   return data as T;
+}
+
+// Signing in to a different cabinet must never send or refresh the previous account's token.
+export function loginRequest<T>(path: string, body?: unknown) {
+  return api<T>(`/auth/${path}/`, { method: body ? "POST" : "GET", body, anonymous: true, retry: false });
 }
 
 /** Fetch a protected image and return an object URL (images need the auth header). */

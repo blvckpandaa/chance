@@ -1,0 +1,52 @@
+.atlas-tilemap {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--lavender); font: 500 1rem var(--text);
+}
+.atlas-tilemap .leaflet-tile-pane {
+  filter: grayscale(1) sepia(.26) hue-rotate(215deg) saturate(1.4) contrast(.91) brightness(1.03);
+}
+.atlas-tilemap .leaflet-control-attribution {
+  background: var(--surface); padding: .1875rem .5rem; border-radius: .5rem 0 0;
+  font: 550 .75rem/1.35 var(--text);
+}
+.atlas-tilemap .leaflet-control-attribution a { color: var(--ink-2); text-decoration: underline; }
+.atlas-surface button, .atlas-tilemap .clinic-marker { cursor: pointer; }
+.clinic-marker { display: grid; place-items: center; }
+.clinic-marker:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; border-radius: 50%; }
+.clinic-marker span {
+  background: var(--action); color: white; display: grid; place-items: center;
+  border: 3px solid var(--surface); width: 38px; height: 38px; border-radius: 50%;
+}
+.clinic-marker .clinic-cluster { font: 730 1rem var(--text); }
+.clinic-marker .clinic-drop { transform: translateY(-3px) rotate(-45deg); border-bottom-left-radius: 5px; }
+.clinic-drop svg { width: 22px; height: 22px; transform: rotate(45deg); }
+.clinic-marker:hover span, .clinic-marker:focus-visible span, .clinic-marker .is-selected {
+  background: var(--plum);
+}
+.clinic-marker .is-selected { width: 44px; height: 44px; transform: translateY(-7px) rotate(-45deg); }
+.clinic-origin { border-radius: 50%; background: var(--pending-ink); border: 4px solid white; outline: 2px solid var(--pending-ink); }
+.atlas-controls {
+  position: absolute; z-index: 1; right: .75rem; top: .75rem; display: grid;
+  border-radius: var(--r-ctl); background: var(--surface); box-shadow: 0 3px 12px rgb(49 20 51 / 13%);
+}
+.atlas-controls button {
+  width: 2.75rem; height: 2.75rem; border: 0; color: var(--ink);
+  background: transparent; display: grid; place-items: center; border-radius: inherit;
+}
+.atlas-controls button:hover { color: var(--action); background: var(--blush); }
+.atlas-controls button + button { border-top: 1px solid var(--line); }
+.atlas-surface.picking .atlas-tilemap { cursor: crosshair; }
+.atlas-surface.picking .clinic-marker { pointer-events: none; }
+.atlas-crosshair {
+  position: absolute; z-index: 1; pointer-events: none; color: var(--plum);
+  top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid;
+  background: var(--surface); border-radius: 50%;
+}
+.atlas-crosshair .icon { width: 2rem; height: 2rem; }
+.atlas-pick { position: absolute; bottom: 1.875rem; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.atlas-pick.btn:active { transform: translateX(-50%) scale(.98); }
+.atlas-load-error {
+  position: absolute; bottom: 1.75rem; left: .875rem; right: .875rem; z-index: 2;
+  display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+  padding: .625rem 1rem; font-size: .9375rem; background: var(--surface); border-radius: var(--r-ctl);
+}

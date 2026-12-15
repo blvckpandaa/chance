@@ -19,6 +19,12 @@ export interface Ticket {
 
 interface Bridge {
   initData: string;
+  LocationManager?: {
+    isInited: boolean;
+    isLocationAvailable: boolean;
+    init(callback: () => void): void;
+    getLocation(callback: (data: { latitude: number; longitude: number } | null) => void): void;
+  };
   ready(): void;
   expand(): void;
   isVersionAtLeast(version: string): boolean;

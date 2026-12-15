@@ -15,7 +15,13 @@
         "specialty": "oncomammologist",
         "source": "https://andijan.clinics.uz/catalog/medical-centers/shox-med-center-andijan"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.8116,
+      "lon": 72.3181,
+      "source": "https://andijan.clinics.uz/catalog/medical-centers/shox-med-center-andijan",
+      "precision": "clinic"
+    }
   },
   {
     "region": "AN",
@@ -33,7 +39,13 @@
         "specialty": "mammologist",
         "source": "https://ydoc.uz/andizhan/lpu/3772-klinika-medical-pro/vrachi/"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.7462,
+      "lon": 72.3207,
+      "source": "https://andijan.clinics.uz/catalog/medical-centers/medicalpro",
+      "precision": "clinic"
+    }
   },
   {
     "region": "AN",
@@ -51,7 +63,13 @@
         "specialty": "sonographer",
         "source": "https://andijan.clinics.uz/catalog/medical-centers/zam-zam-med-servis"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.7877,
+      "lon": 72.3471,
+      "source": "https://andijan.clinics.uz/catalog/medical-centers/zam-zam-med-servis",
+      "precision": "clinic"
+    }
   },
   {
     "region": "BU",
@@ -75,7 +93,13 @@
         "specialty": "mammologist",
         "source": "https://onko-bukhara.uz/polyclinic"
       }
-    ]
+    ],
+    "location": {
+      "lat": 39.809045,
+      "lon": 64.424665,
+      "source": "https://yandex.uz/maps/org/165157726387/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "BU",
@@ -93,7 +117,13 @@
         "specialty": "radiologist",
         "source": "https://buhara.clinics.uz/catalog/medical-centers/himchan-hospital"
       }
-    ]
+    ],
+    "location": {
+      "lat": 39.762503,
+      "lon": 64.410881,
+      "source": "https://yandex.uz/maps/org/112842519564/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "BU",
@@ -105,7 +135,13 @@
     "source": "https://buhara.clinics.uz/catalog/medical-centers/carmen-plus",
     "city_uz": "Buxoro",
     "address_uz": "Namozgoh ko‘chasi, 110",
-    "doctors": []
+    "doctors": [],
+    "location": {
+      "lat": 39.75203,
+      "lon": 64.406343,
+      "source": "https://yandex.uz/maps/org/42426480748/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "JI",
@@ -124,7 +160,13 @@
         "specialty": "oncomammologist",
         "source": "https://www.adm.uz/yangiliklar/pink-power-day-at-adm-global.htm"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.1079,
+      "lon": 67.8394,
+      "source": "https://djizak.clinics.uz/catalog/medical-centers/oncology/dzhizakskiy-filial-respublikanskogo-tsentra-onkologii-i-radiologii",
+      "precision": "clinic"
+    }
   },
   {
     "region": "JI",
@@ -148,7 +190,13 @@
         "specialty": "sonographer",
         "source": "https://djizak.clinics.uz/catalog/medical-centers/doctor-a-djizak/doc/qodirqulova-nargis-egamberdiyevna"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.1476,
+      "lon": 67.8227,
+      "source": "https://djizak.clinics.uz/catalog/medical-centers/doctor-a-djizak",
+      "precision": "clinic"
+    }
   },
   {
     "region": "JI",
@@ -160,7 +208,13 @@
     "source": "https://djizak.clinics.uz/catalog/medical-centers/fast-med",
     "city_uz": "Jizzax",
     "address_uz": "Paxtakor ko‘chasi, 24",
-    "doctors": []
+    "doctors": [],
+    "location": {
+      "lat": 40.1052,
+      "lon": 67.8441,
+      "source": "https://djizak.clinics.uz/catalog/medical-centers/fast-med",
+      "precision": "clinic"
+    }
   },
   {
     "region": "QA",
@@ -183,7 +237,13 @@
         "specialty": "mammologist",
         "source": "https://karshi.clinics.uz/catalog/medical-centers/brosmed/doc/bozorova-aziza-ilesovna"
       }
-    ]
+    ],
+    "location": {
+      "lat": 38.8158,
+      "lon": 65.7977,
+      "source": "https://karshi.clinics.uz/catalog/medical-centers/brosmed",
+      "precision": "clinic"
+    }
   },
   {
     "region": "QA",
@@ -201,7 +261,13 @@
         "specialty": "sonographer",
         "source": "https://karshi.clinics.uz/catalog/medical-centers/nasaf-medical-center/doc/elbekov-eldor-farhod-ugli"
       }
-    ]
+    ],
+    "location": {
+      "lat": 38.8398,
+      "lon": 65.8077,
+      "source": "https://karshi.clinics.uz/catalog/medical-centers/nasaf-medical-center",
+      "precision": "clinic"
+    }
   },
   {
     "region": "QA",
@@ -213,7 +279,13 @@
     "source": "https://karshi.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
     "city_uz": "Qarshi",
     "address_uz": "Nasaf ko‘chasi, 7/48",
-    "doctors": []
+    "doctors": [],
+    "location": {
+      "lat": 38.8369,
+      "lon": 65.7831,
+      "source": "https://karshi.clinics.uz/catalog/medical-centers/alfa-med-test",
+      "precision": "clinic"
+    }
   },
   {
     "region": "NW",
@@ -232,7 +304,13 @@
         "specialty": "oncomammologist",
         "source": "https://t.me/cancercenteruz/16160"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.08619,
+      "lon": 65.375655,
+      "source": "https://yandex.uz/maps/org/206753112099/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "NW",
@@ -255,7 +333,13 @@
         "specialty": "sonographer",
         "source": "https://orimed.uz/doctors?specialty=uzi"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.132465,
+      "lon": 65.350594,
+      "source": "https://yandex.uz/maps/org/188575673973/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "NW",
@@ -267,7 +351,13 @@
     "source": "https://navoi.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
     "city_uz": "Navoiy",
     "address_uz": "Mahmud Torobiy ko‘chasi, 109B",
-    "doctors": []
+    "doctors": [],
+    "location": {
+      "lat": 40.111656,
+      "lon": 65.381122,
+      "source": "https://yandex.uz/maps/org/101426903794/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "NG",
@@ -286,7 +376,13 @@
         "specialty": "mammologist",
         "source": "https://med24.uz/klinika/andrologiya-n/mammolog"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.0022,
+      "lon": 71.5994,
+      "source": "https://namangan.clinics.uz/catalog/medical-centers/andrologiya-n",
+      "precision": "clinic"
+    }
   },
   {
     "region": "NG",
@@ -304,7 +400,13 @@
         "specialty": "sonographer",
         "source": "https://namangan.clinics.uz/catalog/medical-centers/doctor-a"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.977,
+      "lon": 71.712,
+      "source": "https://namangan.clinics.uz/catalog/medical-centers/doctor-a",
+      "precision": "clinic"
+    }
   },
   {
     "region": "NG",
@@ -322,7 +424,13 @@
         "specialty": "sonographer",
         "source": "https://namangan.clinics.uz/catalog/medical-centers/fotima-medical-plaza"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.9855,
+      "lon": 71.6964,
+      "source": "https://namangan.clinics.uz/catalog/medical-centers/fotima-medical-plaza",
+      "precision": "clinic"
+    }
   },
   {
     "region": "QR",
@@ -341,7 +449,13 @@
         "specialty": "oncomammologist",
         "source": "https://api-portal.gov.uz/uploads/edd0fc7c-6ea9-2cbd-737e-c9a6578fea4d_media_2928.pdf#page=14"
       }
-    ]
+    ],
+    "location": {
+      "lat": 42.473669,
+      "lon": 59.620925,
+      "source": "https://yandex.uz/maps/org/241125043103/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "QR",
@@ -364,7 +478,13 @@
         "specialty": "sonographer",
         "source": "https://nukus.clinics.uz/catalog/medical-centers/innova-expert-nukus"
       }
-    ]
+    ],
+    "location": {
+      "lat": 42.458485,
+      "lon": 59.610489,
+      "source": "https://yandex.uz/maps/org/48975121479/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "QR",
@@ -376,7 +496,13 @@
     "source": "https://nukus.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
     "city_uz": "Nukus",
     "address_uz": "Ko‘klemzar ko‘chasi, 113",
-    "doctors": []
+    "doctors": [],
+    "location": {
+      "lat": 42.474126,
+      "lon": 59.610567,
+      "source": "https://yandex.uz/maps/org/55238339310/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SA",
@@ -394,7 +520,13 @@
         "specialty": "oncomammologist",
         "source": "https://med24.uz/doctor/ilyosova-kamola-ibadullaevna"
       }
-    ]
+    ],
+    "location": {
+      "lat": 39.7093,
+      "lon": 66.9666,
+      "source": "https://samarkand.clinics.uz/catalog/medical-centers/marokand-hospital",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SA",
@@ -412,7 +544,13 @@
         "specialty": "mammologist",
         "source": "https://samarkand.clinics.uz/catalog/medical-centers/doctor-o-medical-center/doc/rahmonov-kamol"
       }
-    ]
+    ],
+    "location": {
+      "lat": 39.6574,
+      "lon": 66.9127,
+      "source": "https://samarkand.clinics.uz/catalog/medical-centers/doctor-o-medical-center",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SA",
@@ -430,7 +568,13 @@
         "specialty": "oncomammologist",
         "source": "https://samarkand.clinics.uz/catalog/medical-centers/shifokor-lda/doc/azizova-madina-sultanmuradovna"
       }
-    ]
+    ],
+    "location": {
+      "lat": 39.6452,
+      "lon": 66.9701,
+      "source": "https://samarkand.clinics.uz/catalog/medical-centers/shifokor-lda",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SU",
@@ -448,7 +592,13 @@
         "specialty": "radiologist",
         "source": "https://ydoc.uz/termez/lpu/4055-klinika-mashhura-med-servis/vrachi/"
       }
-    ]
+    ],
+    "location": {
+      "lat": 37.2349,
+      "lon": 67.263,
+      "source": "https://termez.clinics.uz/catalog/medical-centers/mashhura-med-servis",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SU",
@@ -467,11 +617,18 @@
         "specialty": "sonographer",
         "source": "https://termez.clinics.uz/catalog/medical-centers/shukrona-diagnosticheskiy-tsentr"
       }
-    ]
+    ],
+    "location": {
+      "lat": 38.3204,
+      "lon": 67.9006,
+      "source": "https://termez.clinics.uz/catalog/medical-centers/shukrona-diagnosticheskiy-tsentr",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SU",
     "name": "Shifo Dil",
+    "confirmOperating": true,
     "city": "Денауский район",
     "address": "сельский сход граждан Фергана, ул. Янги Рузгор-2, 1",
     "phone": "+998993400039",
@@ -485,7 +642,13 @@
         "specialty": "sonographer",
         "source": "https://termez.clinics.uz/catalog/medical-centers/shifo-dil/doc/abdullaeva-dilbar-chorievna"
       }
-    ]
+    ],
+    "location": {
+      "lat": 38.321,
+      "lon": 67.8997,
+      "source": "https://termez.clinics.uz/catalog/medical-centers/shifo-dil",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SI",
@@ -509,7 +672,13 @@
         "specialty": "sonographer",
         "source": "https://gulistan.clinics.uz/catalog/medical-centers/rdm-klinika/doc/uzajdullaeva-tursunoj-ibragimovna"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.52,
+      "lon": 68.7642,
+      "source": "https://gulistan.clinics.uz/catalog/medical-centers/rdm-klinika",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SI",
@@ -527,7 +696,13 @@
         "specialty": "sonographer",
         "source": "https://ydoc.uz/gulistan/lpu/3965-klinika-darmon-klinika/vrachi/"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.5112,
+      "lon": 68.7726,
+      "source": "https://gulistan.clinics.uz/catalog/medical-centers/mds-darmon",
+      "precision": "clinic"
+    }
   },
   {
     "region": "SI",
@@ -539,7 +714,13 @@
     "source": "https://gulistan.clinics.uz/catalog/medical-centers/uzi/uzi-molochnyh",
     "city_uz": "Guliston",
     "address_uz": "Do‘stlik mahallasi, Ravnaq ko‘chasi, 103A",
-    "doctors": []
+    "doctors": [],
+    "location": {
+      "lat": 40.4935,
+      "lon": 68.8073,
+      "source": "https://gulistan.clinics.uz/catalog/medical-centers/xanifa-med",
+      "precision": "clinic"
+    }
   },
   {
     "region": "TK",
@@ -557,7 +738,13 @@
         "specialty": "oncomammologist",
         "source": "https://mds.uz/services/mammolog/"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.3097,
+      "lon": 69.3179,
+      "source": "https://clinics.uz/catalog/medical-centers/mds-servis",
+      "precision": "clinic"
+    }
   },
   {
     "region": "TK",
@@ -575,7 +762,13 @@
         "specialty": "oncomammologist",
         "source": "https://womenslife.uz/speczialisty/"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.3107,
+      "lon": 69.3268,
+      "source": "https://clinics.uz/catalog/medical-centers/womens-life",
+      "precision": "clinic"
+    }
   },
   {
     "region": "TK",
@@ -594,7 +787,13 @@
         "specialty": "oncomammologist",
         "source": "https://tashoncocenter.uz/otdelenie-opuxoley-molochnx-jelez"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.300198,
+      "lon": 69.195735,
+      "source": "https://tashoncocenter.uz/contact",
+      "precision": "clinic"
+    }
   },
   {
     "region": "TO",
@@ -612,7 +811,13 @@
         "specialty": "sonographer",
         "source": "https://chirchik.clinics.uz/catalog/medical-centers/savriya-diagnostika-markazi"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.4359,
+      "lon": 69.5413,
+      "source": "https://chirchik.clinics.uz/catalog/medical-centers/savriya-diagnostika-markazi",
+      "precision": "clinic"
+    }
   },
   {
     "region": "TO",
@@ -630,7 +835,13 @@
         "specialty": "sonographer",
         "source": "https://chirchik.clinics.uz/catalog/medical-centers/uzi"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.4729,
+      "lon": 69.5889,
+      "source": "https://chirchik.clinics.uz/catalog/medical-centers/ventra-medline",
+      "precision": "clinic"
+    }
   },
   {
     "region": "TO",
@@ -648,7 +859,13 @@
         "specialty": "sonographer",
         "source": "https://ydoc.uz/chirchik/lpu/3841-medicinskiy-centr-nanomed/vrachi/"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.4735,
+      "lon": 69.5824,
+      "source": "https://chirchik.clinics.uz/catalog/medical-centers/nanomed",
+      "precision": "clinic"
+    }
   },
   {
     "region": "FA",
@@ -666,7 +883,13 @@
         "specialty": "oncomammologist",
         "source": "https://kokand.clinics.uz/uzb/catalog/medical-centers/sher-med-clinic/doc/usmanaliyev-xasanjon-foziljon-ugli"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.5353,
+      "lon": 70.9683,
+      "source": "https://kokand.clinics.uz/uzb/catalog/medical-centers/sher-med-clinic",
+      "precision": "clinic"
+    }
   },
   {
     "region": "FA",
@@ -684,7 +907,13 @@
         "specialty": "sonographer",
         "source": "https://fergana.clinics.uz/catalog/medical-centers/ibn-sino-klinika/doc/tursunov-sayfur-holmatzhanovich"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.3854,
+      "lon": 71.7896,
+      "source": "https://fergana.clinics.uz/catalog/medical-centers/ibn-sino-klinika",
+      "precision": "clinic"
+    }
   },
   {
     "region": "FA",
@@ -702,7 +931,13 @@
         "specialty": "sonographer",
         "source": "https://fergana.clinics.uz/catalog/medical-centers/mdm-maslahat-diagnostika-markazi"
       }
-    ]
+    ],
+    "location": {
+      "lat": 40.383,
+      "lon": 71.7976,
+      "source": "https://fergana.clinics.uz/catalog/medical-centers/mdm-maslahat-diagnostika-markazi",
+      "precision": "clinic"
+    }
   },
   {
     "region": "XO",
@@ -725,7 +960,13 @@
         "specialty": "mammologist",
         "source": "https://surgemed.uz/doctors/sobirov-nuraddin-abdullaevich/"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.566146,
+      "lon": 60.631296,
+      "source": "https://yandex.uz/maps/org/142625348796/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "XO",
@@ -737,7 +978,13 @@
     "source": "https://urgench.clinics.uz/catalog/medical-centers/ibn-sino-med-center-urgench",
     "city_uz": "Urganch",
     "address_uz": "O‘zbekiston Ovozi ko‘chasi, 35/2",
-    "doctors": []
+    "doctors": [],
+    "location": {
+      "lat": 41.560031,
+      "lon": 60.63605,
+      "source": "https://yandex.uz/maps/org/59330616086/",
+      "precision": "clinic"
+    }
   },
   {
     "region": "XO",
@@ -756,6 +1003,12 @@
         "specialty": "oncologic_surgeon",
         "source": "https://onco.tj/%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%B8-%D1%81%D1%8A%D0%B5%D0%B7%D0%B4%D0%B0/?participants_page=5"
       }
-    ]
+    ],
+    "location": {
+      "lat": 41.562101,
+      "lon": 60.632404,
+      "source": "https://yandex.uz/maps/org/47655134553/",
+      "precision": "clinic"
+    }
   }
 ]

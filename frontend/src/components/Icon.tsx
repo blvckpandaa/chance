@@ -1,5 +1,9 @@
 /** One stroke icon set for the whole product: 24px grid, 1.75 stroke, round joins. */
 const PATHS = {
+  map: ["m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2z", "M9 3v16m6 2V5"],
+  locate: ["M19.5 12a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z", "M14.5 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z", "M12 2v2m0 16v2M2 12h2m16 0h2"],
+  list: ["M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"],
+  frame: ["M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"],
   pin: ["M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z", "M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"],
   phone: ["M4 3h4l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v4q0 2-3 1C10 20 4 14 3 6q-.5-3 1-3Z"],
   external: ["M8 16 20 4M11 4h9v9", "M6 5H4v15h15v-2"],

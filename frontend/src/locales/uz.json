@@ -1,4 +1,28 @@
 {
+  "atlas": {
+    "view": "Ma’lumotnoma ko‘rinishi",
+    "map": "Xarita",
+    "list": "Ro‘yxat",
+    "all": "Barcha klinikalar",
+    "near": "Menga yaqin",
+    "wait": "Izlanmoqda…",
+    "manual": "Nuqtani tanlash",
+    "cancel": "Bekor qilish",
+    "tap": "Xaritaga teging yoki kerakli joyni xarita markaziga keltiring.",
+    "useCenter": "Markazdan izlash",
+    "failed": "Joylashuvingiz aniqlanmadi. Hudud yoki xaritadan nuqtani tanlang.",
+    "straight": "Avval eng yaqinlari · masofa to‘g‘ri chiziq bo‘yicha",
+    "route": "Yo‘nalish",
+    "results": "Natijalarga qaytish",
+    "origin": "Boshlang‘ich nuqta",
+    "label": "O‘zbekiston klinikalari xaritasi",
+    "fit": "Topilgan barcha klinikalarni ko‘rsatish",
+    "group": "Klinikalar guruhini yaqinlashtirish ({{n}})",
+    "plus": "Yaqinlashtirish",
+    "minus": "Uzoqlashtirish",
+    "offline": "Xarita yuklanmadi. Aloqa ma’lumotlari ro‘yxatda bor.",
+    "confirm": "Klinika yopiq bo‘lishi mumkin. Borishdan oldin qo‘ng‘iroq qiling."
+  },
   "regions": {
     "AN": "Andijon viloyati",
     "BU": "Buxoro viloyati",

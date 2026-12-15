@@ -40,7 +40,10 @@ def test_region_coverage_sources_and_unique_clinicians():
         assert all(c[field] for field in ("name", "city", "city_uz", "address", "address_uz"))
         assert re.fullmatch(r"\+998\d{9}", c["phone"])
         assert c["service"] in {"oncology", "mammography", "mammology", "breast_ultrasound"}
-        for entry in [c, *c["doctors"]]:
+        point = c["location"]
+        assert 37 <= point["lat"] <= 46 and 55 <= point["lon"] <= 74
+        assert point["precision"] in {"clinic", "address"}
+        for entry in [c, point, *c["doctors"]]:
             url = urlparse(entry["source"])
             assert url.scheme == "https" and url.hostname
             assert not {"code", "user", "login", "password", "slots"} & entry.keys()

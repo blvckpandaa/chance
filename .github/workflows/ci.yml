@@ -55,4 +55,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose config -q
-      - run: docker compose -f docker-compose.yml -f docker-compose.staging.yml config -q
+      - name: Verify staging ports and backups
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.staging.yml config --format json > "$RUNNER_TEMP/chance-compose.json"
+          python - "$RUNNER_TEMP/chance-compose.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as config:
+              services = json.load(config)["services"]
+          assert not services["backup"].get("profiles")
+          assert [name for name, service in services.items() if service.get("ports")] == ["frontend"]
+          assert services["frontend"]["ports"][0]["host_ip"] == "127.0.0.1"
+          PY
+      - name: Reject missing media
+        run: |
+          export MEDIA_DIR="$RUNNER_TEMP/missing-media" BACKUP_DIR="$RUNNER_TEMP/archives"
+          export BACKUP_ONCE=1 BACKUP_PASSPHRASE=test
+          if bash deploy/backup.sh; then exit 1; fi
+          test ! -d "$BACKUP_DIR"

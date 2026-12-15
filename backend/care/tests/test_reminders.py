@@ -168,3 +168,45 @@ def test_telegram_linking_via_webhook(patient, settings):
     assert patient.telegram_chat_id == "777"
     # token is single-use
     assert telegram.consume_link_token(token) is None
+
+
+def test_sms_timeout_does_not_block_other_deliveries(patient):
+    import requests
+
+    first, second = [
+        Reminder.objects.create(
+            patient=patient,
+            kind="mammogram_due",
+            scheduled_for=timezone.localdate() - timedelta(days=d),
+        )
+        for d in (1, 0)
+    ]
+    with mock.patch("care.tasks.send_sms", side_effect=[requests.Timeout("secret"), None]):
+        assert send_due_reminders() == 1
+    first.refresh_from_db()
+    second.refresh_from_db()
+    assert first.attempts == 1 and first.status == "pending"
+    assert "secret" not in first.error
+    assert second.status == "sent"
+    with mock.patch("care.tasks.send_sms"):
+        assert send_due_reminders() == 1
+    first.refresh_from_db()
+    assert first.error == "" and first.attempts == 2
+
+
+def test_telegram_network_timeout_falls_back_to_sms(patient):
+    import requests
+
+    patient.telegram_chat_id = "123"
+    patient.save()
+    reminder = Reminder.objects.create(
+        patient=patient, kind="mammogram_due", scheduled_for=timezone.localdate()
+    )
+    with (
+        mock.patch("care.tasks.telegram.send_message", side_effect=requests.Timeout()),
+        mock.patch("care.tasks.send_sms") as sms,
+    ):
+        assert send_due_reminders() == 1
+    reminder.refresh_from_db()
+    assert reminder.sent_via == "sms"
+    sms.assert_called_once()

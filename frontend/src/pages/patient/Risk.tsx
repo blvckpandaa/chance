@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
+import { clearQuizDrafts, quizPrefix } from "../../lib/quizDraft";
 import RiskSummary from "./RiskSummary";
 import Icon from "../../components/Icon";
 import { fmtDate, fmtDateTime, fmtPct } from "../../lib/format";
@@ -115,16 +117,15 @@ interface Step {
   why?: string;
 }
 
-const QUIZ_PREFIX = "chance.quiz.";
-
 /**
  * Like useState, but kept in sessionStorage: a phone browser that drops the tab in the
  * background, or an accidental reload, must not throw away answers already given.
  */
 function useStored<T>(key: string, initial: T): [T, (v: T) => void] {
+  const draftKey = quizPrefix(useAuth().user?.id) + key;
   const [value, setValue] = useState<T>(() => {
     try {
-      const raw = sessionStorage.getItem(QUIZ_PREFIX + key);
+      const raw = sessionStorage.getItem(draftKey);
       return raw === null ? initial : (JSON.parse(raw) as T);
     } catch {
       return initial;
@@ -133,23 +134,13 @@ function useStored<T>(key: string, initial: T): [T, (v: T) => void] {
   const set = (v: T) => {
     setValue(v);
     try {
-      sessionStorage.setItem(QUIZ_PREFIX + key, JSON.stringify(v));
+      sessionStorage.setItem(draftKey, JSON.stringify(v));
     } catch {
       /* private mode: keep working without saving */
     }
   };
   return [value, set];
 }
-
-const clearStored = () => {
-  try {
-    Object.keys(sessionStorage)
-      .filter((k) => k.startsWith(QUIZ_PREFIX))
-      .forEach((k) => sessionStorage.removeItem(k));
-  } catch {
-    /* nothing to clear */
-  }
-};
 
 export function Questionnaire() {
   const { t } = useTranslation();
@@ -274,7 +265,7 @@ export function Questionnaire() {
           hyperplasia: biopsies ? (hyperplasia ?? "unknown") : "unknown",
         },
       });
-      clearStored();
+      clearQuizDrafts();
       navigate(`/patient/risk/${res.id}`);
     } catch (err) {
       setError(errorText(err, t("common.error")));

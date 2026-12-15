@@ -20,6 +20,9 @@
     "visitsTitle": "Shifokor qabuli"
   },
   "common": {
+    "retry": "Qayta urinish",
+    "previousPage": "Orqaga",
+    "nextPage": "Oldinga",
     "loading": "Yuklanmoqda…",
     "save": "Saqlash",
     "cancel": "Bekor qilish",
@@ -84,8 +87,8 @@
     "lifetime": "90 yoshgacha xavf",
     "average": "Sizning yoshingizdagi ayolda oʻrtacha: {{value}}",
     "explain": {
-      "low": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu oʻrtachadan yuqori emas. Shunga qaramay, muntazam mammografiya muhim.",
-      "medium": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yoshingiz uchun oʻrtachadan yuqori. Mammografiyani kechiktirmang.",
+      "low": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Muntazam mammografiya muhim.",
+      "medium": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Mammografiyani kechiktirmang.",
       "high": "Keyingi 5 yilda kasallanish ehtimoli {{five}}: xuddi shunday javob bergan 1000 ayoldan taxminan {{per}} nafari. Bu yuqori xavf. Tekshiruv rejasini shifokor bilan muhokama qiling."
     },
     "refer": {
@@ -133,7 +136,7 @@
   "doctor": {
     "studies": "Suratlar",
     "followups": "Qoʻshimcha tekshiruv",
-    "followupsHint": "Oxirgi xulosasi BI-RADS 0, 3, 4 yoki 5 boʻlgan bemorlar.",
+    "followupsHint": "Qoʻshimcha tekshiruvga yoʻllanmasi ochiq bemorlar.",
     "patients": "Bemorlar",
     "patient": "Bemor",
     "search": "Ism yoki telefon boʻyicha qidirish",
@@ -225,6 +228,7 @@
     "last": "Oxirgi natija",
     "all": "Barcha natijalar",
     "none": "Bu yerda suratlaringiz boʻyicha shifokor xulosalari chiqadi.",
+    "bookFollowup": "{{date}} kungi natija boʻyicha qoʻshimcha tekshiruv",
     "followupBooked": "Siz qabulga yozilgansiz: {{date}}. Bu natijani oʻzingiz bilan olib keling.",
     "docText": "Shifokor xulosasi matni"
   },
@@ -380,7 +384,9 @@
     "avg": "Oʻrtacha",
     "details": "Batafsil",
     "ratio": {
-      "same": "Yoshingizdagi ayollar oʻrtachasiga yaqin",
+      "above": "Yoshingiz uchun oʻrtachadan yuqori",
+      "below": "Yoshingiz uchun oʻrtachadan past",
+      "same": "Yoshingizdagi ayollar oʻrtachasiga teng",
       "higher": "Yoshingiz uchun oʻrtachadan {{x}} baravar yuqori",
       "higherMany": "Yoshingiz uchun oʻrtachadan {{x}} baravar yuqori",
       "lower": "Yoshingiz uchun oʻrtachadan {{x}} baravar past",

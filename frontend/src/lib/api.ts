@@ -1,3 +1,5 @@
+import { clearQuizDrafts } from "./quizDraft";
+
 export type Role = "patient" | "doctor" | "clinic_admin" | "superadmin";
 
 export interface PatientProfile {
@@ -23,19 +25,30 @@ export interface User {
 
 const ACCESS = "access";
 const REFRESH = "refresh";
+let sessionVersion = 0;
 
 export const tokens = {
+  get version() {
+    return sessionVersion;
+  },
   get access() {
     return localStorage.getItem(ACCESS);
   },
   get refresh() {
     return localStorage.getItem(REFRESH);
   },
+  start(access: string, refresh: string) {
+    sessionVersion++;
+    clearQuizDrafts();
+    tokens.set(access, refresh);
+  },
   set(access: string, refresh?: string) {
     localStorage.setItem(ACCESS, access);
     if (refresh) localStorage.setItem(REFRESH, refresh);
   },
   clear() {
+    sessionVersion++;
+    clearQuizDrafts();
     localStorage.removeItem(ACCESS);
     localStorage.removeItem(REFRESH);
   },
@@ -50,19 +63,35 @@ export class ApiError extends Error {
   }
 }
 
-async function refreshAccess(): Promise<boolean> {
-  const refresh = tokens.refresh;
-  if (!refresh) return false;
+// Parallel requests with one expired token must share the same refresh.
+let refreshing: { token: string; result: Promise<boolean> } | undefined;
+async function refreshAccess(access: string | null, version: number): Promise<boolean> {
+  if (version !== tokens.version || !access || !tokens.refresh) return false;
+  if (access !== tokens.access) return Boolean(tokens.access);
+  const token = tokens.refresh;
+  if (refreshing?.token !== token) {
+    const result = rotateTokens(token).finally(() => {
+      if (refreshing?.token === token) refreshing = undefined;
+    });
+    refreshing = { token, result };
+  }
+  const refreshed = await refreshing.result;
+  return refreshed && version === tokens.version;
+}
+
+async function rotateTokens(refresh: string): Promise<boolean> {
   const resp = await fetch("/api/auth/refresh/", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ refresh }),
   });
+  if (tokens.refresh !== refresh) return false;
   if (!resp.ok) {
     tokens.clear();
     return false;
   }
   const data = await resp.json();
+  if (tokens.refresh !== refresh) return false;
   tokens.set(data.access, data.refresh);
   return true;
 }
@@ -75,7 +104,8 @@ export async function api<T = unknown>(
   const headers: Record<string, string> = {};
   const isForm = body instanceof FormData;
   if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
-  if (tokens.access) headers.Authorization = `Bearer ${tokens.access}`;
+  const { access, version } = tokens;
+  if (access) headers.Authorization = `Bearer ${access}`;
   const lang = localStorage.getItem("lang");
   if (lang) headers["Accept-Language"] = lang;
 
@@ -84,7 +114,7 @@ export async function api<T = unknown>(
     headers,
     body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
   });
-  if (resp.status === 401 && retry && (await refreshAccess())) {
+  if (resp.status === 401 && retry && (await refreshAccess(access, version))) {
     return api<T>(path, { ...options, retry: false });
   }
   const data = resp.status === 204 ? null : await resp.json().catch(() => null);
@@ -95,9 +125,10 @@ export async function api<T = unknown>(
 /** Fetch a protected image and return an object URL (images need the auth header). */
 export async function fetchImageUrl(path: string): Promise<string | null> {
   const headers: Record<string, string> = {};
-  if (tokens.access) headers.Authorization = `Bearer ${tokens.access}`;
+  const { access, version } = tokens;
+  if (access) headers.Authorization = `Bearer ${access}`;
   let resp = await fetch(`/api${path}`, { headers });
-  if (resp.status === 401 && (await refreshAccess())) {
+  if (resp.status === 401 && (await refreshAccess(access, version))) {
     resp = await fetch(`/api${path}`, { headers: { Authorization: `Bearer ${tokens.access}` } });
   }
   if (!resp.ok) return null;

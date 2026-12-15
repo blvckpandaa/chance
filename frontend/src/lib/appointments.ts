@@ -1,6 +1,7 @@
 export interface Appointment {
   id: number;
   clinic: number;
+  followup?: number | null;
   clinic_name: string;
   clinic_address: string;
   doctor_name: string;

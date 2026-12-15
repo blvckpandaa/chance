@@ -1,4 +1,4 @@
 FROM postgres:16-alpine
-RUN apk add --no-cache openssl
-COPY backup.sh restore.sh /deploy/
-CMD ["sh", "/deploy/backup.sh"]
+RUN apk add --no-cache openssl bash
+COPY backup.sh restore.sh archive.sh /deploy/
+CMD ["bash", "/deploy/backup.sh"]

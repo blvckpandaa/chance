@@ -3,6 +3,7 @@ import uuid
 from django.conf import settings
 from django.db import models
 
+from accounts.models import JourneyStage
 from core.fields import EncryptedTextField
 
 
@@ -97,6 +98,9 @@ class DoctorReport(models.Model):
     agrees_with_ai = models.BooleanField(null=True, blank=True)  # None: no AI hint was available
     text = EncryptedTextField()
     needs_followup = models.BooleanField(default=False)
+    # Explicit decision by the doctor for this study, separate from the BI-RADS result.
+    stage_decision = models.CharField(max_length=12, choices=JourneyStage.choices, blank=True)
+    stage_decided_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

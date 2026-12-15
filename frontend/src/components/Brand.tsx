@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LANGS, setLang } from "../lib/i18n";
+import { useState } from "react";
+import { useAuth } from "../lib/auth";
+import { LANGS, type Lang } from "../lib/i18n";
 import embrace from "../assets/embrace.webp";
 import embraceSmall from "../assets/embrace-small.webp";
 
@@ -33,7 +35,21 @@ export function DemoNotice() {
 }
 
 export function LangSwitch() {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
+  const { changeLanguage } = useAuth();
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const select = async (lang: Lang) => {
+    setSaving(true);
+    setFailed(false);
+    try {
+      await changeLanguage(lang);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  };
   return (
     <div className="langs" role="group" aria-label="Til / Язык">
       {LANGS.map((l) => (
@@ -43,11 +59,13 @@ export function LangSwitch() {
           className={i18n.language === l ? "lang active" : "lang"}
           aria-pressed={i18n.language === l}
           lang={l}
-          onClick={() => setLang(l)}
+          disabled={saving}
+          onClick={() => void select(l)}
         >
           {l.toUpperCase()}
         </button>
       ))}
+      {failed && <span className="lang-error" role="alert">{t("common.error")}</span>}
     </div>
   );
 }

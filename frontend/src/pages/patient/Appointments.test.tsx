@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { mockFetch, renderAt } from "../../test/utils";
+import { ResultItem, type MyMammogram } from "./MyResults";
 import AppointmentsCard from "./Appointments";
 
 const slot = {
@@ -51,4 +52,19 @@ test("patient picks a clinic, a time, confirms and sees the booking", async () =
       fetchMock.mock.calls.some(([u, i]) => String(u).endsWith("/me/appointments/") && i?.method === "POST"),
     ).toBe(true),
   );
+});
+
+
+test("only an explicitly linked booking is displayed on a referral", () => {
+  const m: MyMammogram = {
+    id: 8, clinic: 1, followup_open: true, study_date: "2026-01-01", laterality: "L", view: "CC",
+    report: { birads: 4, text: "", needs_followup: true, doctor_name: "" },
+  };
+  const visit = { ...slot, clinic: 1, status: "confirmed" };
+  const first = renderAt(<ResultItem m={m} visit={visit} />);
+  expect(screen.queryByText(/Вы уже записаны/)).not.toBeInTheDocument();
+  expect(screen.getByText(/Врач рекомендует дообследование/)).toBeVisible();
+  first.unmount();
+  renderAt(<ResultItem m={m} visit={{ ...visit, followup: 8 }} />);
+  expect(screen.getByText(/Вы уже записаны/)).toBeVisible();
 });

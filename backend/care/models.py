@@ -30,6 +30,9 @@ class Appointment(models.Model):
     )
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.FREE)
     reason = models.CharField(max_length=200, blank=True)
+    followup = models.ForeignKey(
+        "screening.Mammogram", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
     booked_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

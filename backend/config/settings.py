@@ -6,6 +6,8 @@ from pathlib import Path
 
 import dj_database_url
 from celery.schedules import crontab
+from cryptography.fernet import Fernet
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -52,6 +54,11 @@ INSTALLED_APPS = [
 
 AUTH_USER_MODEL = "accounts.User"
 FIELD_ENCRYPTION_KEY = env("FIELD_ENCRYPTION_KEY")
+if DJANGO_ENV in {"staging", "prod"}:
+    try:
+        Fernet(FIELD_ENCRYPTION_KEY.encode())
+    except ValueError as exc:
+        raise ImproperlyConfigured("FIELD_ENCRYPTION_KEY must be a valid Fernet key") from exc
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

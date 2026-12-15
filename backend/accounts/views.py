@@ -1,5 +1,6 @@
 import hmac
 
+import requests
 from django.conf import settings
 from django.db import transaction
 from django.utils.translation import gettext as _
@@ -48,10 +49,10 @@ class OTPRequestView(APIView):
         phone = ser.validated_data["phone"]
         _otp, code = OTPCode.issue(phone)
         user = User.objects.filter(phone=phone).first()
-        lang = user.language if user else request.data.get("language", "ru")
+        lang = ser.validated_data.get("language", user.language if user else "ru")
         try:
             send_sms(phone, OTP_TEXT.get(lang, OTP_TEXT["ru"]).format(code=code))
-        except SmsError:
+        except (SmsError, requests.RequestException, TimeoutError):
             return Response(
                 {"detail": _("Не удалось отправить SMS")},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -83,12 +84,20 @@ class OTPVerifyView(APIView):
         with transaction.atomic():
             user, created = User.objects.get_or_create(
                 phone=phone,
-                defaults={"role": Role.PATIENT, "language": request.data.get("language", "ru")},
+                defaults={
+                    "role": Role.PATIENT,
+                    "language": ser.validated_data.get("language", "ru"),
+                },
             )
             if user.role == Role.PATIENT:
                 PatientProfile.objects.get_or_create(user=user)
         if not user.is_active:
             return Response({"detail": _("Аккаунт заблокирован")}, status=403)
+
+        language = ser.validated_data.get("language")
+        if language and language != user.language:
+            user.language = language
+            user.save(update_fields=["language"])
 
         audit(request, "auth.login", actor=user, status_code=200)
         refresh = RefreshToken.for_user(user)

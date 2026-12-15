@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
@@ -101,7 +101,7 @@ function useHomeData(): HomeData | null {
 type Next =
   | { kind: "profile" }
   | { kind: "risk" }
-  | { kind: "followup"; visit?: Appointment }
+  | { kind: "followup"; referral: MyMammogram; visit?: Appointment }
   | { kind: "visit"; visit: Appointment }
   | { kind: "refer"; rec: string }
   | { kind: "talk"; date?: string }
@@ -114,7 +114,11 @@ type Next =
  */
 function pickNext(ready: boolean, d: HomeData): Next {
   const visit = activeAppointment(d.appointments);
-  if (d.results[0]?.report.needs_followup) return { kind: "followup", visit };
+  const referral = d.results.find((m) => m.followup_open);
+  if (referral) {
+    const linked = visit?.followup === referral.id && visit.clinic === referral.clinic;
+    return { kind: "followup", referral, visit: linked ? visit : undefined };
+  }
   if (!ready) return { kind: "profile" };
   if (!d.latest) return { kind: "risk" };
   if (visit) return { kind: "visit", visit };
@@ -163,7 +167,7 @@ function NextStep({ next }: { next: Next }) {
         <section className="next">
           <h2>{t("next.followup.title")}</h2>
           <p>{t("next.followup.text")}</p>
-          <Link className="btn" to="/patient/visits">
+          <Link className="btn" to="/patient/visits" state={{ followup: next.referral.id }}>
             {t("next.book")}
           </Link>
         </section>
@@ -255,11 +259,11 @@ function Home() {
   const active = activeAppointment(data.appointments);
   // a visit already shown inside the next-step card is not repeated below
   const visit = next.kind === "visit" || (next.kind === "followup" && next.visit) ? null : active;
-  const lastResult = data.results[0];
+  const lastResult = next.kind === "followup" ? next.referral : data.results[0];
   const result = lastResult && (
     <section className="stall">
       <div className="stall-head">
-        <h2>{t("results.last")}</h2>
+        <h2>{next.kind === "followup" ? t("results.title") : t("results.last")}</h2>
         <Link to="/patient/visits">{t("results.all")}</Link>
       </div>
       <ResultItem m={lastResult} visit={active} />
@@ -281,6 +285,7 @@ function Home() {
           <div className="col">
             <NextStep next={next} />
             {result}
+            {visit && <section className="stall"><VisitSummary a={visit} withDate /></section>}
           </div>
           <div className="col">
             {journey}
@@ -353,11 +358,25 @@ function RiskOverview() {
 
 function Visits() {
   const { t } = useTranslation();
+  const { state } = useLocation();
+  const [results, setResults] = useState<MyMammogram[] | null>();
+  const [visit, setVisit] = useState<Appointment>();
+  useEffect(() => {
+    api<MyMammogram[]>("/me/mammograms/").then(setResults, () => setResults(null));
+  }, []);
   return (
     <Shell title={t("nav.visitsTitle")}>
       <div className="visits-layout">
-        <AppointmentsCard />
-        <MyResults />
+        {results === undefined ? <p>{t("common.loading")}</p> : (
+          <>
+            <AppointmentsCard
+              referrals={results?.filter((m) => m.followup_open)}
+              selectedId={state?.followup}
+              onVisit={setVisit}
+            />
+            <MyResults items={results} visit={visit} />
+          </>
+        )}
       </div>
     </Shell>
   );

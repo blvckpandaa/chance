@@ -46,8 +46,7 @@ class ModelUnavailable(Exception):
 def analyze_mammogram(self, mammogram_id: int) -> str:
     mammo = Mammogram.objects.get(pk=mammogram_id)
     ai, _ = AIResult.objects.get_or_create(mammogram=mammo)
-    mammo.status = Mammogram.Status.ANALYZING
-    mammo.save(update_fields=["status"])
+    _set_status(mammo, Mammogram.Status.ANALYZING)
     try:
         data = anonymize_for_ai(read_decrypted(mammo.file), mammo.file_format)
         result = call_ml(data)
@@ -86,6 +85,6 @@ def analyze_mammogram(self, mammogram_id: int) -> str:
 
 def _set_status(mammo: Mammogram, status: str) -> None:
     # A doctor may have written the report while the AI was running: keep "reported".
-    Mammogram.objects.filter(pk=mammo.pk).exclude(status=Mammogram.Status.REPORTED).update(
-        status=status
-    )
+    Mammogram.objects.filter(pk=mammo.pk, report__isnull=True).exclude(
+        status=Mammogram.Status.REPORTED
+    ).update(status=status)

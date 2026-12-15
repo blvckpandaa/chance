@@ -105,13 +105,21 @@ def test_stats(admin_user, clinic, superadmin):
                                         study_date=today, laterality="L", file_format="png",
                                         file="x", preview="x")  # fmt: skip
 
-    # p1 referred and later completed a visit; p4 referred and dropped out.
+    # The clinician closes p1 explicitly. A visit alone cannot close a referral.
     r1 = DoctorReport.objects.create(mammogram=mammo(p1), doctor=doctor, birads=4, text="t",
                                      agrees_with_ai=True)  # fmt: skip
     DoctorReport.objects.create(mammogram=mammo(p4), doctor=doctor, birads=0, text="t",
                                 agrees_with_ai=False)  # fmt: skip
     Appointment.objects.create(clinic=clinic, doctor=doctor, patient=p1, status="completed",
                                starts_at=r1.created_at + timedelta(days=3))  # fmt: skip
+
+    assert client(admin_user).get("/api/clinic/stats/").json()["followup_completed"] == 0
+    assert (
+        client(doctor)
+        .patch(f"/api/doctor/patients/{p1.id}/journey/", {"stage": "screening"}, format="json")
+        .status_code
+        == 200
+    )
 
     s = client(admin_user).get("/api/clinic/stats/").json()
     assert s["examinations"] == 2

@@ -27,7 +27,10 @@ def _eskiz_token(force: bool = False) -> str:
     )
     if resp.status_code != 200:
         raise SmsError(f"Eskiz login failed: {resp.status_code}")
-    token = resp.json()["data"]["token"]
+    try:
+        token = resp.json()["data"]["token"]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise SmsError("Invalid response from the SMS provider") from exc
     cache.set(TOKEN_CACHE_KEY, token, 60 * 60 * 24 * 25)  # token lives 30 days
     return token
 

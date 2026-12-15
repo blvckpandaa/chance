@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { Route, Routes } from "react-router-dom";
 import { mockFetch, renderAt } from "../../test/utils";
+import DoctorHome from "./DoctorHome";
 import MammogramDetail from "./MammogramDetail";
 
 const mammo = {
@@ -35,6 +36,7 @@ test("doctor sees AI hint with disclaimer and must answer agree/disagree", async
   const fetchMock = mockFetch((url, init) => {
     if (url.endsWith("/me/")) return { body: { id: 1, role: "doctor", profile: null } };
     if (url.endsWith("/report/") && init?.method === "POST") return { status: 201, body: {} };
+    if (url.endsWith("/doctor/mammograms/?status=waiting")) return { body: { results: [{ ...mammo, id: 48 }] } };
     if (url.endsWith("/doctor/mammograms/7/")) return { body: mammo };
     return { body: {} };
   });
@@ -56,6 +58,7 @@ test("doctor sees AI hint with disclaimer and must answer agree/disagree", async
     target: { value: "Кальцинаты доброкачественного вида" },
   });
   fireEvent.click(save);
+  expect(await screen.findByText("Следующий снимок")).toHaveAttribute("href", "/doctor/mammograms/48");
   await waitFor(() => {
     const call = fetchMock.mock.calls.find(([u, i]) => String(u).endsWith("/report/") && i?.method === "POST");
     expect(call).toBeDefined();
@@ -65,4 +68,34 @@ test("doctor sees AI hint with disclaimer and must answer agree/disagree", async
       text: "Кальцинаты доброкачественного вида",
     });
   });
+});
+
+
+test("doctor queue uses the server count and loads the next filtered page", async () => {
+  mockFetch((url) => {
+    if (url.endsWith("/followups/")) return { body: [] };
+    const params = new URL(url, "http://app").searchParams;
+    if (params.get("status") !== "waiting") return { body: { results: [] } };
+    const second = params.get("page") === "2";
+    const row = second ? { ...mammo, id: 8, patient: { ...mammo.patient, full_name: "Нигора" } } : mammo;
+    return { body: { count: 51, results: [row], previous: second, next: !second } };
+  });
+  renderAt(<DoctorHome />);
+  expect(await screen.findByText("Ждут заключения: 51")).toBeVisible();
+  expect(screen.getByText("Малика А.")).toBeVisible();
+  fireEvent.click(screen.getByText("Вперёд"));
+  expect(await screen.findByText("Нигора")).toBeVisible();
+  expect(screen.getByText("Вперёд")).toBeDisabled();
+});
+
+test("a failed queue request offers retry and never reports an empty queue", async () => {
+  let failed = true;
+  mockFetch((url) => url.includes("/mammograms/") ?
+    { status: failed ? 503 : 200, body: { results: [mammo], count: 1 } } : { body: [] });
+  renderAt(<DoctorHome />);
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(screen.queryByText(/Все снимки описаны/)).not.toBeInTheDocument();
+  failed = false;
+  fireEvent.click(screen.getByText("Повторить"));
+  expect(await screen.findByText("Малика А.")).toBeVisible();
 });

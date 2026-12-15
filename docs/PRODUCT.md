@@ -15,7 +15,7 @@ web
 
 ## Product Purpose
 
-Help women get screened on time and get the right follow-up. A patient answers 8 questions (Gail model / NCI BCRAT), gets her 5-year and lifetime risk with a plain-language explanation and a mammography interval, receives reminders by Telegram or SMS, books an appointment, and sees her doctor's conclusion. A doctor gets an AI hint on the image. Success: patients finish the questionnaire, come for mammography on schedule, and those referred complete follow-up.
+Help women get screened on time and get the right follow-up. A patient normally answers six or seven questions (Gail model / NCI BCRAT) with age taken from her profile, gets her 5-year and lifetime risk with a plain-language explanation and a mammography interval, receives reminders by Telegram or SMS, books an appointment, and sees her doctor's conclusion. A doctor gets an AI hint on the image. Success: patients finish the questionnaire, come for mammography on schedule, and those referred complete follow-up.
 
 ## Positioning
 
@@ -24,7 +24,10 @@ Risk assessment, reminders, booking, doctor's report and AI hint in one place, i
 ## Operating Context
 
 - Patient journey stages: screening → follow-up → diagnosis → treatment.
-- Doctors read BI-RADS 0–6; follow-up list = latest report BI-RADS 0, 3, 4, 5.
+- Group projections by patient, clinic and study date. BI-RADS 0, 3, 4 or 5 on any projection opens a follow-up.
+- A doctor's stage decision or a later study in the same clinic with all projections reported and no repeat referral closes the follow-up. A booking or attendance alone leaves it open.
+- Link a follow-up booking to the specific referral. Only an upcoming linked booking pauses its reminders. An ordinary booking keeps its own purpose.
+- Attaching an existing patient cannot change her assigned clinic.
 - Login by phone number and SMS code; roles: patient, doctor, clinic admin, superadmin.
 - Reminders go by Telegram if linked, otherwise SMS.
 

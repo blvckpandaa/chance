@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import StateMark from "../../components/StateMark";
 import { api, errorText } from "../../lib/api";
-import type { Appointment } from "../../lib/appointments";
+import type { MyMammogram } from "./MyResults";
+import { activeAppointment, type Appointment } from "../../lib/appointments";
 import { useAuth } from "../../lib/auth";
 import { dayKey, fmtDate, fmtDayHeading, fmtMonth, fmtTime, fmtWeekday, toDate } from "../../lib/format";
 
@@ -65,11 +66,20 @@ export function VisitSummary({ a, withDate = false, noDay = false }: { a: Appoin
   );
 }
 
-export default function AppointmentsCard() {
+export default function AppointmentsCard({
+  referrals = [], selectedId, onVisit,
+}: {
+  referrals?: MyMammogram[];
+  selectedId?: number;
+  onVisit?: (visit?: Appointment) => void;
+}) {
   const { t } = useTranslation();
   const [mine, setMine] = useState<Appointment[]>([]);
   const [clinics, setClinics] = useState<Clinic[]>([]);
-  const [clinic, setClinic] = useState<string>("");
+  const selected = referrals.find((m) => m.id === selectedId);
+  const [clinic, setClinic] = useState(selected ? String(selected.clinic) : "");
+  const [purpose, setPurpose] = useState(selected?.id);
+  const referral = referrals.find((m) => String(m.clinic) === clinic);
   const [slots, setSlots] = useState<Appointment[]>([]);
   const [day, setDay] = useState("");
   const [picked, setPicked] = useState<Appointment | null>(null);
@@ -96,14 +106,18 @@ export default function AppointmentsCard() {
   }, [loadMine]);
   useEffect(() => {
     setPicked(null);
-    if (!clinic) return setSlots([]);
+    setSlots([]);
+    if (!clinic) return;
+    let live = true;
     api<Appointment[]>(`/slots/?clinic=${clinic}`).then(
       (list) => {
+        if (!live) return;
         setSlots(list);
         setDay(list.length ? dayKey(list[0].starts_at) : "");
       },
-      () => setSlots([]),
+      () => { if (live) setSlots([]); },
     );
+    return () => { live = false; };
   }, [clinic]);
 
   const days = useMemo(() => {
@@ -116,16 +130,16 @@ export default function AppointmentsCard() {
   }, [slots]);
   const times = days.find(([k]) => k === day)?.[1] ?? [];
 
-  const active = mine.find(
-    (a) => ["booked", "confirmed"].includes(a.status) && new Date(a.starts_at) > new Date(),
-  );
+  const active = activeAppointment(mine);
+  useEffect(() => { onVisit?.(active); }, [active, onVisit]);
 
   const book = async () => {
     if (!picked) return;
     setError("");
     setBusy(true);
     try {
-      await api("/me/appointments/", { method: "POST", body: { slot: picked.id } });
+      const followup = referral?.id === purpose ? purpose : undefined;
+      await api("/me/appointments/", { method: "POST", body: { slot: picked.id, followup } });
       await loadMine();
       setSlots((s) => s.filter((x) => x.id !== picked.id));
       setPicked(null);
@@ -176,6 +190,13 @@ export default function AppointmentsCard() {
           ))}
         </select>
       </div>
+      {referral && (
+        <label className="check">
+          <input type="checkbox" checked={purpose === referral.id}
+            onChange={(e) => setPurpose(e.target.checked ? referral.id : undefined)} />
+          <span>{t("results.bookFollowup", { date: fmtDate(referral.study_date) })}</span>
+        </label>
+      )}
       {clinic && slots.length === 0 && <p className="empty">{t("appointments.noSlots")}</p>}
       {days.length > 0 && (
         <>

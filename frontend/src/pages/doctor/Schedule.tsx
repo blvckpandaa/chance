@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../lib/api";
 import { PageHead } from "../../components/StaffShell";
-import { dayKey, fmtDayHeading, fmtTime } from "../../lib/format";
+import { clinicDate, dayKey, fmtDayHeading, fmtTime } from "../../lib/format";
 import StateMark from "../../components/StateMark";
 import type { Appointment } from "../../lib/appointments";
 
@@ -16,7 +16,7 @@ const BUSY = ["booked", "confirmed", "completed", "no_show"];
 export default function Schedule() {
   const { t } = useTranslation();
   const [items, setItems] = useState<Appointment[] | null>(null);
-  const [date, setDate] = useState(new Date(Date.now() + 86400000).toISOString().slice(0, 10));
+  const [date, setDate] = useState(clinicDate(1));
   const [start, setStart] = useState("09:00");
   const [end, setEnd] = useState("13:00");
   const [duration, setDuration] = useState(20);

@@ -38,7 +38,7 @@ backend/
 frontend/src/
   main.tsx, App.tsx   вход и маршруты по ролям
   lib/                API, вход, i18n, форматирование дат и чисел, общие типы
-  components/         общие части: логотип, иконки, круг риска, оболочка персонала
+  components/         логотип, иконки и оболочка персонала
   pages/Login.tsx     вход
   pages/patient/      кабинет пациентки
   pages/doctor/       кабинет врача
@@ -50,7 +50,8 @@ frontend/src/
 
 ## Запуск одной командой
 
-Нужен Docker Desktop.
+Для локального запуска Docker Compose автоматически подключает `docker-compose.override.yml`.
+В этом файле настроены порты разработки и отдельный профиль резервного копирования.
 
 ```
 cp .env.example .env      # необязательно: без .env работают значения для разработки
@@ -64,7 +65,10 @@ docker compose up --build
 В dev-режиме SMS не отправляются: код пишется в лог бэкенда, а при `DJANGO_DEBUG=1`
 подходит фиксированный `DEV_OTP_CODE` (по умолчанию `111111`).
 
-Staging: `docker compose -f docker-compose.yml -f docker-compose.staging.yml --env-file .env.staging up -d --build`.
+Для staging используйте `docker compose -f docker-compose.yml -f docker-compose.staging.yml --env-file .env.staging up -d --build`.
+В этой конфигурации наружу выведен только веб-интерфейс на `127.0.0.1:8080`. Внешний прокси на том же хосте должен перезаписывать `X-Forwarded-Proto` фактической схемой подключения и передавать исходный Host. Задайте домен в `DJANGO_ALLOWED_HOSTS` и адрес сайта в `SITE_URL`.
+
+Кабинет суперадминистратора доступен по пути `/admin`, служебная панель Django по `/django-admin/`. При обновлении без Docker выполните `python manage.py migrate` в каталоге `backend` до запуска новой версии API.
 
 ## Разработка без Docker
 
@@ -129,7 +133,7 @@ cd ..\frontend && set VITE_DEMO=1& npm run dev      # http://localhost:5173
   overlay, UID заменяются; у PNG/JPG вырезаются метаданные. Текст, вшитый в пиксели, не
   удаляется: ML-сервис снимки не хранит.
 - **Бэкапы.** Сервис `backup` (на staging включён) раз в сутки делает дамп БД и медиа,
-  шифрует их AES-256 (`BACKUP_PASSPHRASE`), проверяет, что архив расшифровывается, и хранит
+  шифрует их AES-256 (`BACKUP_PASSPHRASE`), полностью проверяет оба архива перед публикацией и хранит
   `BACKUP_KEEP_DAYS` дней. Восстановление описано в `deploy/restore.sh`. Копируйте
   `backups/` на отдельный сервер, тоже в Узбекистане.
 - **Sentry** включается через `SENTRY_DSN`. Телефоны, тела запросов, cookies и данные

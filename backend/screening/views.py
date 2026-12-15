@@ -15,6 +15,7 @@ from care import journey
 from care.schedule import refresh_mammogram_reminder
 from core.permissions import IsDoctor, IsPatient, Role
 
+from .followups import current_studies
 from .imaging import ImageError, detect_format, encrypted_file, preview_png, read_decrypted
 from .models import AIResult, DoctorReport, Mammogram
 from .serializers import (
@@ -71,7 +72,9 @@ class DoctorPatientsView(APIView):
         user, _ = User.objects.get_or_create(phone=d["phone"], defaults={"role": Role.PATIENT})
         if user.role != Role.PATIENT:
             raise ValidationError({"phone": "Этот номер принадлежит сотруднику"})
-        profile, _ = PatientProfile.objects.get_or_create(user=user)
+        profile, _ = PatientProfile.objects.select_for_update().get_or_create(user=user)
+        if profile.clinic_id and profile.clinic_id != clinic.pk:
+            raise ValidationError({"phone": "Нельзя изменить клинику пациентки при добавлении"})
         profile.clinic = clinic
         for field in ("first_name", "last_name", "birth_date"):
             if d.get(field) and not getattr(profile, field):
@@ -94,9 +97,14 @@ class DoctorMammogramViewSet(
         params = self.request.query_params
         if params.get("patient"):
             qs = qs.filter(patient_id=params["patient"])
-        if params.get("status"):
+        if params.get("status") == "waiting":
+            qs = qs.filter(
+                status__in=(Mammogram.Status.ANALYZED, Mammogram.Status.AI_UNAVAILABLE),
+                report__isnull=True,
+            )
+        elif params.get("status"):
             qs = qs.filter(status=params["status"])
-        return qs
+        return qs.order_by("-created_at", "-pk")
 
     def create(self, request):
         clinic = doctor_clinic(request.user)
@@ -170,14 +178,15 @@ class DoctorMammogramViewSet(
         return Response(status=202)
 
     @action(detail=True, methods=["post", "put"])
+    @transaction.atomic
     def report(self, request, pk=None):
         mammo = self.get_object()
+        PatientProfile.objects.select_for_update().get(user_id=mammo.patient_id)
         existing = DoctorReport.objects.filter(mammogram=mammo).first()
         ser = DoctorReportSerializer(existing, data=request.data, context={"mammogram": mammo})
         ser.is_valid(raise_exception=True)
-        with transaction.atomic():
-            ser.save(mammogram=mammo, doctor=request.user)
-            Mammogram.objects.filter(pk=mammo.pk).update(status=Mammogram.Status.REPORTED)
+        ser.save(mammogram=mammo, doctor=request.user)
+        Mammogram.objects.filter(pk=mammo.pk).update(status=Mammogram.Status.REPORTED)
         audit(request, "report.save", obj=ser.instance, patient=mammo.patient)
         on_report_saved(ser.instance)
         return Response(ser.data, status=200 if existing else 201)
@@ -194,24 +203,20 @@ class FollowupListView(APIView):
 
     def get(self, request):
         clinic = doctor_clinic(request.user)
-        reports = (
-            DoctorReport.objects.filter(mammogram__clinic=clinic)
-            .select_related("mammogram__patient__patient_profile")
-            .order_by("mammogram__patient_id", "-mammogram__study_date", "-created_at")
+        active = [s for s in current_studies(clinic_id=clinic.pk).values() if s.open]
+        profiles = PatientProfile.objects.select_related("user").filter(
+            user_id__in=[s.patient_id for s in active]
         )
-        latest = {}
-        for r in reports:
-            latest.setdefault(r.mammogram.patient_id, r)
+        profiles = {p.user_id: p for p in profiles}
         rows = [
             {
-                "patient": PatientBriefSerializer(r.mammogram.patient.patient_profile).data,
-                "mammogram_id": r.mammogram_id,
-                "study_date": r.mammogram.study_date,
-                "birads": r.birads,
-                "report_date": r.created_at,
+                "patient": PatientBriefSerializer(profiles[s.patient_id]).data,
+                "mammogram_id": s.mammogram_id,
+                "study_date": s.day,
+                "birads": s.birads,
+                "report_date": s.reported_at,
             }
-            for r in latest.values()
-            if r.needs_followup
+            for s in active
         ]
         rows.sort(key=lambda x: (-x["birads"], x["report_date"]))
         return Response(rows)
@@ -224,7 +229,12 @@ class PatientMammogramsView(APIView):
         qs = Mammogram.objects.filter(patient=request.user, report__isnull=False).select_related(
             "report__doctor__doctor_profile"
         )
-        return Response(PatientMammogramSerializer(qs, many=True).data)
+        current = current_studies(patient_id=request.user.pk)
+        open_ids = {s.mammogram_id for s in current.values() if s.open}
+        qs = qs.order_by("-study_date", "-report__created_at", "-pk")
+        return Response(
+            PatientMammogramSerializer(qs, many=True, context={"open_ids": open_ids}).data
+        )
 
 
 class PatientMammogramImageView(APIView):

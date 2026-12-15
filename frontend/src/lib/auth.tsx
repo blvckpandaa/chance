@@ -1,7 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { Fragment, createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { api, tokens, type Role, type User } from "./api";
-import { setLang } from "./i18n";
+import { setLang, type Lang } from "./i18n";
+import { clearQuizDrafts } from "./quizDraft";
 
 interface AuthState {
   user: User | null;
@@ -9,6 +10,7 @@ interface AuthState {
   setSession: (access: string, refresh: string, user: User) => void;
   reload: () => Promise<void>;
   logout: () => void;
+  changeLanguage: (lang: Lang) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -23,11 +25,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
+    const version = tokens.version;
     try {
-      setUser(await api<User>("/me/"));
+      const current = await api<User>("/me/");
+      if (version !== tokens.version) return;
+      clearQuizDrafts(current.id);
+      setUser(current);
+      if (current.language) setLang(current.language);
     } catch {
-      tokens.clear();
-      setUser(null);
+      if (version === tokens.version) {
+        tokens.clear();
+        setUser(null);
+      }
     } finally {
       setLoading(false);
     }
@@ -38,9 +47,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [reload]);
 
   const setSession = (access: string, refresh: string, u: User) => {
-    tokens.set(access, refresh);
+    tokens.start(access, refresh);
     setUser(u);
-    if (!localStorage.getItem("lang")) setLang(u.language);
+    setLang(u.language);
+  };
+
+  const changeLanguage = async (language: Lang) => {
+    if (user) {
+      await api("/me/", { method: "PATCH", body: { language } });
+      setUser((current) => current?.id === user.id ? { ...current, language } : current);
+    }
+    setLang(language);
   };
 
   const logout = () => {
@@ -49,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, setSession, reload, logout }}>
+    <AuthContext.Provider value={{ user, loading, setSession, reload, logout, changeLanguage }}>
       {children}
     </AuthContext.Provider>
   );
@@ -66,5 +83,5 @@ export function RequireRole({ roles, children }: { roles: Role[]; children: Reac
   if (loading) return null;
   if (!user) return <Navigate to="/login" replace />;
   if (!roles.includes(user.role)) return <Navigate to="/" replace />;
-  return <>{children}</>;
+  return <Fragment key={user.id}>{children}</Fragment>;
 }

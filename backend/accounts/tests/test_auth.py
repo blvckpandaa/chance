@@ -143,3 +143,18 @@ def test_role_cannot_be_changed_by_user():
 
 def test_anonymous_gets_401():
     assert APIClient().get("/api/me/").status_code == 401
+
+
+def test_existing_account_language_changes_only_after_verification():
+    c = APIClient()
+    login(c)
+    c.credentials()
+    code = request_code(c, PHONE)
+    payload = {"phone": PHONE, "language": "uz", "code": code}
+    assert (
+        c.post("/api/auth/otp/verify/", dict(payload, code="bad"), format="json").status_code == 400
+    )
+    assert User.objects.get(phone=PHONE).language == "ru"
+    response = c.post("/api/auth/otp/verify/", payload, format="json")
+    assert response.json()["user"]["language"] == "uz"
+    assert User.objects.get(phone=PHONE).language == "uz"

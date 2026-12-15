@@ -1,7 +1,7 @@
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import CONSENT_VERSION, PatientProfile, User, phone_validator
+from .models import CONSENT_VERSION, Language, PatientProfile, User, phone_validator
 
 
 def normalize_phone(raw: str) -> str:
@@ -20,10 +20,10 @@ class PhoneField(serializers.CharField):
 
 class OTPRequestSerializer(serializers.Serializer):
     phone = PhoneField()
+    language = serializers.ChoiceField(choices=Language.choices, required=False)
 
 
-class OTPVerifySerializer(serializers.Serializer):
-    phone = PhoneField()
+class OTPVerifySerializer(OTPRequestSerializer):
     code = serializers.RegexField(r"^\d{6}$")
 
 

@@ -1,4 +1,4 @@
-# Запуск всего проекта одной командой:  docker compose up --build
+# docker compose up --build adds the local ports and backup profile from docker-compose.override.yml
 # Сайт: http://localhost:8080   API: http://localhost:8000/api/health/   ML: http://localhost:8001/health
 
 x-backend-env: &backend-env
@@ -46,7 +46,6 @@ services:
     build: ./backend
     environment: *backend-env
     volumes: [media:/data/media]
-    ports: ["8000:8000"]
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -78,18 +77,15 @@ services:
       - media:/data/media  # read-write only so that restore.sh can write back
     depends_on:
       db: {condition: service_healthy}
-    profiles: ["backup"]  # dev: off; staging enables it
 
   ml:
     build: ./ml
     environment:
       ML_MODEL_PATH: /app/checkpoints/model.pt
     volumes: ["./ml/checkpoints:/app/checkpoints:ro"]
-    ports: ["8001:8001"]
 
   frontend:
     build: ./frontend
-    ports: ["8080:8080"]
     depends_on: [backend]
 
 volumes:

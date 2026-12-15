@@ -45,7 +45,7 @@ export default function Login() {
     try {
       const data = await api<VerifyResponse>("/auth/otp/verify/", {
         method: "POST",
-        body: { phone, code, language: i18n.language },
+        body: { phone, code, language: localStorage.getItem("lang") ?? undefined },
       });
       setSession(data.access, data.refresh, data.user);
       navigate(homeFor(data.user.role), { replace: true });

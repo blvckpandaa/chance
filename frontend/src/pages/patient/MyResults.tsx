@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { api } from "../../lib/api";
 import AuthImage from "../../components/AuthImage";
 import { fmtDate, fmtDateTime } from "../../lib/format";
-import { activeAppointment, type Appointment } from "../../lib/appointments";
+import type { Appointment } from "../../lib/appointments";
 import { biradsTone } from "../../lib/birads";
 
 export interface MyMammogram {
   id: number;
+  clinic: number;
+  followup_open: boolean;
   study_date: string;
   laterality: "L" | "R";
   view: string;
@@ -30,8 +31,8 @@ export function ResultItem({ m, visit }: { m: MyMammogram; visit?: Appointment |
       </div>
       <div>
         <p>{t(`results.birads.${m.report.birads}`)}</p>
-        {m.report.needs_followup &&
-          (visit ? (
+        {m.followup_open &&
+          (visit?.followup === m.id && visit.clinic === m.clinic ? (
             <p className="note calm" style={{ marginTop: "0.5rem" }}>
               {t("results.followupBooked", { date: fmtDateTime(visit.starts_at) })}
             </p>
@@ -64,23 +65,9 @@ export function ResultItem({ m, visit }: { m: MyMammogram; visit?: Appointment |
   );
 }
 
-export default function MyResults() {
+export default function MyResults({ items, visit }: { items: MyMammogram[] | null; visit?: Appointment }) {
   const { t } = useTranslation();
-  const [items, setItems] = useState<MyMammogram[] | null>(null);
-  const [visit, setVisit] = useState<Appointment | null>(null);
-
-  useEffect(() => {
-    api<MyMammogram[]>("/me/mammograms/").then(
-      (d) => setItems([...d].sort((x, y) => y.study_date.localeCompare(x.study_date))),
-      () => setItems([]),
-    );
-    api<Appointment[]>("/me/appointments/").then(
-      (list) => setVisit((Array.isArray(list) && activeAppointment(list)) || null),
-      () => setVisit(null),
-    );
-  }, []);
-
-  if (!items) return null;
+  if (!items) return <p className="error" role="alert">{t("common.error")}</p>;
   return (
     <section className="stall">
       <h2>{t("results.title")}</h2>

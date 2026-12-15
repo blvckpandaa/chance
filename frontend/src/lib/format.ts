@@ -19,6 +19,12 @@ export function toDate(d: string | Date): Date {
   return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(d);
 }
 
+// These defaults must use the same calendar day as Django, even outside Uzbekistan.
+const tashkent = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Tashkent", year: "numeric", month: "2-digit", day: "2-digit",
+});
+export const clinicDate = (daysFromToday = 0) => tashkent.format(Date.now() + daysFromToday * 86400000);
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export const fmtDate = (d: string | Date) => {
@@ -76,17 +82,18 @@ export const fmtPct = (n: number | null | undefined) =>
     ? "—"
     : `${new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(n)}%`;
 
-/**
- * How her risk compares with the average for her age, as words rather than two decimals:
- * "about the same", or "N times higher/lower" (rounded to a half).
- */
-export function riskRatio(value: number | null, average: number | null): { key: "same" | "higher" | "lower"; x: string } | null {
-  if (value === null || average === null || average <= 0) return null;
-  const r = value / average;
-  if (r >= 0.8 && r < 1.25) return { key: "same", x: "" };
-  const x = r >= 1 ? r : 1 / r;
-  const rounded = x < 10 ? Math.round(x * 2) / 2 : Math.round(x);
-  return { key: r >= 1 ? "higher" : "lower", x: new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(rounded) };
+/** Compare the same one-decimal percentages the patient can see. */
+export function riskRatio(value: number | null, average: number | null): { key: "same" | "higher" | "lower" | "below" | "above"; x: string } | null {
+  if (value === null || average === null) return null;
+  const own = Math.round(value * 10);
+  const reference = Math.round(average * 10);
+  if (own === reference) return { key: "same", x: "" };
+  const lower = own < reference;
+  const smaller = Math.min(own, reference);
+  const ratio = smaller && Math.round(10 * Math.max(own, reference) / smaller) / 10;
+  // Very small differences and zero denominators need words, not "1 times" or infinity.
+  if (ratio <= 1) return { key: lower ? "below" : "above", x: "" };
+  return { key: lower ? "lower" : "higher", x: new Intl.NumberFormat(locale()).format(ratio) };
 }
 
 /** A display date without the trailing year abbreviation ("11 декабря 2027", "11-dekabr 2027"). */

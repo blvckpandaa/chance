@@ -152,10 +152,13 @@ class Command(BaseCommand):
             made += 1
             for minutes in range(0, 180, 30):
                 start = datetime.combine(day, time(9), tz) + timedelta(minutes=minutes)
-                Appointment.objects.get_or_create(clinic=clinic, doctor=doctor, starts_at=start)
+                Appointment.objects.get_or_create(
+                    clinic=clinic, doctor=doctor, starts_at=start, defaults={"duration_minutes": 30}
+                )
         first_free = Appointment.objects.filter(doctor=doctor, status="free").order_by("starts_at")
         slot = first_free.first()
         slot.patient = User.objects.get(phone="+998900000011")
+        slot.followup = slot.patient.mammograms.filter(report__needs_followup=True).first()
         slot.status, slot.booked_at, slot.reason = "booked", timezone.now(), "Биопсия"
         slot.save()
         self.stdout.write(f"Демо-контент: {len(PATIENTS)} пациенток, снимки синтетические.")

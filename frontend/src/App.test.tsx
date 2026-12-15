@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import App from "./App";
+import { setLang } from "./lib/i18n";
 import { mockFetch, renderAt } from "./test/utils";
 
 const patient = {
@@ -73,4 +74,36 @@ test("doctor cannot open the patient cabinet", async () => {
   await waitFor(() =>
     expect(screen.getByRole("link", { name: "Открыть кабинет" })).toHaveAttribute("href", "/doctor"),
   );
+});
+
+
+test("questionnaire drafts do not cross patient sessions and logout removes the answers", async () => {
+  sessionStorage.clear();
+  sessionStorage.setItem("chance.quiz.index", "3");
+  sessionStorage.setItem("chance.quiz.2.index", "2");
+  sessionStorage.setItem("other", "keep");
+  localStorage.setItem("access", "a");
+  mockFetch(() => ({ body: patient }));
+  renderAt(<App />, "/patient/risk/new");
+  expect(await screen.findByText("Вопрос 1 из 6")).toBeVisible();
+  fireEvent.click(screen.getByLabelText("Нет"));
+  fireEvent.click(screen.getByText("Далее"));
+  expect(sessionStorage.getItem("chance.quiz.1.index")).toBe("1");
+  fireEvent.click(screen.getByRole("button", { name: "Выйти" }));
+  expect(Object.keys(sessionStorage)).toEqual(["other"]);
+  sessionStorage.clear();
+});
+
+test("switching the cabinet language persists it for reminders and updates html", async () => {
+  localStorage.setItem("access", "a");
+  const calls = mockFetch(() => ({ body: patient }));
+  const view = renderAt(<App />);
+  await screen.findByText("Открыть кабинет");
+  fireEvent.click(screen.getByText("UZ"));
+  await waitFor(() => expect(document.documentElement.lang).toBe("uz"));
+  expect(calls.mock.calls.some(([url, init]) => url === "/api/me/" && init?.method === "PATCH" &&
+    init.body === JSON.stringify({language: "uz"}))).toBe(true);
+  expect(localStorage.getItem("lang")).toBe("uz");
+  view.unmount();
+  setLang("ru");
 });

@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { Mammogram } from "./types";
 
-export const WAITING = ["analyzed", "ai_unavailable"];
 const STATUS_MARK: Record<string, string> = {
   uploaded: "idle",
   analyzing: "idle",
@@ -19,4 +18,3 @@ export function StatusBadge({ m }: { m: Mammogram }) {
     </span>
   );
 }
-

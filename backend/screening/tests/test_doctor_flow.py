@@ -201,3 +201,72 @@ def test_call_ml_polls_queue(settings):
     ):
         assert call_ml(b"img", sleep=lambda s: None) == ML_RESULT
     assert get.call_count == 2
+
+
+def test_waiting_filter_runs_before_pagination(doctor, clinic, patient_user):
+    from screening.models import DoctorReport
+
+    attach(doctor)
+    uploader = User.objects.get(clinic=clinic)
+
+    def image(status):
+        return Mammogram.objects.create(
+            patient=patient_user,
+            clinic=clinic,
+            uploaded_by=uploader,
+            laterality="L",
+            study_date=date(2026, 11, 20),
+            file_format="png",
+            file="x",
+            preview="x",
+            status=status,
+        )
+
+    pending = [image("ai_unavailable") for _ in range(3)]
+    for _ in range(50):
+        image("reported")
+    # Old workers could overwrite a reported status. Never add that record to the queue.
+    old = image("analyzed")
+    DoctorReport.objects.create(mammogram=old, doctor=uploader, birads=1, text="x")
+    url = "/api/doctor/mammograms/"
+    assert doctor.get(url).json()["count"] == 54
+    assert len(doctor.get(url + "?page=2").json()["results"]) == 4
+    waiting = doctor.get(url + "?status=waiting").json()
+    assert waiting["count"] == 3
+    assert [m["id"] for m in waiting["results"]] == [m.id for m in reversed(pending)]
+
+
+@pytest.mark.parametrize("unavailable", [True, False])
+def test_reanalysis_preserves_doctor_report(doctor, patient_user, unavailable):
+    from screening.tasks import analyze_mammogram
+
+    attach(doctor)
+    mid = upload(doctor).json()["id"]
+    assert (
+        doctor.post(
+            f"/api/doctor/mammograms/{mid}/report/", {"birads": 4, "text": "x"}, format="json"
+        ).status_code
+        == 201
+    )
+
+    def ml(_):
+        assert Mammogram.objects.get(pk=mid).status == "reported"
+        if unavailable:
+            raise ModelUnavailable()
+        return ML_RESULT
+
+    with mock.patch("screening.tasks.call_ml", side_effect=ml):
+        assert analyze_mammogram(mid) == ("unavailable" if unavailable else "done")
+    assert Mammogram.objects.get(pk=mid).status == "reported"
+    assert doctor.get("/api/doctor/mammograms/?status=waiting").json()["count"] == 0
+
+
+def test_attach_does_not_transfer_a_patient(doctor, patient_user):
+    other = Clinic.objects.create(name="Other")
+    profile = patient_user.patient_profile
+    profile.clinic = other
+    profile.save()
+    response = doctor.post("/api/doctor/patients/", {"phone": patient_user.phone}, format="json")
+    assert response.status_code == 400
+    profile.refresh_from_db()
+    assert profile.clinic == other

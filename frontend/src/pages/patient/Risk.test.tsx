@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { Route, Routes } from "react-router-dom";
 import { mockFetch, renderAt } from "../../test/utils";
+import { setLang } from "../../lib/i18n";
 import { Questionnaire, ResultView, type Assessment } from "./Risk";
 
 const base: Assessment = {
@@ -30,7 +31,7 @@ test("shows numbers, level, plain-language explanation and recommendation", () =
   expect(screen.getByText("1,2%")).toBeInTheDocument();
   expect(screen.getByText("16,5%")).toBeInTheDocument();
   expect(screen.getByText("В среднем").nextElementSibling).toHaveTextContent("0,9%");
-  expect(screen.getByText("В 1,5 раза выше среднего для вашего возраста")).toBeInTheDocument();
+  expect(screen.getByText("В 1,3 раза выше среднего для вашего возраста")).toBeInTheDocument();
   expect(screen.getByText(/примерно 12 женщин из 1000/)).toBeInTheDocument();
   expect(screen.getByText("Маммография каждый год.")).toBeInTheDocument();
 });
@@ -124,4 +125,17 @@ test("known cancer history ends the questionnaire early", () => {
   fireEvent.click(screen.getByLabelText("Да"));
   expect(screen.getByText("Вопрос 1 из 1")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Рассчитать риск" })).toBeEnabled();
+});
+
+
+test.each(["ru","uz"] as const)("low level never claims the percentage is lower in %s", (lang) => {
+  setLang(lang);
+  try {
+    const view = renderAt(<ResultView a={{ ...base, level: "low", avg_five_year_risk: 1 }} />);
+    expect(screen.queryByText(/не выше среднего|yuqori emas/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/1,2 раза выше|1[.,]2 baravar yuqori/)).toBeVisible();
+    view.unmount();
+  } finally {
+    setLang("ru");
+  }
 });

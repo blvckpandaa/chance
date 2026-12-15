@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../lib/api";
+import { clinicDate } from "../../lib/format";
 import { useAuth } from "../../lib/auth";
 import StaffShell, { PageHead } from "../../components/StaffShell";
 
@@ -37,13 +38,12 @@ interface ClinicRow {
 }
 
 const pct = (v: number | null) => (v === null ? "—" : `${v}%`);
-const isoDaysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
 const LEVELS = ["low", "medium", "high", "refer"] as const;
 
 export function StatsPanel({ clinicId }: { clinicId?: number }) {
   const { t } = useTranslation();
-  const [from, setFrom] = useState(isoDaysAgo(90));
-  const [to, setTo] = useState(isoDaysAgo(0));
+  const [from, setFrom] = useState(clinicDate(-90));
+  const [to, setTo] = useState(clinicDate());
   const [s, setS] = useState<Stats | null>(null);
 
   useEffect(() => {

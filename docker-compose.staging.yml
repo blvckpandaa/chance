@@ -7,7 +7,6 @@ services:
       DJANGO_ENV: staging
       DJANGO_DEBUG: "0"
       DEV_OTP_CODE: ""
-    ports: !reset []
     restart: unless-stopped
   worker:
     environment:
@@ -20,12 +19,11 @@ services:
       DJANGO_DEBUG: "0"
     restart: unless-stopped
   ml:
-    ports: !reset []
     restart: unless-stopped
   frontend:
+    ports: ["127.0.0.1:8080:8080"]
     restart: unless-stopped
   backup:
-    profiles: !reset []
     restart: unless-stopped
   db:
     restart: unless-stopped

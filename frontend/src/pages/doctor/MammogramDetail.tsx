@@ -5,7 +5,7 @@ import { api, errorText } from "../../lib/api";
 import AuthImage from "../../components/AuthImage";
 import Icon from "../../components/Icon";
 import { fmtNumeric } from "../../lib/format";
-import { StatusBadge, WAITING } from "./StatusBadge";
+import { StatusBadge } from "./StatusBadge";
 import type { Mammogram, Report } from "./types";
 
 const BIRADS = [0, 1, 2, 3, 4, 5, 6];
@@ -15,8 +15,8 @@ function useNextWaiting(currentId: number, saved: boolean) {
   const [next, setNext] = useState<number | null>(null);
   useEffect(() => {
     if (!saved) return;
-    api<{ results: Mammogram[] }>("/doctor/mammograms/").then(
-      (d) => setNext((d.results ?? []).find((x) => x.id !== currentId && WAITING.includes(x.status))?.id ?? null),
+    api<{ results: Mammogram[] }>("/doctor/mammograms/?status=waiting").then(
+      (d) => setNext((d.results ?? []).find((x) => x.id !== currentId)?.id ?? null),
       () => setNext(null),
     );
   }, [currentId, saved]);
@@ -127,7 +127,7 @@ function ReportForm({ m, onSaved }: { m: Mammogram; onSaved: () => void }) {
   );
 }
 
-function JourneyControl({ patientId, initial }: { patientId: number; initial?: string }) {
+function JourneyControl({ patientId, initial, onChange }: { patientId: number; initial?: string; onChange?: () => void }) {
   const { t } = useTranslation();
   const [stage, setStage] = useState(initial ?? "");
   const [saved, setSaved] = useState(false);
@@ -140,6 +140,7 @@ function JourneyControl({ patientId, initial }: { patientId: number; initial?: s
     try {
       await api(`/doctor/patients/${patientId}/journey/`, { method: "PATCH", body: { stage: value } });
       setSaved(true);
+      onChange?.();
     } catch (err) {
       setStage(before);
       setError(errorText(err, t("common.error")));
@@ -170,7 +171,7 @@ function JourneyControl({ patientId, initial }: { patientId: number; initial?: s
   );
 }
 
-export default function MammogramDetail() {
+export default function MammogramDetail({ onChange }: { onChange?: () => void }) {
   const { t } = useTranslation();
   const { id } = useParams();
   const [m, setM] = useState<Mammogram | null>(null);
@@ -249,12 +250,13 @@ export default function MammogramDetail() {
             <div style={{ marginTop: "1rem" }}>
               <JourneyControl
                 key={`${m.patient.id}-${m.patient.journey_stage}`}
+                onChange={onChange}
                 patientId={m.patient.id}
                 initial={m.patient.journey_stage}
               />
             </div>
           </section>
-          <ReportForm key={m.id} m={m} onSaved={() => void load()} />
+          <ReportForm key={m.id} m={m} onSaved={() => { void load(); onChange?.(); }} />
         </div>
       </div>
     </>

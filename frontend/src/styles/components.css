@@ -6,12 +6,17 @@
 .wordmark img:first-child { width: 1.75em; }
 .wordmark img:last-child { width: 7.25em; }
 .langs {
+  position: relative;
   display: inline-flex; flex: none; padding: 3px; border-radius: 2rem;
   background: var(--ground); border: 1px solid var(--line);
 }
 .lang {
   font: 650 0.8125rem/1 var(--text); letter-spacing: 0.025em; border: 0; border-radius: 2rem;
   padding: 0.5rem; min-width: 44px; min-height: 36px; background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.lang-error {
+  position: absolute; z-index: 21; top: 100%; right: 0; width: 12rem;
+  background: var(--surface); color: var(--critical); font-size: 0.875rem; padding: 0.5rem;
 }
 .lang:hover { color: var(--action); }
 .lang.active { background: var(--ink); color: var(--surface); }

@@ -5,43 +5,74 @@ import { api, errorText } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import Icon from "../../components/Icon";
 import StaffShell, { PageHead } from "../../components/StaffShell";
-import { fmtNumeric, toDate } from "../../lib/format";
+import { clinicDate, fmtNumeric, toDate } from "../../lib/format";
 import { biradsTone } from "../../lib/birads";
 import MammogramDetail from "./MammogramDetail";
 import Schedule from "./Schedule";
-import { StatusBadge, WAITING } from "./StatusBadge";
+import { StatusBadge } from "./StatusBadge";
 import type { Followup, Mammogram, PatientBrief } from "./types";
 
 const who = (p: PatientBrief) => p.full_name || p.phone;
 
-function Studies() {
+interface StudyPage {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: Mammogram[];
+}
+
+function LoadError({ retry }: { retry: () => void }) {
   const { t } = useTranslation();
-  const [items, setItems] = useState<Mammogram[] | null>(null);
+  return (
+    <div className="form-actions">
+      <p role="alert" className="error">{t("common.error")}</p>
+      <button type="button" className="btn ghost" onClick={retry}>{t("common.retry")}</button>
+    </div>
+  );
+}
+
+function Studies({ waiting }: { waiting?: number }) {
+  const { t } = useTranslation();
+  const [items, setItems] = useState<StudyPage | null>(null);
   const [onlyWaiting, setOnlyWaiting] = useState(true);
+  const [page, setPage] = useState(1);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const selectQueue = (pending: boolean) => {
+    setPage(1);
+    setOnlyWaiting(pending);
+  };
   useEffect(() => {
-    api<{ results: Mammogram[] }>("/doctor/mammograms/").then(
-      (d) => setItems(d.results),
-      () => setItems([]),
+    let live = true;
+    setItems(null);
+    setFailed(false);
+    const query = new URLSearchParams({ page: String(page) });
+    if (onlyWaiting) query.set("status", "waiting");
+    api<StudyPage>(`/doctor/mammograms/?${query}`).then(
+      (d) => { if (live) setItems(d); },
+      () => { if (live) setFailed(true); },
     );
-  }, []);
-  const waiting = items?.filter((m) => WAITING.includes(m.status)) ?? [];
-  const shown = onlyWaiting ? waiting : (items ?? []);
+    return () => { live = false; };
+  }, [onlyWaiting, page, attempt]);
+  const count = onlyWaiting ? items?.count : waiting;
   return (
     <>
-      <PageHead title={t("doctor.studies")} lead={t("doctor.studiesLead", { n: waiting.length })}>
+      <PageHead title={t("doctor.studies")} lead={count == null ? undefined : t("doctor.studiesLead", { n: count })}>
         <div className="segmented" role="group">
-          <button type="button" aria-pressed={onlyWaiting} onClick={() => setOnlyWaiting(true)}>
+          <button type="button" aria-pressed={onlyWaiting} onClick={() => selectQueue(true)}>
             {t("doctor.waiting")}
           </button>
-          <button type="button" aria-pressed={!onlyWaiting} onClick={() => setOnlyWaiting(false)}>
+          <button type="button" aria-pressed={!onlyWaiting} onClick={() => selectQueue(false)}>
             {t("doctor.allStudies")}
           </button>
         </div>
       </PageHead>
       <section className="stall">
-        {!items ? (
+        {failed ? (
+          <LoadError retry={() => { setPage(1); setAttempt(attempt + 1); }} />
+        ) : !items ? (
           <p className="empty">{t("common.loading")}</p>
-        ) : shown.length === 0 ? (
+        ) : items.results.length === 0 ? (
           <p className="empty">{onlyWaiting ? t("doctor.nothingWaiting") : t("common.empty")}</p>
         ) : (
           <div className="table-wrap">
@@ -57,7 +88,7 @@ function Studies() {
                 </tr>
               </thead>
               <tbody>
-                {shown.map((m) => (
+                {items.results.map((m) => (
                   <tr key={m.id}>
                     <td className="who">
                       <Link className="stretch" to={`/doctor/mammograms/${m.id}`}>
@@ -86,6 +117,17 @@ function Studies() {
             </table>
           </div>
         )}
+        {items && (items.previous || items.next) && (
+          <div className="form-actions">
+            <button className="btn ghost" disabled={!items.previous} onClick={() => setPage(page - 1)}>
+              {t("common.previousPage")}
+            </button>
+            <span aria-live="polite">{page}</span>
+            <button className="btn ghost" disabled={!items.next} onClick={() => setPage(page + 1)}>
+              {t("common.nextPage")}
+            </button>
+          </div>
+        )}
       </section>
     </>
   );
@@ -94,20 +136,20 @@ function Studies() {
 function Followups() {
   const { t } = useTranslation();
   const [items, setItems] = useState<Followup[] | null>(null);
-  useEffect(() => {
-    // most serious first, then whoever has waited longest since the report
-    api<Followup[]>("/doctor/followups/").then(
-      (list) =>
-        setItems([...list].sort((a, b) => b.birads - a.birads || a.report_date.localeCompare(b.report_date))),
-      () => setItems([]),
-    );
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => {
+    setFailed(false);
+    api<Followup[]>("/doctor/followups/").then(setItems, () => setFailed(true));
   }, []);
+  useEffect(load, [load]);
   const daysSince = (d: string) => Math.max(0, Math.floor((Date.now() - toDate(d).getTime()) / 86400000));
   return (
     <>
       <PageHead title={t("doctor.followups")} lead={t("doctor.followupsHint")} />
       <section className="stall">
-        {!items ? (
+        {failed ? (
+          <LoadError retry={load} />
+        ) : !items ? (
           <p className="empty">{t("common.loading")}</p>
         ) : items.length === 0 ? (
           <p className="empty">{t("common.empty")}</p>
@@ -259,7 +301,7 @@ function Upload() {
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const [phone, setPhone] = useState(params.get("phone") ?? "+998");
-  const [studyDate, setStudyDate] = useState(new Date().toISOString().slice(0, 10));
+  const [studyDate, setStudyDate] = useState(clinicDate());
   // side and view start empty: a wrong side preset would reach the patient's report
   const [laterality, setLaterality] = useState<"L" | "R" | null>(null);
   const [view, setView] = useState<"CC" | "MLO" | "OTHER" | null>(null);
@@ -392,19 +434,19 @@ function Upload() {
 
 function useCounts() {
   const location = useLocation();
-  const [counts, setCounts] = useState({ waiting: 0, followups: 0 });
+  const [counts, setCounts] = useState<{ waiting?: number; followups?: number }>({});
+  const [revision, setRevision] = useState(0);
   useEffect(() => {
+    let live = true;
     Promise.all([
-      api<{ results: Mammogram[] }>("/doctor/mammograms/").catch(() => ({ results: [] as Mammogram[] })),
-      api<Followup[]>("/doctor/followups/").catch(() => [] as Followup[]),
-    ]).then(([m, f]) =>
-      setCounts({
-        waiting: (m.results ?? []).filter((x) => WAITING.includes(x.status)).length,
-        followups: Array.isArray(f) ? f.length : 0,
-      }),
-    );
-  }, [location.pathname]);
-  return counts;
+      api<StudyPage>("/doctor/mammograms/?status=waiting").catch(() => null),
+      api<Followup[]>("/doctor/followups/").catch(() => null),
+    ]).then(([m, f]) => {
+      if (live) setCounts({ waiting: m?.count, followups: f?.length });
+    });
+    return () => { live = false; };
+  }, [location.pathname, revision]);
+  return { ...counts, refresh: () => setRevision((v) => v + 1) };
 }
 
 export default function DoctorHome() {
@@ -424,12 +466,12 @@ export default function DoctorHome() {
       ]}
     >
       <Routes>
-        <Route index element={<Studies />} />
+        <Route index element={<Studies waiting={counts.waiting} />} />
         <Route path="followups" element={<Followups />} />
         <Route path="patients" element={<Patients />} />
         <Route path="upload" element={<Upload />} />
         <Route path="schedule" element={<Schedule />} />
-        <Route path="mammograms/:id" element={<MammogramDetail />} />
+        <Route path="mammograms/:id" element={<MammogramDetail onChange={counts.refresh} />} />
       </Routes>
     </StaffShell>
   );

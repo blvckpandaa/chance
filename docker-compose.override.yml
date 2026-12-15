@@ -1,0 +1,10 @@
+# Local development only. Explicit -f combinations for staging omit this file.
+services:
+  backend:
+    ports: ["8000:8000"]
+  ml:
+    ports: ["8001:8001"]
+  frontend:
+    ports: ["8080:8080"]
+  backup:
+    profiles: ["backup"]

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 from django.db import transaction
+from django.db.models import F
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
@@ -15,14 +16,16 @@ from rest_framework.views import APIView
 
 from accounts.models import JourneyStage, PatientProfile
 from accounts.views import HasConsent
-from clinics.models import Clinic
+from clinics.models import Clinic, Doctor
 from core.permissions import IsDoctor, IsPatient
+from screening.followups import current_study
 
-from .journey import set_stage
+from .journey import decide_stage
 from .models import Appointment, Reminder
 
 
 class AppointmentSerializer(serializers.ModelSerializer):
+    followup = serializers.IntegerField(source="followup_id", allow_null=True, read_only=True)
     clinic_name = serializers.CharField(source="clinic.name", read_only=True)
     clinic_address = serializers.CharField(source="clinic.address", read_only=True)
     doctor_name = serializers.SerializerMethodField()
@@ -31,7 +34,8 @@ class AppointmentSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Appointment
-        fields = ["id", "clinic", "clinic_name", "clinic_address", "doctor_name", "starts_at",
+        fields = ["id", "followup", "clinic", "clinic_name", "clinic_address", "doctor_name",
+                  "starts_at",
                   "duration_minutes", "status", "reason", "patient_phone",
                   "patient_name"]  # fmt: skip
 
@@ -93,9 +97,17 @@ class DoctorSlotsView(APIView):
             qs = qs.filter(starts_at__gte=timezone.now() - timedelta(hours=12))
         return Response(AppointmentSerializer(qs[:500], many=True).data)
 
+    @transaction.atomic
     def post(self, request):
-        if not request.user.clinic_id:
-            raise ValidationError("Врач не привязан к клинике")
+        # Serialize publications by doctor, including when the day has no slots yet.
+        doctor = get_object_or_404(
+            Doctor.objects.select_for_update(),
+            user=request.user,
+            user__is_active=True,
+            clinic_id=request.user.clinic_id,
+            clinic__is_active=True,
+            is_active=True,
+        )
         ser = SlotBatchSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         d = ser.validated_data
@@ -103,13 +115,23 @@ class DoctorSlotsView(APIView):
         step = timedelta(minutes=d["duration_minutes"])
         t = datetime.combine(d["date"], d["start"], tz)
         end = datetime.combine(d["date"], d["end"], tz)
+        existing = list(
+            Appointment.objects.filter(doctor=request.user, starts_at__date=d["date"])
+            .exclude(status=Appointment.Status.CANCELLED)
+            .values_list("starts_at", "duration_minutes")
+        )
         created = []
         while t + step <= end:
+            for start, duration in existing:
+                if start == t and duration == d["duration_minutes"]:
+                    continue  # publishing the same slot again is idempotent
+                if t < start + timedelta(minutes=duration) and start < t + step:
+                    raise ValidationError({"start": "Время пересекается с другим приёмом"})
             slot, made = Appointment.objects.get_or_create(
                 doctor=request.user,
                 starts_at=t,
                 defaults={
-                    "clinic_id": request.user.clinic_id,
+                    "clinic_id": doctor.clinic_id,
                     "duration_minutes": d["duration_minutes"],
                 },  # fmt: skip
             )
@@ -145,7 +167,7 @@ class DoctorAppointmentActionView(APIView):
         appt.save(update_fields=["status"])
         if action == "confirm":
             schedule_appointment_reminder(appt)
-        elif action in ("cancel", "no_show"):
+        elif action in ("cancel", "no_show", "complete"):
             cancel_appointment_reminders(appt)
         return Response(AppointmentSerializer(appt).data)
 
@@ -159,13 +181,16 @@ class DoctorJourneyView(APIView):
 
     permission_classes = [IsDoctor]
 
+    @transaction.atomic
     def patch(self, request, patient_id):
         profile = get_object_or_404(
-            PatientProfile, user_id=patient_id, clinic_id=request.user.clinic_id
+            PatientProfile.objects.select_for_update(),
+            user_id=patient_id,
+            clinic_id=request.user.clinic_id,
         )
         ser = JourneySerializer(data=request.data)
         ser.is_valid(raise_exception=True)
-        set_stage(profile, ser.validated_data["stage"])
+        decide_stage(profile, ser.validated_data["stage"])
         return Response({"stage": profile.journey_stage})
 
 
@@ -180,19 +205,30 @@ class ClinicListView(APIView):
         return Response(list(clinics))
 
 
+def available_slots():
+    return Appointment.objects.filter(
+        status=Appointment.Status.FREE,
+        starts_at__gt=timezone.now(),
+        clinic__is_active=True,
+        doctor__is_active=True,
+        doctor__clinic_id=F("clinic_id"),
+        doctor__doctor_profile__clinic_id=F("clinic_id"),
+        doctor__doctor_profile__is_active=True,
+    )
+
+
 class FreeSlotsView(APIView):
     permission_classes = [IsPatient]
 
     def get(self, request):
-        qs = Appointment.objects.filter(
-            status=Appointment.Status.FREE, starts_at__gt=timezone.now()
-        ).select_related("clinic", "doctor__doctor_profile")
+        qs = available_slots().select_related("clinic", "doctor__doctor_profile")
         if request.query_params.get("clinic"):
             qs = qs.filter(clinic_id=request.query_params["clinic"])
         return Response(AppointmentSerializer(qs[:200], many=True).data)
 
 
 class BookSerializer(serializers.Serializer):
+    followup = serializers.IntegerField(required=False, min_value=1)
     slot = serializers.IntegerField()
     reason = serializers.CharField(required=False, allow_blank=True, max_length=200)
 
@@ -210,12 +246,8 @@ class MyAppointmentsView(APIView):
     def post(self, request):
         ser = BookSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
-        slot = (
-            Appointment.objects.select_for_update()
-            .filter(pk=ser.validated_data["slot"], status=Appointment.Status.FREE)
-            .filter(starts_at__gt=timezone.now())
-            .first()
-        )
+        profile = PatientProfile.objects.select_for_update().get(user=request.user)
+        slot = available_slots().select_for_update().filter(pk=ser.validated_data["slot"]).first()
         if not slot:
             raise ValidationError({"slot": "Это время уже занято"})
         if Appointment.objects.filter(
@@ -224,12 +256,20 @@ class MyAppointmentsView(APIView):
             raise ValidationError(
                 {"slot": "У вас уже есть запись. Отмените её, чтобы выбрать другую"}
             )
+        followup = ser.validated_data.get("followup")
+        if followup:
+            study = current_study(request.user.id, slot.clinic_id)
+            if not (study and study.open and study.mammogram_id == followup):
+                raise ValidationError({"followup": "Направление недоступно в этой клинике"})
+            Reminder.objects.filter(
+                patient=request.user, kind=Reminder.Kind.DROPOUT, status=Reminder.Status.PENDING
+            ).update(status=Reminder.Status.CANCELLED)
+        slot.followup_id = followup
         slot.patient = request.user
         slot.status = Appointment.Status.BOOKED
         slot.reason = ser.validated_data.get("reason", "")
         slot.booked_at = timezone.now()
-        slot.save(update_fields=["patient", "status", "reason", "booked_at"])
-        profile = request.user.patient_profile
+        slot.save(update_fields=["followup", "patient", "status", "reason", "booked_at"])
         if not profile.clinic_id:
             profile.clinic = slot.clinic
             profile.save(update_fields=["clinic", "updated_at"])
@@ -249,9 +289,10 @@ class MyAppointmentCancelView(APIView):
         )
         cancel_appointment_reminders(appt)
         # The slot goes back to the pool so another patient can take it.
+        appt.followup_id = None
         appt.patient = None
         appt.status = Appointment.Status.FREE
         appt.reason = ""
         appt.booked_at = None
-        appt.save(update_fields=["patient", "status", "reason", "booked_at"])
+        appt.save(update_fields=["followup", "patient", "status", "reason", "booked_at"])
         return Response(status=204)

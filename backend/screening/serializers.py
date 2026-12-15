@@ -81,7 +81,11 @@ class PatientMammogramSerializer(serializers.ModelSerializer):
     """What the patient sees: the doctor's conclusion only, no AI probability."""
 
     report = DoctorReportSerializer(read_only=True)
+    followup_open = serializers.SerializerMethodField()
+
+    def get_followup_open(self, obj):
+        return obj.pk in self.context["open_ids"]
 
     class Meta:
         model = Mammogram
-        fields = ["id", "study_date", "laterality", "view", "report"]
+        fields = ["id", "clinic", "study_date", "laterality", "view", "report", "followup_open"]

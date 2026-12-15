@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../lib/api";
 import Icon from "../../components/Icon";
-import { fmtBig } from "../../lib/format";
+import { clinicDate, fmtBig } from "../../lib/format";
 
 export interface Screening {
   last_mammogram_date: string | null;
@@ -71,7 +71,7 @@ export default function Reminders() {
             id="last_mammo"
             type="date"
             value={last}
-            max={new Date().toISOString().slice(0, 10)}
+            max={clinicDate()}
             onChange={(e) => setLast(e.target.value)}
           />
         </div>

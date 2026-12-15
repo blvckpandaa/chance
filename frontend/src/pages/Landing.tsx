@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Trans, useTranslation } from "react-i18next";
-import { Embrace, LangSwitch, Wordmark } from "../components/Brand";
+import { useTranslation } from "react-i18next";
+import { LanguageMenu } from "../components/Account";
+import { Tulip, Wordmark } from "../components/Brand";
 import Icon from "../components/Icon";
-import { homeFor } from "../lib/api";
+import { startPath } from "../lib/start";
 import { useInViewOnce } from "../lib/useInViewOnce";
 import { useAuth } from "../lib/auth";
 import consultation from "../assets/consultation.webp";
@@ -12,7 +13,6 @@ import LandingTour from "./LandingTour";
 
 const navigation = [
   ["steps", "how"],
-  ["results", "after"],
   ["questions", "questions"],
 ] as const;
 
@@ -56,10 +56,10 @@ function LandingHeader({ destination }: { destination: string }) {
           ))}
           {!user && <Link className="nav-staff" to="/login">{t("landing.staff")}</Link>}
         </nav>
-        <LangSwitch />
-        <Link className="btn ghost sign-in" to={destination}>
-          <Icon name={user ? "user" : "login"} />
-          <span>{user ? t("landing.account") : t("nav.login")}</span>
+        <LanguageMenu />
+        <Link className="btn sign-in" to={destination}>
+          {user ? t("landing.cabinet") : t("nav.login")}
+          <Icon name="forward" />
         </Link>
         <button
           type="button" ref={menuButton} className="menu-trigger"
@@ -73,13 +73,49 @@ function LandingHeader({ destination }: { destination: string }) {
   );
 }
 
-// The line travels behind the illustration. Only the line is animated.
-function RibbonLine() {
+const tasks = [
+  ["risk", "heart"],
+  ["visit", "calendar"],
+  ["results", "file"],
+] as const;
+
+function StartChoices({ showStep }: { showStep: (step: number) => void }) {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const staff = user && user.role !== "patient";
   return (
-    <svg className="ribbon-line" aria-hidden="true" viewBox="0 0 1040 650" fill="none">
-      <path className="ribbon-wash" d="M142 577C445 641 478 85 878 72Q1080 59 1154 133L1154 487C931 238 401 786 142 577Z" />
-      <path className="ribbon-trail" pathLength="1" d="M64 531C172 524 112 344 195 344C247 344 221 438 163 414C69 375 189 196 352 145S669 52 749 115C791 151 768 214 835 240C864 217 890 186 877 166C864 147 838 157 831 179C817 158 789 165 788 185C786 209 811 229 835 240C903 271 994 250 1100 168" />
-    </svg>
+    <section className="hero-stage" aria-labelledby="welcome">
+      <div className="landing-hero">
+        <Tulip />
+        <div className="hero-copy">
+          <h1 id="welcome">{t("landing.startTitle")}</h1>
+          <p>{t("landing.lead")}</p>
+          <div className="start-choices">
+            {tasks.map(([key, icon]) => {
+              const contents = (
+                <>
+                  <span className="choice-icon"><Icon name={icon} /></span>
+                  <span className="choice-text">
+                    <b>{t(`landing.actions.${key}.title`)}</b>
+                    <small>{t(`landing.actions.${key}.hint`)}</small>
+                  </span>
+                  <span className="choice-go"><Icon name="forward" /></span>
+                </>
+              );
+              // Staff can inspect the patient walkthrough without leaving their own session.
+              return staff ? (
+                <a key={key} href={key === "results" ? "#results" : "#steps"}
+                  onClick={() => showStep(key === "visit" ? 1 : 0)}>
+                  {contents}
+                </a>
+              ) : (
+                <Link key={key} to={startPath(user, key)}>{contents}</Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -169,41 +205,21 @@ function InvitationRibbon() {
 export default function Landing() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const destination = user ? homeFor(user.role) : "/login";
+  const [step, setStep] = useState(0);
+  const destination = startPath(user, null);
   return (
     <div className="landing" id="top">
       <LandingHeader destination={destination} />
       <main>
-        <section className="hero-stage" aria-labelledby="welcome">
-          <div className="landing-hero landing-width">
-            <div className="hero-copy">
-              <h1 id="welcome">
-                <Trans i18nKey="app.tagline" components={{ strong: <strong /> }} />
-              </h1>
-              <p>{t("landing.lead")}</p>
-              <div className="form-actions">
-                <Link className="btn start" to={destination}>
-                  {user ? t("landing.cabinet") : t("home.cta")}<Icon name="forward" />
-                </Link>
-                <a className="see-example" href="#steps">
-                  {t("landing.see")}<Icon name="forward" />
-                </a>
-              </div>
-            </div>
-            <div className="portrait">
-              <RibbonLine />
-              <Embrace />
-            </div>
-          </div>
-        </section>
-        <LandingTour />
+        <StartChoices showStep={setStep} />
+        <LandingTour index={step} setIndex={setStep} />
         <Consultation />
         <Questions />
         <section className="invitation" aria-labelledby="invitation-title">
           <div className="landing-width">
             <h2 id="invitation-title">{user ? t("landing.returnTitle") : t("landing.begin")}</h2>
             <InvitationRibbon />
-            <Link className="btn start" to={destination}>
+            <Link className="btn start" to={user ? destination : startPath(null, "risk")}>
               {user ? t("landing.return") : t("landing.beginAction")}<Icon name="forward" />
             </Link>
           </div>

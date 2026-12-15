@@ -33,6 +33,12 @@ export const fmtDate = (d: string | Date) => {
   return x.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" });
 };
 
+export const fmtMonthDay = (d: string | Date) => {
+  const x = toDate(d);
+  return isUz() ? `${x.getDate()}-${UZ_MONTHS[x.getMonth()]}`
+    : x.toLocaleDateString(locale(), { day: "numeric", month: "long" });
+};
+
 export const fmtShort = (d: string | Date) => {
   const x = toDate(d);
   if (isUz()) return `${x.getDate()}-${UZ_MONTHS_SHORT[x.getMonth()]}`;

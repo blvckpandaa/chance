@@ -225,7 +225,7 @@ export default function ClinicHome() {
     <StaffShell
       home="/clinic"
       subtitle={user?.clinic_name ?? t("nav.clinic")}
-      items={[{ to: "/clinic", label: t("clinic.overview"), icon: "chart", end: true }]}
+      items={[{ to: "/clinic", label: t("clinic.overview"), end: true }]}
     >
       <PageHead title={user?.clinic_name ?? t("nav.clinic")} lead={t("clinic.lead")} />
       <div className="s-cols">
@@ -284,7 +284,7 @@ export function AdminHome() {
     <StaffShell
       home="/admin"
       subtitle={t("nav.admin")}
-      items={[{ to: "/admin", label: t("admin.clinics"), icon: "building", end: true }]}
+      items={[{ to: "/admin", label: t("admin.clinics"), end: true }]}
     >
       <PageHead title={current?.name ?? t("admin.allClinics")} lead={current?.city || t("admin.lead")} />
       {error && <p className="error" role="alert" style={{ marginBottom: "1rem" }}>{error}</p>}

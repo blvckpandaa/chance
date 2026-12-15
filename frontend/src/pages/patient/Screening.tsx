@@ -15,7 +15,7 @@ export interface Screening {
 /** Mammography schedule and reminder channel, on the profile page. */
 export default function Reminders() {
   const { t } = useTranslation();
-  const [data, setData] = useState<Screening | null>(null);
+  const [data, setData] = useState<Screening | null>();
   const [last, setLast] = useState("");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -30,7 +30,8 @@ export default function Reminders() {
     );
   }, []);
 
-  if (!data) return null;
+  if (data === undefined) return <p>{t("common.loading")}</p>;
+  if (!data) return <p className="error" role="alert">{t("common.error")}</p>;
 
   const saveLast = async () => {
     setError("");

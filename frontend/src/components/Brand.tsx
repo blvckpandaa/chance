@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useAuth } from "../lib/auth";
 import { LANGS, type Lang } from "../lib/i18n";
-import embrace from "../assets/embrace.webp";
-import embraceSmall from "../assets/embrace-small.webp";
+import tulip from "../assets/tulip.webp";
+import tulipSmall from "../assets/tulip-small.webp";
 
 export function Wordmark({ to = "/" }: { to?: string }) {
   return (
@@ -15,17 +15,19 @@ export function Wordmark({ to = "/" }: { to?: string }) {
   );
 }
 
-export function Embrace() {
+export function Tulip() {
   return (
-    <img
-      className="embrace"
-      src={embrace}
-      srcSet={`${embraceSmall} 540w, ${embrace} 1080w`}
-      sizes="(max-width: 48rem) 72vw, (max-width: 78rem) 42vw, 33rem"
-      width="1080"
-      height="1080"
-      alt=""
-    />
+    <img className="tulip" alt="" src={tulip} srcSet={`${tulipSmall} 640w, ${tulip} 1254w`}
+      sizes="(max-width: 48rem) 90vw, (max-width: 92rem) 51vw, 47rem"
+      width="1254" height="1254" />
+  );
+}
+
+export function Bloom() {
+  return (
+    <div className="bloom" aria-hidden="true">
+      <img src={tulipSmall} width="640" height="640" alt="" />
+    </div>
   );
 }
 

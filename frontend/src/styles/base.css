@@ -1,20 +1,24 @@
-@import "@fontsource-variable/golos-text";
-@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/unbounded";
 
 :root {
   color-scheme: light;
-  --ink: #11111f;
-  --ink-2: #4e4d60;
-  --ink-3: #69677b;
+  --ink: #30152e;
+  --ink-2: #59445c;
+  --ink-3: #6a5871;
   --ribbon: #f65275;
-  --action: #cc244f;
-  --action-hover: #ad143e;
-  --blush: #fff0f4;
-  --blush-line: #f7bdcc;
-  --ground: #f8f8fb;
+  --action: #cf1457;
+  --action-hover: #a80e47;
+  --blush: #fff0f5;
+  --blush-line: #ecbcd0;
+  --lavender: #ede8fd;
+  --lilac: #f5f2ff;
+  --paper: #fffafb;
+  --plum: #311433;
+  --ground: #f6f2f8;
   --surface: #fff;
-  --line: #e4e3eb;
-  --line-strong: #918e9f;
+  --line: #eadfe8;
+  --line-strong: #927f97;
 
   --positive: #158269;
   --positive-ink: #10644f;
@@ -27,16 +31,17 @@
   --consult: #4259a5;
   --consult-soft: #eaf0ff;
 
-  --display: "Manrope Variable", "Golos Text Variable", sans-serif;
-  --text: "Golos Text Variable", "Segoe UI", sans-serif;
-  --r-ctl: 12px;
-  --r-panel: 16px;
+  --display: "Unbounded Variable", "Onest Variable", sans-serif;
+  --text: "Onest Variable", "Segoe UI", sans-serif;
+  --r-ctl: 14px;
+  --r-panel: 22px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(1rem, 5vw, 4.5rem);
 
-  font: 400 100%/1.5 var(--text);
+  font: 450 100%/1.45 var(--text);
   color: var(--ink);
-  background: var(--ground);
+  letter-spacing: -0.015em;
+  background: var(--paper);
   -webkit-text-size-adjust: 100%;
   accent-color: var(--action);
   caret-color: var(--action);
@@ -58,9 +63,9 @@ h1, h2, h3 {
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
-h1 { font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem); font-weight: 800; }
-h2 { font-size: 1.25rem; font-weight: 760; }
-h3 { font-size: 1.0625rem; font-weight: 730; }
+h1 { font-size: clamp(1.625rem, 1.25rem + 1vw, 2rem); font-weight: 600; }
+h2 { font-size: 1.175rem; font-weight: 565; }
+h3 { font-size: 1.0625rem; font-weight: 545; }
 p { margin: 0; overflow-wrap: anywhere; }
 p + p { margin-top: 0.5rem; }
 table, .num, .figure, .date { font-variant-numeric: tabular-nums; }

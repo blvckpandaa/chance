@@ -200,7 +200,9 @@ function Followups() {
 function Patients() {
   const { t } = useTranslation();
   const [items, setItems] = useState<PatientBrief[] | null>(null);
-  const [q, setQ] = useState("");
+  const { state } = useLocation();
+  const initialPhone = typeof state?.phone === "string" ? state.phone : "";
+  const [q, setQ] = useState(initialPhone);
   const [phone, setPhone] = useState("+998");
   const [error, setError] = useState("");
 
@@ -210,8 +212,8 @@ function Patients() {
     [],
   );
   useEffect(() => {
-    void load();
-  }, [load]);
+    void load(initialPhone);
+  }, [initialPhone, load]);
 
   const attach = async (e: FormEvent) => {
     e.preventDefault();
@@ -459,10 +461,10 @@ export default function DoctorHome() {
       subtitle={user?.clinic_name ?? t("nav.doctor")}
       cta={{ to: "/doctor/upload", label: t("doctor.upload"), icon: "upload" }}
       items={[
-        { to: "/doctor", label: t("doctor.studies"), icon: "image", end: true, count: counts.waiting },
-        { to: "/doctor/followups", label: t("doctor.followups"), icon: "flag", count: counts.followups },
-        { to: "/doctor/patients", label: t("doctor.patients"), icon: "users" },
-        { to: "/doctor/schedule", label: t("schedule.title"), icon: "clock" },
+        { to: "/doctor", label: t("doctor.studies"), end: true, count: counts.waiting },
+        { to: "/doctor/patients", label: t("doctor.patients") },
+        { to: "/doctor/followups", label: t("doctor.followups"), count: counts.followups },
+        { to: "/doctor/schedule", label: t("schedule.title") },
       ]}
     >
       <Routes>

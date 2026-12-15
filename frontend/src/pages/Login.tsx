@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { api, errorText, homeFor, type User } from "../lib/api";
+import { api, errorText, type User } from "../lib/api";
 import { useAuth } from "../lib/auth";
-import { Embrace, LangSwitch, Wordmark } from "../components/Brand";
+import { readStart, startPath } from "../lib/start";
+import { LanguageMenu } from "../components/Account";
+import { Tulip, Wordmark } from "../components/Brand";
 import Icon from "../components/Icon";
 
 interface VerifyResponse {
@@ -15,14 +17,14 @@ interface VerifyResponse {
 export default function Login() {
   const { t, i18n } = useTranslation();
   const { user, setSession } = useAuth();
-  const navigate = useNavigate();
+  const task = readStart(useLocation().search);
   const [phone, setPhone] = useState("+998");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  if (user) return <Navigate to={homeFor(user.role)} replace />;
+  if (user) return <Navigate to={startPath(user, task)} replace />;
 
   const requestCode = async (e: FormEvent) => {
     e.preventDefault();
@@ -48,7 +50,6 @@ export default function Login() {
         body: { phone, code, language: localStorage.getItem("lang") ?? undefined },
       });
       setSession(data.access, data.refresh, data.user);
-      navigate(homeFor(data.user.role), { replace: true });
     } catch (err) {
       setError(errorText(err, t("login.badCode")));
     } finally {
@@ -61,16 +62,16 @@ export default function Login() {
       <header className="public-head">
         <nav className="public-bar">
           <Wordmark />
-          <LangSwitch />
+          <LanguageMenu />
         </nav>
       </header>
       <main className="auth-main">
         <div className="auth-art">
-          <Embrace />
-          <p>{t("landing.motto")}</p>
+          <Tulip />
         </div>
         <section className="auth-card">
           <h1>{t("login.title")}</h1>
+          {task && <p className="login-task">{t(`landing.actions.${task}.title`)}</p>}
           {step === "phone" ? (
             <>
               <p className="muted">{t("login.lead")}</p>

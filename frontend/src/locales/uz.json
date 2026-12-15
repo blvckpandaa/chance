@@ -17,7 +17,8 @@
     "visits": "Qabul",
     "profile": "Profil",
     "riskTitle": "Mening xavfim",
-    "visitsTitle": "Shifokor qabuli"
+    "visitsTitle": "Shifokor qabuli",
+    "account": "Profil menyusi"
   },
   "common": {
     "retry": "Qayta urinish",
@@ -279,6 +280,30 @@
     "ask": {
       "cancel": "Qabulni bekor qilish: {{who}}, {{time}}?",
       "no_show": "{{who}} soat {{time}} dagi qabulga kelmadi deb belgilansinmi?"
+    },
+    "desk": {
+      "title": "Kunlik qabullar",
+      "add": "Vaqt qoʻshish",
+      "all": "Barchasi",
+      "pending": "Tasdiqlash",
+      "open": "Boʻsh",
+      "free": "Boʻsh vaqt",
+      "available": "Yozilish mumkin",
+      "waiting": "Tasdiq kutilmoqda",
+      "approved": "Qabul tasdiqlandi",
+      "confirm": "Qabulni tasdiqlash",
+      "cancel": "Qabulni bekor qilish",
+      "explain": "Tasdiqlaganingizdan soʻng bemorga qabul haqida eslatma yuboriladi.",
+      "card": "Bemor kartasi",
+      "prev": "Qabul bor oldingi kun",
+      "next": "Qabul bor keyingi kun",
+      "none": "Bu kunda shu holatdagi yozuvlar yoʻq.",
+      "duration": "{{n}} daqiqa",
+      "filter": "Yozuvlar filtri",
+      "close": "Yopish",
+      "changed": "Yozuv holati yangilandi",
+      "created": "Qabul vaqti qoʻshildi",
+      "unchanged": "Yangi vaqt qoʻshilmadi. Oraliq va qabul davomiyligini tekshiring."
     }
   },
   "clinic": {
@@ -321,14 +346,11 @@
   "landing": {
     "how": "Chance qanday ishlaydi?",
     "cabinet": "Kabinetga oʻtish",
-    "motto": "Erta aniqlash. Yaqinlar bilan koʻproq vaqt.",
-    "lead": "Sogʻligʻingiz haqida bir nechta savolga javob bering. Chance xavf darajangizni koʻrsatadi, qabul vaqtini tanlashga yordam beradi va mammografiyani eslatadi.",
+    "lead": "Koʻkrak salomatligingiz uchun Chance sizga qanday yordam berishini tanlang.",
     "staff": "Shifokorlar va klinikalar uchun kirish",
-    "account": "Kabinet",
     "menu": "Menyu",
     "after": "Mammografiyadan soʻng",
     "questions": "Koʻp soʻraladigan savollar",
-    "see": "Misolni koʻrish",
     "risk": {
       "tab": "Xavfni baholash",
       "title": "Qisqa soʻrovnomadan boshlang",
@@ -408,13 +430,46 @@
     "return": "Kabinetga qaytish",
     "top": "Yuqoriga",
     "nav": {
-      "how": "Qanday ishlaydi?",
-      "after": "Natijalar",
-      "questions": "Savol-javob"
+      "how": "Chance haqida",
+      "questions": "Savollar"
+    },
+    "startTitle": "Nimadan\nboshlaymiz?",
+    "actions": {
+      "risk": {
+        "title": "Xavfimni bilish",
+        "hint": "3 daqiqalik qisqa soʻrovnoma"
+      },
+      "visit": {
+        "title": "Shifokorga yozilish",
+        "hint": "Klinika va vaqtni tanlash"
+      },
+      "results": {
+        "title": "Natijalarni koʻrish",
+        "hint": "Tasvirlar va shifokor xulosasi"
+      }
     }
   },
   "patient": {
-    "hello": "Assalomu alaykum, {{name}}"
+    "hello": "Assalomu alaykum, {{name}}!",
+    "plan": {
+      "lead": "Tekshiruv rejangiz",
+      "title": "Rejam",
+      "done": "Soʻrovnoma toʻldirildi",
+      "risk": "Xavf bahosini koʻrish",
+      "visit": "Shifokor qabuli",
+      "attended": "Qabul boʻlib oʻtdi",
+      "complete": "Xulosa",
+      "later": "Tekshiruvdan soʻng chiqadi",
+      "confirmed": "Qabul tasdiqlandi",
+      "booked": "Klinika tasdigʻini kutyapmiz",
+      "when": "{{day}}, soat {{time}}",
+      "details": "Yozuvni koʻrish",
+      "bell": "Eslatmalar",
+      "results": "Shifokor xulosasini ochish",
+      "choose": "Klinika va vaqtni tanlash",
+      "again": "Qoʻshimcha tekshiruv",
+      "start": "Soʻrovnomani toʻldirish"
+    }
   },
   "next": {
     "book": "Shifokorga yozilish",

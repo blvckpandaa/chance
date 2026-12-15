@@ -1,22 +1,59 @@
-/* Patient navigation is a sibling of the content, without an isolated stacking context. */
-.patient-bar, .p-main { width: min(68rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
-.patient-bar { min-height: 5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.patient-tools { display: flex; align-items: center; gap: 0.875rem; }
+/* The colour continues behind the first action. Bottom tabs stay outside stacking contexts. */
+.patient { min-height: 100dvh; background: var(--paper); }
+.patient-head { background: var(--lavender); }
+.patient-bar, .p-main { width: min(70rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.patient-bar { min-height: 5.625rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.patient-tools { display: flex; align-items: center; gap: 0.375rem; }
+.reminder-link { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--ink); }
+.reminder-link:hover { background: var(--surface); color: var(--action); }
 .tabbar {
   position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--surface); border-top: 1px solid var(--line); padding: 0.25rem 0 calc(0.25rem + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line); padding: 0.25rem 0 calc(0.5rem + env(safe-area-inset-bottom));
 }
 .tabbar a {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; min-height: 3.75rem;
-  color: var(--ink-2); text-decoration: none; font-size: 0.8125rem; font-weight: 560; text-align: center; line-height: 1.15; padding: 0.375rem 0.125rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem;
+  min-height: 4.125rem; color: var(--ink-3); text-decoration: none; font-size: 0.75rem; font-weight: 500;
+  text-align: center; line-height: 1.2; padding: 0.375rem 0.125rem;
 }
-.tabbar a .icon { width: 1.5rem; height: 1.5rem; }
+.tabbar a .icon { width: 1.4375rem; height: 1.4375rem; }
 .tabbar a.active, .tabbar a:hover { color: var(--action); }
-.tabbar a.active { font-weight: 680; }
+.tabbar a.active { font-weight: 650; }
 .tabbar a.active .icon { stroke-width: 2.25; }
 .p-main { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
-.greeting { padding-block: clamp(1.5rem, 3vw, 2.5rem) 1.5rem; }
-.greeting p { color: var(--ink-2); margin-top: 0.5rem; max-width: 45rem; }
+.greeting { padding-block: 1.5rem 2rem; position: relative; }
+.greeting::before { content: ""; position: absolute; top: 0; bottom: -3.125rem; left: calc(50% - 50vw); width: 100vw; background: var(--lavender); }
+.patient { overflow-x: clip; }
+.greeting > div { position: relative; }
+.greeting p { color: var(--ink-2); margin-top: 0.75rem; max-width: 42rem; }
+.greeting h1 { font-weight: 570; }
+.greeting .demo-notice { margin: 0.5rem 0 0; font-weight: 500; font-size: 0.8125rem; color: var(--ink-2); }
+.patient-home .greeting { display: flex; align-items: flex-start; min-height: 10rem; padding: 1.5rem 0 2rem; }
+.patient-home .greeting h1 { white-space: pre-line; font-size: clamp(1.375rem, 2.6vw, 2.125rem); }
+.patient-home .greeting > div:first-child { max-width: 69%; z-index: 1; }
+.greeting .bloom { position: absolute; right: 1rem; bottom: -3.125rem; width: 11.5rem; height: 13rem; overflow: hidden; }
+.bloom img {
+  position: absolute; top: -15%; left: -100%; width: 200%; max-width: none;
+  clip-path: polygon(56.2% 0,100% 0,100% 68%,89% 68%,82% 53%,71% 49%,64% 45%,60% 39%,58.5% 33%,56.2% 29.3%);
+}
+.p-main > :not(.greeting) { position: relative; }
+.p-home { align-items: start; }
+.p-home .demo-notice { margin: 0; text-align: center; color: var(--ink-3); font-size: 0.75rem; font-weight: 475; }
+.p-home .info-col:empty { display: none; }
+.care-plan { padding: 0 0.3125rem; }
+.care-plan h2 { margin: 0.375rem 0 0.75rem; font-size: 1.1875rem; line-height: 1.22; font-weight: 580; }
+.care-plan ol { padding: 0; margin: 0; list-style: none; }
+.care-plan li { position: relative; }
+.care-plan li > * { display: flex; align-items: center; gap: 0.875rem; min-height: 4.25rem; padding-block: 0.375rem; color: var(--ink); text-decoration: none; }
+.care-plan li:not(:last-child)::before { content: ""; background: #e2d8ec; position: absolute; top: 50%; height: 100%; left: 1.25rem; width: 2px; }
+.step-icon { display: grid; place-items: center; flex: none; background: var(--ground); color: var(--ink-3); width: 2.625rem; height: 2.625rem; border-radius: 50%; position: relative; }
+.care-plan li.done .step-icon, .care-plan a .step-icon { background: #eee6fc; color: #63477b; }
+.care-plan li.current .step-icon { background: #f9dcea; color: #a61855; }
+.step-info { display: grid; gap: 0.0625rem; overflow-wrap: anywhere; }
+.step-info b { font-weight: 640; line-height: 1.4; }
+.step-info small::first-letter { text-transform: uppercase; }
+.step-info small { font-size: 0.875rem; color: var(--ink-3); }
+.care-plan a > .icon { width: 1.125rem; margin-left: auto; }
+.care-plan a:hover b { color: var(--action); }
 .p-foot {
   display: flex; align-items: flex-start; justify-content: center; gap: 0.5rem;
   margin: 2rem auto 0; font-size: 0.875rem; color: var(--ink-3);
@@ -30,11 +67,19 @@
 .risk-card .more a, .stall-head > a { font-weight: 550; }
 
 .next, .confirm-bar { background: var(--blush); border: 1px solid var(--blush-line); border-radius: var(--r-panel); padding: 1.375rem 1.25rem; }
-.next.calm { background: var(--surface); border-color: var(--line); }
-.next h2 { font-size: 1.375rem; }
-.next .date { font: 760 clamp(1.625rem, 1.4rem + 1.8vw, 2.25rem)/1.15 var(--display); letter-spacing: -0.03em; margin-top: 0.625rem; }
+.next h2 { font-size: 1.25rem; }
+.next .date { font: 570 clamp(1.625rem, 1.4rem + 1.8vw, 2.25rem)/1.15 var(--display); letter-spacing: -0.03em; margin-top: 0.625rem; }
 .next p { margin-top: 0.625rem; color: var(--ink-2); text-wrap: pretty; }
 .next .btn { margin-top: 1.25rem; width: 100%; }
+
+.p-home .next { background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; }
+.p-home .booked-visit { padding: 1.1875rem 1.3125rem 1.3125rem; }
+.visit-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #653a77; font-weight: 550; }
+.visit-status .icon { width: 1.375rem; height: 1.375rem; border-radius: 50%; background: #eddef6; padding: 0.2rem; stroke-width: 2.5; }
+.booked-visit h2 { margin: 0.9375rem 0 0; font-size: clamp(1.3125rem, 2.3vw, 1.75rem); font-weight: 555; }
+.booked-visit p { margin-top: 0.375rem; font-size: 0.9375rem; color: var(--ink-3); }
+.p-home .booked-visit .btn { margin-top: 1.125rem; width: 100%; gap: 1.375rem; }
+.booked-visit .btn .icon { width: 1.1875rem; }
 
 .journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
 .journey::before { content: ""; position: absolute; top: 0.6875rem; left: 12.5%; right: 12.5%; height: 1px; background: var(--line-strong); }
@@ -49,7 +94,7 @@
 .visit.no-day { grid-template-columns: 1fr; }
 .next .visit p { color: var(--ink-2); }
 .visit .day { width: 4.25rem; border-radius: 14px; background: var(--ground); text-align: center; padding: 0.5rem 0.25rem; }
-.visit .day b { display: block; font: 760 1.625rem/1.1 var(--display); color: var(--action); }
+.visit .day b { display: block; font: 570 1.625rem/1.1 var(--display); color: var(--action); }
 .visit .day span { font-size: 0.8125rem; color: var(--ink-2); font-weight: 600; }
 .visit h3 { font-size: 1.0625rem; }
 
@@ -69,14 +114,14 @@
 .risk-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 1.25rem 0 1rem; }
 .risk-values dt { font-size: 0.9375rem; font-weight: 550; color: var(--ink-2); }
 .risk-values dd {
-  margin: 0.25rem 0 0; font: 780 clamp(1.75rem, 7.75vw, 2.75rem)/1.1 var(--display);
+  margin: 0.25rem 0 0; font: 600 clamp(1.4375rem, 6.75vw, 2.25rem)/1.1 var(--display);
   font-variant-numeric: tabular-nums; letter-spacing: -0.035em;
 }
 .risk-values div + div { border-left: 1px solid var(--line); padding-left: clamp(1rem, 4vw, 2rem); color: var(--ink-2); }
 .explain { margin-top: 1.25rem; font-size: 1.0625rem; max-width: 40rem; }
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.75rem; margin-top: 1.25rem; max-width: 30rem; }
 .figures > div { padding: 1rem; border-radius: 16px; background: var(--ground); }
-.figures .figure { font: 760 1.75rem/1.1 var(--display); letter-spacing: -0.03em; }
+.figures .figure { font: 570 1.75rem/1.1 var(--display); letter-spacing: -0.03em; }
 .figures .label { font-weight: 600; margin-top: 0.25rem; }
 .figures .avg { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.25rem; }
 .history { list-style: none; margin: 0; padding: 0; }
@@ -87,7 +132,7 @@
 
 /* questionnaire stepper */
 .quiz { max-width: 42rem; margin: 0 auto; }
-.p-main:has(.quiz, .risk-top) { max-width: 42rem; }
+.patient:not(.patient-home) .p-main:has(.quiz, .risk-top) { max-width: 42rem; }
 .quiz-progress { display: flex; gap: 0.375rem; margin: 0 0 1.25rem; }
 .quiz-progress span { flex: 1; height: 0.375rem; border-radius: 3px; background: var(--line); }
 .quiz-progress span.done { background: var(--ink); }
@@ -100,7 +145,7 @@
 .stepper button { height: 3.5rem; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--action); display: grid; place-items: center; cursor: pointer; }
 .stepper button:hover:not(:disabled) { border-color: var(--action); }
 .stepper button:disabled { color: var(--line-strong); cursor: not-allowed; }
-.stepper input { height: 3.5rem; text-align: center; font: 760 1.5rem/1 var(--display); padding: 0; -moz-appearance: textfield; appearance: textfield; }
+.stepper input { height: 3.5rem; text-align: center; font: 570 1.5rem/1 var(--display); padding: 0; -moz-appearance: textfield; appearance: textfield; }
 .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .quiz .check { margin-top: 1rem; padding: 0.875rem 1rem; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface); align-items: center; min-height: 3.5rem; }
 .quiz .check:has(input:checked) { border-color: var(--action); background: var(--blush); }
@@ -111,7 +156,7 @@
   flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 0.125rem; width: 4.5rem; padding: 0.625rem 0.25rem;
   border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
 }
-.day-btn b { font: 760 1.375rem/1.1 var(--display); }
+.day-btn b { font: 570 1.375rem/1.1 var(--display); }
 .day-btn span { font-size: 0.75rem; font-weight: 600; color: var(--ink-2); }
 .day-btn span:first-child { text-transform: capitalize; }
 .day-btn[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
@@ -121,7 +166,7 @@
   display: grid; gap: 0.125rem; padding: 0.625rem 0.75rem; min-height: 3.5rem; border-radius: 14px; border: 1.5px solid var(--line-strong);
   background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
 }
-.time-btn b { font: 760 1.0625rem/1.2 var(--display); letter-spacing: -0.02em; }
+.time-btn b { font: 570 1.0625rem/1.2 var(--display); letter-spacing: -0.02em; }
 .time-btn span { font-size: 0.8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
 .time-btn:hover { border-color: var(--action); }
 .time-btn[aria-pressed="true"] { border-color: var(--action); background: var(--blush); box-shadow: inset 0 0 0 1px var(--action); }

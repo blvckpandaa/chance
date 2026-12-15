@@ -1,192 +1,771 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T04:30:43Z",
+  "generatedAt": "2026-12-15T07:12:12Z",
   "title": "Design System: Chance",
   "extensions": {
     "colorMeta": {
-      "ribbon": {"role": "primary", "displayName": "Ribbon pink", "canonical": "#f65275", "tonalRamp": ["#1e0005", "#4b0017", "#7d052d", "#b40844", "#e52f60", "#ff6e88", "#ffb1ba", "#ffe8ea"]},
-      "action": {"role": "primary", "displayName": "Action rose", "canonical": "#cc244f", "tonalRamp": ["#1e0005", "#4b0116", "#7e022a", "#b5013f", "#dd3f60", "#fa7487", "#feb1b8", "#ffe8e9"]},
-      "action-hover": {"role": "primary", "displayName": "Deep rose", "canonical": "#ad143e", "tonalRamp": ["#1e0004", "#4b0215", "#7d0529", "#b01941", "#d64a62", "#f37a89", "#feb2b8", "#ffe8e9"]},
-      "blush": {"role": "primary", "displayName": "Blush", "canonical": "#fff0f4", "tonalRamp": ["#1c010a", "#430e24", "#6a2640", "#90445f", "#b46781", "#d28ea3", "#ecb9c8", "#fde8ee"]},
-      "blush-line": {"role": "primary", "displayName": "Blush line", "canonical": "#f7bdcc", "tonalRamp": ["#1d0009", "#490121", "#731a3d", "#9b3a5c", "#bf5e7d", "#dd88a0", "#f4b5c6", "#ffe8ed"]},
-      "ground": {"role": "neutral", "displayName": "Cool grey", "canonical": "#f8f8fb", "tonalRamp": ["#0b0a11", "#24242f", "#41404f", "#605f70", "#818091", "#a3a3b2", "#c8c8d3", "#eeeef2"]},
-      "surface": {"role": "neutral", "displayName": "White", "canonical": "#fff", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]},
-      "line": {"role": "neutral", "displayName": "Line", "canonical": "#e4e3eb", "tonalRamp": ["#0b0a12", "#252331", "#423f51", "#615e73", "#827f94", "#a5a2b5", "#c9c7d5", "#eeeef3"]},
-      "line-strong": {"role": "neutral", "displayName": "Strong line", "canonical": "#918e9f", "tonalRamp": ["#0b0a11", "#25232f", "#42404f", "#625e70", "#838091", "#a5a3b2", "#c9c7d3", "#eeeef2"]},
-      "ink": {"role": "neutral", "displayName": "Ink", "canonical": "#11111f", "tonalRamp": ["#0a0a15", "#232336", "#3f3f58", "#5d5e7b", "#7e7f9c", "#a1a3bc", "#c6c7da", "#edeef5"]},
-      "ink-2": {"role": "neutral", "displayName": "Secondary ink", "canonical": "#4e4d60", "tonalRamp": ["#0b0a12", "#242331", "#414051", "#605f73", "#818094", "#a4a3b5", "#c8c8d5", "#eeeef3"]},
-      "ink-3": {"role": "neutral", "displayName": "Muted ink", "canonical": "#69677b", "tonalRamp": ["#0b0a12", "#252330", "#414051", "#615f72", "#828094", "#a4a3b4", "#c8c7d4", "#eeeef3"]},
-      "positive": {"role": "secondary", "displayName": "Green", "canonical": "#158269", "tonalRamp": ["#000f0a", "#012d22", "#034e3e", "#03725b", "#38957c", "#6db69f", "#a4d6c5", "#e0f4ed"]},
-      "positive-ink": {"role": "secondary", "displayName": "Dark green", "canonical": "#10644f", "tonalRamp": ["#000f09", "#002d22", "#054e3d", "#21705b", "#4b927c", "#79b39f", "#abd4c5", "#e3f3ed"]},
-      "positive-soft": {"role": "secondary", "displayName": "Pale green", "canonical": "#e5f7f0", "tonalRamp": ["#000f09", "#012d21", "#014e3c", "#0b725a", "#279779", "#65b89d", "#9fd7c3", "#dff4ec"]},
-      "pending": {"role": "secondary", "displayName": "Violet", "canonical": "#7351bd", "tonalRamp": ["#0f0029", "#2c0b5b", "#4b2789", "#6a47b2", "#8a6bd5", "#ab93ef", "#cdbefe", "#efecff"]},
-      "pending-ink": {"role": "secondary", "displayName": "Dark violet", "canonical": "#59389c", "tonalRamp": ["#0f0029", "#2c0d59", "#4a2987", "#6949b0", "#896dd2", "#aa94ed", "#ccbefe", "#efecff"]},
-      "pending-soft": {"role": "secondary", "displayName": "Pale violet", "canonical": "#f1ecff", "tonalRamp": ["#0f0322", "#2c174b", "#4a3175", "#6a509b", "#8b72bd", "#ac98da", "#cec0f0", "#f0ebff"]},
-      "critical": {"role": "secondary", "displayName": "Crimson", "canonical": "#b51a3a", "tonalRamp": ["#1e0003", "#4c0111", "#7f0222", "#b21638", "#d7495a", "#f47a82", "#ffb1b3", "#ffe8e8"]},
-      "critical-soft": {"role": "secondary", "displayName": "Pale crimson", "canonical": "#ffe8ee", "tonalRamp": ["#1d000a", "#460923", "#6e2240", "#95405e", "#b86480", "#d78ca3", "#efb8c7", "#ffe7ee"]},
-      "consult": {"role": "secondary", "displayName": "Consultation blue", "canonical": "#4259a5", "tonalRamp": ["#030726", "#121f54", "#293b80", "#445ba8", "#657eca", "#8ba2e5", "#b6c8f8", "#e8eeff"]},
-      "consult-soft": {"role": "secondary", "displayName": "Pale blue", "canonical": "#eaf0ff", "tonalRamp": ["#040821", "#15214b", "#2d3e74", "#495e9b", "#6a80bd", "#8fa3d9", "#b9c8f0", "#e8eeff"]}
+      "ribbon": {
+        "role": "primary",
+        "displayName": "Ribbon pink",
+        "canonical": "#f65275",
+        "tonalRamp": [
+          "#1e0005",
+          "#4b0218",
+          "#7e022d",
+          "#b30a44",
+          "#da4264",
+          "#f4788c",
+          "#ffb1ba",
+          "#ffe8ea"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action rose",
+        "canonical": "#cf1457",
+        "tonalRamp": [
+          "#1e0006",
+          "#4a021a",
+          "#7d0431",
+          "#b20d49",
+          "#de3a68",
+          "#f8748f",
+          "#feb1bc",
+          "#ffe8eb"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Deep rose",
+        "canonical": "#a80e47",
+        "tonalRamp": [
+          "#1d0007",
+          "#4b011b",
+          "#7c0632",
+          "#af194c",
+          "#d34b6e",
+          "#ee7d93",
+          "#fdb1bd",
+          "#fee8eb"
+        ]
+      },
+      "blush": {
+        "role": "primary",
+        "displayName": "Blush",
+        "canonical": "#fff0f5",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#2a2325",
+          "#493f42",
+          "#6a5d62",
+          "#8b7e83",
+          "#aca2a5",
+          "#cec7c9",
+          "#f0eeee"
+        ]
+      },
+      "blush-line": {
+        "role": "primary",
+        "displayName": "Blush line",
+        "canonical": "#ecbcd0",
+        "tonalRamp": [
+          "#14060c",
+          "#351b27",
+          "#593545",
+          "#7c5365",
+          "#9e7486",
+          "#bd9aa8",
+          "#dac2cb",
+          "#f4ecef"
+        ]
+      },
+      "plum": {
+        "role": "primary",
+        "displayName": "Plum",
+        "canonical": "#311433",
+        "tonalRamp": [
+          "#120712",
+          "#311c32",
+          "#533654",
+          "#755477",
+          "#967598",
+          "#b69ab7",
+          "#d5c2d5",
+          "#f2ecf2"
+        ]
+      },
+      "lavender": {
+        "role": "primary",
+        "displayName": "Lavender",
+        "canonical": "#ede8fd",
+        "tonalRamp": [
+          "#0c0a10",
+          "#26232e",
+          "#433f4f",
+          "#635e70",
+          "#847f91",
+          "#a6a2b2",
+          "#cac7d1",
+          "#efeef1"
+        ]
+      },
+      "lilac": {
+        "role": "neutral",
+        "displayName": "Lilac",
+        "canonical": "#f5f2ff",
+        "tonalRamp": [
+          "#0b0a0e",
+          "#26242b",
+          "#43404a",
+          "#625f6a",
+          "#83808b",
+          "#a6a3ad",
+          "#c9c8ce",
+          "#eeeef0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fffafb",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#272425",
+          "#444142",
+          "#646061",
+          "#858182",
+          "#a7a4a5",
+          "#cbc8c9",
+          "#efeeee"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#f6f2f8",
+        "tonalRamp": [
+          "#0c0b0c",
+          "#262427",
+          "#444145",
+          "#636065",
+          "#848186",
+          "#a7a4a8",
+          "#cac8cb",
+          "#efeeef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#eadfe8",
+        "tonalRamp": [
+          "#0d0a0d",
+          "#292328",
+          "#473f46",
+          "#675e66",
+          "#887f87",
+          "#aaa2a9",
+          "#ccc7cb",
+          "#efeeef"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong line",
+        "canonical": "#927f97",
+        "tonalRamp": [
+          "#0f0910",
+          "#2c202f",
+          "#4b3b4f",
+          "#6c5a71",
+          "#8d7b92",
+          "#ae9fb2",
+          "#cfc5d2",
+          "#f0edf1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#30152e",
+        "tonalRamp": [
+          "#110711",
+          "#311d2f",
+          "#533750",
+          "#755571",
+          "#967692",
+          "#b69bb3",
+          "#d5c3d2",
+          "#f2ecf1"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Secondary ink",
+        "canonical": "#59445c",
+        "tonalRamp": [
+          "#0f0811",
+          "#2d1f2f",
+          "#4d3a50",
+          "#6e5871",
+          "#8f7a92",
+          "#b09eb3",
+          "#d1c4d2",
+          "#f1edf1"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Muted ink",
+        "canonical": "#6a5871",
+        "tonalRamp": [
+          "#0f0811",
+          "#2c2030",
+          "#4b3b51",
+          "#6c5a73",
+          "#8d7b94",
+          "#ae9fb4",
+          "#cfc5d3",
+          "#f0edf2"
+        ]
+      },
+      "positive": {
+        "role": "secondary",
+        "displayName": "Green",
+        "canonical": "#158269",
+        "tonalRamp": [
+          "#000f0a",
+          "#012d22",
+          "#024e3e",
+          "#09725b",
+          "#3a957c",
+          "#71b5a0",
+          "#a9d4c6",
+          "#e5f2ed"
+        ]
+      },
+      "positive-ink": {
+        "role": "secondary",
+        "displayName": "Dark green",
+        "canonical": "#10644f",
+        "tonalRamp": [
+          "#000f09",
+          "#012d22",
+          "#064e3d",
+          "#22705b",
+          "#4d927c",
+          "#7cb2a0",
+          "#b0d2c5",
+          "#e6f1ed"
+        ]
+      },
+      "positive-soft": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "canonical": "#e5f7f0",
+        "tonalRamp": [
+          "#070c0b",
+          "#1e2824",
+          "#384640",
+          "#56655f",
+          "#778681",
+          "#9ca8a3",
+          "#c3cbc8",
+          "#ecefee"
+        ]
+      },
+      "pending": {
+        "role": "secondary",
+        "displayName": "Violet",
+        "canonical": "#7351bd",
+        "tonalRamp": [
+          "#0f0226",
+          "#2c0f58",
+          "#4a2788",
+          "#6a47b2",
+          "#8a6cd4",
+          "#aa95eb",
+          "#ccbff9",
+          "#efecfe"
+        ]
+      },
+      "pending-ink": {
+        "role": "secondary",
+        "displayName": "Dark violet",
+        "canonical": "#59389c",
+        "tonalRamp": [
+          "#0e0225",
+          "#2b1155",
+          "#492a85",
+          "#6949af",
+          "#896ed0",
+          "#a996e8",
+          "#cbc0f7",
+          "#efecfe"
+        ]
+      },
+      "pending-soft": {
+        "role": "secondary",
+        "displayName": "Pale violet",
+        "canonical": "#f1ecff",
+        "tonalRamp": [
+          "#0c0a10",
+          "#26232d",
+          "#433f4d",
+          "#635e6e",
+          "#847f8f",
+          "#a6a3b0",
+          "#cac7d1",
+          "#efeef1"
+        ]
+      },
+      "critical": {
+        "role": "secondary",
+        "displayName": "Crimson",
+        "canonical": "#b51a3a",
+        "tonalRamp": [
+          "#1e0003",
+          "#4b0211",
+          "#7f0323",
+          "#b21638",
+          "#d74a5a",
+          "#f17d84",
+          "#feb2b4",
+          "#ffe8e8"
+        ]
+      },
+      "critical-soft": {
+        "role": "secondary",
+        "displayName": "Pale crimson",
+        "canonical": "#ffe8ee",
+        "tonalRamp": [
+          "#0f090b",
+          "#2d2125",
+          "#4d3d41",
+          "#6f5b60",
+          "#907c82",
+          "#b1a0a4",
+          "#d1c6c9",
+          "#f1edee"
+        ]
+      },
+      "consult": {
+        "role": "secondary",
+        "displayName": "Consultation blue",
+        "canonical": "#4259a5",
+        "tonalRamp": [
+          "#040823",
+          "#131f51",
+          "#293b7f",
+          "#445ba8",
+          "#657ec9",
+          "#8ca3e2",
+          "#b8c8f2",
+          "#e9eefc"
+        ]
+      },
+      "consult-soft": {
+        "role": "secondary",
+        "displayName": "Pale blue",
+        "canonical": "#eaf0ff",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252d",
+          "#3d424d",
+          "#5c616e",
+          "#7d828f",
+          "#a1a5b0",
+          "#c6c9d0",
+          "#edeef1"
+        ]
+      },
+      "logo-ink": {
+        "role": "neutral",
+        "displayName": "Logo ink",
+        "canonical": "#11111f",
+        "tonalRamp": [
+          "#0a0a10",
+          "#23242f",
+          "#404050",
+          "#5f5f71",
+          "#808192",
+          "#a3a4b3",
+          "#c7c8d2",
+          "#eeeef1"
+        ]
+      },
+      "staff-active": {
+        "role": "neutral",
+        "displayName": "Active staff link",
+        "canonical": "#492956",
+        "tonalRamp": [
+          "#110616",
+          "#301a39",
+          "#52345e",
+          "#745282",
+          "#9574a3",
+          "#b599c1",
+          "#d4c1dc",
+          "#f2ecf5"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": {"displayName": "Display", "purpose": "Public headline with a phrase in ribbon pink."},
-      "numeral": {"displayName": "Numeral", "purpose": "Both five-year risk percentages, always the same size."},
-      "date": {"displayName": "Appointment date", "purpose": "Prominent date in the next step."},
-      "ledger": {"displayName": "Clinic figure", "purpose": "Counts and percentages beside their explanations."},
-      "headline": {"displayName": "Headline", "purpose": "Page title or patient greeting."},
-      "title": {"displayName": "Title", "purpose": "Panel heading, including the risk comparison."},
-      "subtitle": {"displayName": "Subtitle", "purpose": "Visit or report title and subsection heading."},
-      "body": {"displayName": "Body", "purpose": "Explanations and other running text."},
-      "label": {"displayName": "Label", "purpose": "Form labels and field legends."},
-      "small": {"displayName": "Small", "purpose": "Hints, notes and secondary details."},
-      "button": {"displayName": "Button", "purpose": "Standard patient and staff buttons."},
-      "field": {"displayName": "Field", "purpose": "Text in inputs, selects and text areas."},
-      "chip": {"displayName": "Chip", "purpose": "Localised risk level on a tinted background."},
-      "tab-active": {"displayName": "Active mobile tab", "purpose": "Selected destination in the patient tab bar."}
+      "display": {
+        "displayName": "Welcome question",
+        "purpose": "Russian opening question on wide screens."
+      },
+      "display-uz": {
+        "displayName": "Uzbek welcome question",
+        "purpose": "Wider wording fits beside the same portrait."
+      },
+      "numeral": {
+        "displayName": "Risk figures",
+        "purpose": "Five-year estimate and age average."
+      },
+      "date": {
+        "displayName": "Screening date",
+        "purpose": "Next screening or follow-up date."
+      },
+      "visit": {
+        "displayName": "Appointment",
+        "purpose": "Date and time on a booked visit."
+      },
+      "ledger": {
+        "displayName": "Clinic figure",
+        "purpose": "Counts and percentages in the statistics panel."
+      },
+      "headline": {
+        "displayName": "Page heading",
+        "purpose": "Page or workspace title."
+      },
+      "title": {
+        "displayName": "Panel heading",
+        "purpose": "A section within the page."
+      },
+      "subtitle": {
+        "displayName": "Subheading",
+        "purpose": "A study, visit or form subsection."
+      },
+      "choice": {
+        "displayName": "Task title",
+        "purpose": "First line of a welcome link."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations, instructions and table rows."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Visible label above an input."
+      },
+      "small": {
+        "displayName": "Supporting text",
+        "purpose": "Hints, notes and supporting details."
+      },
+      "button": {
+        "displayName": "Action",
+        "purpose": "Standard action label."
+      },
+      "button-quiet": {
+        "displayName": "Quiet action",
+        "purpose": "Lower-priority action in appointment details."
+      },
+      "field": {
+        "displayName": "Field value",
+        "purpose": "Entered or selected content."
+      },
+      "chip": {
+        "displayName": "Risk label",
+        "purpose": "Short, localised risk description."
+      },
+      "tab-active": {
+        "displayName": "Current mobile tab",
+        "purpose": "Current destination under its icon."
+      }
     },
     "shadows": [
-      {"name": "inset-ring", "value": "inset 0 0 0 1px var(--line-strong)", "purpose": "Outline for a ghost button."},
-      {"name": "choice-ring", "value": "inset 0 0 0 1px var(--action)", "purpose": "Extra inner edge on a selected answer or time."},
-      {"name": "slot-ring", "value": "inset 0 0 0 1.5px var(--line-strong)", "purpose": "An available slot in a capacity strip."},
-      {"name": "waiting-ring", "value": "inset 0 0 0 2px var(--pending)", "purpose": "A waiting status beside its label."},
-      {"name": "focus-halo", "value": "0 0 0 3px var(--blush)", "purpose": "Focused fields and confirmed appointment marks."}
+      {
+        "name": "task-link",
+        "value": "0 9px 22px #49325712",
+        "purpose": "Hover or focus on a welcome link."
+      },
+      {
+        "name": "example",
+        "value": "0 16px 40px -18px rgb(116 21 56 / 18%)",
+        "purpose": "Interactive example in the public walkthrough."
+      },
+      {
+        "name": "menu",
+        "value": "0 12px 32px #35142c1c",
+        "purpose": "Account or language menu."
+      },
+      {
+        "name": "navigation",
+        "value": "0 1rem 1.75rem -1rem rgb(28 23 44 / 15%)",
+        "purpose": "Expanded public navigation on narrow screens."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px var(--blush, #fff0f5)",
+        "purpose": "Halo outside the rose field border."
+      },
+      {
+        "name": "selected",
+        "value": "inset 0 0 0 1px var(--action, #cf1457)",
+        "purpose": "Reinforces a selected answer or time."
+      }
     ],
     "motion": [
-      {"name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Shared timing curve for controls."},
-      {"name": "button", "value": "160ms", "purpose": "Button background and press transitions."},
-      {"name": "press", "value": "scale(0.98)", "purpose": "Button press feedback."},
-      {"name": "field", "value": "140ms", "purpose": "Input borders and focus halos, tile borders and fills."},
-      {"name": "row", "value": "120ms", "purpose": "Staff table hover fill."},
-      {"name": "shimmer", "value": "1.4s linear infinite", "purpose": "Only while an image is loading."},
-      {"name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Disable animations and transitions. Smooth scrolling requires no motion preference."}
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared easing for controls and transitions."
+      },
+      {
+        "name": "field",
+        "value": "140ms",
+        "purpose": "Border and focus halo on inputs."
+      },
+      {
+        "name": "button",
+        "value": "160ms",
+        "purpose": "Solid button fill and pressed scale."
+      },
+      {
+        "name": "task",
+        "value": "240ms",
+        "purpose": "Lift a welcome link and move its arrow."
+      },
+      {
+        "name": "task-entry",
+        "value": "460ms",
+        "purpose": "Stagger the three task links by 65ms when motion is enabled."
+      },
+      {
+        "name": "answer",
+        "value": "300ms",
+        "purpose": "Expand or collapse a question."
+      },
+      {
+        "name": "tour",
+        "value": "540ms",
+        "purpose": "Move the progress line to the current example."
+      },
+      {
+        "name": "ribbon",
+        "value": "1s",
+        "purpose": "Trace the final ribbon once when motion is enabled."
+      }
     ],
     "breakpoints": [
-      {"name": "staff-columns", "value": "70rem"},
-      {"name": "public-header", "value": "64rem"},
-      {"name": "patient-header", "value": "60rem"},
-      {"name": "staff-header", "value": "59.99rem"},
-      {"name": "single-column", "value": "48rem"},
-      {"name": "staff-navigation", "value": "40rem"},
-      {"name": "public-actions", "value": "32rem"},
-      {"name": "questionnaire-actions", "value": "30rem"},
-      {"name": "compact", "value": "23rem"}
+      {
+        "name": "small-panels",
+        "value": "23rem"
+      },
+      {
+        "name": "compact-header",
+        "value": "23.875rem"
+      },
+      {
+        "name": "compact-tour",
+        "value": "26.5rem"
+      },
+      {
+        "name": "stacked-quiz",
+        "value": "30rem"
+      },
+      {
+        "name": "compact-sign-in",
+        "value": "32rem"
+      },
+      {
+        "name": "compact-staff",
+        "value": "40rem"
+      },
+      {
+        "name": "compact-welcome",
+        "value": "48rem"
+      },
+      {
+        "name": "stacked-schedule",
+        "value": "55rem"
+      },
+      {
+        "name": "wide-patient",
+        "value": "60rem"
+      },
+      {
+        "name": "public-menu",
+        "value": "64rem"
+      },
+      {
+        "name": "wrapped-staff",
+        "value": "67rem"
+      },
+      {
+        "name": "stacked-workspace",
+        "value": "70rem"
+      },
+      {
+        "name": "compact-account",
+        "value": "80rem"
+      },
+      {
+        "name": "wide-portrait",
+        "value": "112rem"
+      }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Rose action for the next step of a questionnaire.",
-      "html": "<button class=\"ds-primary\" lang=\"ru\" type=\"button\">Далее</button>",
-      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: var(--r-ctl, 12px); background: var(--action, #cc244f); color: #fff; font: 650 1rem/1.2 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));  } .ds-primary:hover { color: var(--surface, #fff); background: var(--action-hover, #ad143e); } .ds-primary:active { transform: scale(0.98); } .ds-primary:disabled { background: var(--line, #e4e3eb); color: var(--ink-2, #4e4d60); cursor: not-allowed; transform: none; } .ds-primary:focus-visible { outline: 3px solid var(--action, #cc244f); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-primary { transition: none; } }"
+      "description": "Continue to the next assessment question.",
+      "html": "<button class=\"ds-primary\" type=\"button\" lang=\"ru\">Далее</button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 2rem; background: var(--action, #cf1457); color: #fff; font: 570 1rem/1.25 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-primary:hover:not(:disabled) { color: var(--surface, #fff); background: var(--action-hover, #a80e47); } .ds-primary:active:not(:disabled) { transform: scale(0.98); } .ds-primary:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } .ds-primary:disabled { background: var(--line, #eadfe8); color: var(--ink-2, #59445c); cursor: not-allowed; transform: none; } @media (prefers-reduced-motion: reduce) { .ds-primary { transition: none; } }"
     },
     {
-      "name": "Ghost Button",
+      "name": "Staff button",
+      "kind": "button",
+      "refersTo": "button-staff",
+      "description": "Add times to the daily schedule.",
+      "html": "<button class=\"ds-staff\" type=\"button\" lang=\"ru\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5v14\"/><path d=\"M5 12h14\"/></svg>Добавить время</button>",
+      "css": ".ds-staff { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 2rem; background: var(--action, #cf1457); color: #fff; font: 570 1rem/1.25 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--plum, #311433); } .ds-staff:hover:not(:disabled) { color: var(--surface, #fff); background: var(--action-hover, #a80e47); } .ds-staff:active:not(:disabled) { transform: scale(0.98); } .ds-staff:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } .ds-staff:disabled { background: var(--line, #eadfe8); color: var(--ink-2, #59445c); cursor: not-allowed; transform: none; } @media (prefers-reduced-motion: reduce) { .ds-staff { transition: none; } }"
+    },
+    {
+      "name": "Ghost button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Outlined secondary action for moving back.",
-      "html": "<button class=\"ds-ghost\" lang=\"ru\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5.5\"/><path d=\"m11 6-6 6 6 6\"/></svg>Назад</button>",
-      "css": ".ds-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: var(--r-ctl, 12px); background: var(--action, #cc244f); color: #fff; font: 650 1rem/1.2 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--ink, #11111f); box-shadow: inset 0 0 0 1px var(--line-strong, #918e9f); } .ds-ghost:hover { color: var(--action, #cc244f); background: var(--blush, #fff0f4); box-shadow: inset 0 0 0 1.5px var(--action, #cc244f); } .ds-ghost:active { transform: scale(0.98); } .ds-ghost:disabled { background: var(--line, #e4e3eb); color: var(--ink-2, #4e4d60); cursor: not-allowed; transform: none; } .ds-ghost:focus-visible { outline: 3px solid var(--action, #cc244f); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-ghost { transition: none; } }"
+      "description": "Return to the previous question.",
+      "html": "<button class=\"ds-ghost\" type=\"button\" lang=\"ru\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M19 12H5.5\"/><path d=\"m11 6-6 6 6 6\"/></svg>Назад</button>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 2rem; background: var(--action, #cf1457); color: #fff; font: 570 1rem/1.25 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--ink, #30152e); box-shadow: inset 0 0 0 1px var(--line-strong, #927f97); } .ds-ghost:hover:not(:disabled) { color: var(--action, #cf1457); background: var(--blush, #fff0f5); box-shadow: inset 0 0 0 1.5px var(--action, #cf1457); } .ds-ghost:active:not(:disabled) { transform: scale(0.98); } .ds-ghost:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } .ds-ghost:disabled { cursor: not-allowed; transform: none; } @media (prefers-reduced-motion: reduce) { .ds-ghost { transition: none; } }"
     },
     {
-      "name": "Danger Button",
+      "name": "Danger button",
       "kind": "button",
       "refersTo": "button-danger",
-      "description": "Crimson text and a fine border for cancellation.",
-      "html": "<button class=\"ds-danger\" lang=\"ru\" type=\"button\">Отменить запись</button>",
-      "css": ".ds-danger { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: var(--r-ctl, 12px); background: var(--action, #cc244f); color: #fff; font: 650 1rem/1.2 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--critical, #b51a3a); box-shadow: inset 0 0 0 1.5px var(--blush-line, #f7bdcc); } .ds-danger:hover { background: var(--critical-soft, #ffe8ee); color: var(--critical, #b51a3a); } .ds-danger:active { transform: scale(0.98); } .ds-danger:disabled { background: var(--line, #e4e3eb); color: var(--ink-2, #4e4d60); cursor: not-allowed; transform: none; } .ds-danger:focus-visible { outline: 3px solid var(--action, #cc244f); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-danger { transition: none; } }"
+      "description": "Cancel an upcoming visit from the patient account.",
+      "html": "<button class=\"ds-danger\" type=\"button\" lang=\"ru\">Отменить запись</button>",
+      "css": ".ds-danger { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 2rem; background: var(--action, #cf1457); color: #fff; font: 570 1rem/1.25 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--critical, #b51a3a); box-shadow: inset 0 0 0 1.5px var(--blush-line, #ecbcd0); } .ds-danger:hover:not(:disabled) { background: var(--critical-soft, #ffe8ee); color: var(--critical, #b51a3a); } .ds-danger:active:not(:disabled) { transform: scale(0.98); } .ds-danger:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } .ds-danger:disabled { cursor: not-allowed; transform: none; } @media (prefers-reduced-motion: reduce) { .ds-danger { transition: none; } }"
     },
     {
-      "name": "Quiet Button",
+      "name": "Quiet button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Compact action for removing an available slot.",
-      "html": "<button class=\"ds-quiet\" lang=\"ru\" type=\"button\">Убрать</button>",
-      "css": ".ds-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: var(--r-ctl, 12px); background: var(--action, #cc244f); color: #fff; font: 650 1rem/1.2 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--ink-2, #4e4d60); box-shadow: none; font-weight: 550; min-height: 2.25rem; padding: 0.375rem 0.875rem; font-size: 0.875rem; border-radius: 10px; } .ds-quiet:hover { background: var(--ground, #f8f8fb); color: var(--ink, #11111f); } .ds-quiet:active { transform: scale(0.98); } .ds-quiet:disabled { background: var(--line, #e4e3eb); color: var(--ink-2, #4e4d60); cursor: not-allowed; transform: none; } .ds-quiet:focus-visible { outline: 3px solid var(--action, #cc244f); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-quiet { transition: none; } }"
+      "description": "Secondary option beneath the main appointment action.",
+      "html": "<button class=\"ds-quiet\" type=\"button\" lang=\"ru\">Отменить запись</button>",
+      "css": ".ds-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 2rem; background: var(--action, #cf1457); color: #fff; font: 570 1rem/1.25 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--ink-2, #59445c); box-shadow: none; font-weight: 550; } .ds-quiet:hover:not(:disabled) { background: var(--ground, #f6f2f8); color: var(--ink, #30152e); } .ds-quiet:active:not(:disabled) { transform: scale(0.98); } .ds-quiet:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } .ds-quiet:disabled { cursor: not-allowed; transform: none; } @media (prefers-reduced-motion: reduce) { .ds-quiet { transition: none; } }"
     },
     {
-      "name": "Text Field",
+      "name": "Text field",
       "kind": "input",
       "refersTo": "input",
-      "description": "A label above an outlined field with a blush halo on focus.",
-      "html": "<label lang=\"ru\" class=\"ds-field\"><span>Имя</span><input type=\"text\" autocomplete=\"off\"></label>",
-      "css": ".ds-field { display: grid; gap: 0.375rem; color: var(--ink, #11111f); font: 600 0.9375rem/1.5 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); } .ds-field input { min-width: 0; width: 100%; min-height: 3rem; padding: 0.625rem 0.875rem; border: 1.5px solid var(--line-strong, #918e9f); border-radius: var(--r-ctl, 12px); background: var(--surface, #fff); color: var(--ink, #11111f); font: 400 1rem/1.4 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); transition: border-color 140ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 140ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-field input:hover { border-color: var(--ink-3, #69677b); } .ds-field input:focus { outline: none; border-color: var(--action, #cc244f); box-shadow: 0 0 0 3px var(--blush, #fff0f4); } .ds-field input:disabled { background: var(--ground, #f8f8fb); color: var(--ink-3, #69677b); } .ds-field input:focus-visible { outline: none; border-color: var(--action, #cc244f); box-shadow: 0 0 0 3px var(--blush, #fff0f4); } .ds-field input::placeholder { color: var(--ink-3, #69677b); } @media (prefers-reduced-motion: reduce) { .ds-field input { transition: none; } }"
+      "description": "Phone number field in the clinic form.",
+      "html": "<label lang=\"ru\" class=\"ds-field\">Номер телефона<input type=\"tel\" value=\"+998\" autocomplete=\"off\"></label>",
+      "css": ".ds-field { min-width: 0; display: grid; gap: 0.375rem; font: 600 0.9375rem/1.45 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); color: var(--ink, #30152e); letter-spacing: -0.015em; } .ds-field input { min-width: 0; width: 100%; min-height: 3rem; padding: 0.625rem 0.875rem; border: 1.5px solid var(--line-strong, #927f97); border-radius: var(--r-ctl, 14px); background: var(--surface, #fff); color: var(--ink, #30152e); font: 400 1rem/1.4 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); transition: border-color 140ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 140ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); caret-color: var(--action, #cf1457); box-sizing: border-box; } .ds-field input:hover { border-color: var(--ink-3, #6a5871); } .ds-field input:focus, .ds-field input:focus-visible { outline: none; border-color: var(--action, #cf1457); box-shadow: 0 0 0 3px var(--blush, #fff0f5); } .ds-field input:disabled { background: var(--ground, #f6f2f8); color: var(--ink-3, #6a5871); } @media (prefers-reduced-motion: reduce) { .ds-field input { transition: none; } }"
     },
     {
-      "name": "Level Chips",
+      "name": "Risk labels",
       "kind": "chip",
       "refersTo": "chip-low",
-      "description": "Each risk level has a label and its own status tint.",
-      "html": "<div lang=\"ru\" class=\"ds-chips\"><span class=\"ds-chip ds-low\">низкий</span><span class=\"ds-chip ds-medium\">средний</span><span class=\"ds-chip ds-high\">высокий</span><span class=\"ds-chip ds-refer\">нужна консультация врача</span></div>",
-      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-chip { display: inline-flex; max-width: 100%; text-align: center; line-height: 1.25; align-items: center; gap: 0.375rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 650; font-size: 0.9375rem; font-family: var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); } .ds-low { background: var(--positive-soft, #e5f7f0); color: var(--positive-ink, #10644f); } .ds-medium { background: var(--pending-soft, #f1ecff); color: var(--pending-ink, #59389c); } .ds-high { background: var(--critical-soft, #ffe8ee); color: var(--critical, #b51a3a); } .ds-refer { background: var(--consult-soft, #eaf0ff); color: var(--consult, #4259a5); }"
+      "description": "The four risk states keep their labels in every colour.",
+      "html": "<div class=\"ds-levels\" lang=\"ru\"><span class=\"ds-low\">низкий</span><span class=\"ds-medium\">средний</span><span class=\"ds-high\">высокий</span><span class=\"ds-refer\">нужна консультация врача</span></div>",
+      "css": ".ds-levels { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.015em; } .ds-levels span { display: inline-flex; max-width: 100%; text-align: center; line-height: 1.25; align-items: center; gap: 0.375rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 650; font-size: 0.9375rem; box-sizing: border-box; overflow-wrap: anywhere; } .ds-levels .ds-low { background: var(--positive-soft, #e5f7f0); color: var(--positive-ink, #10644f); } .ds-levels .ds-medium { background: var(--pending-soft, #f1ecff); color: var(--pending-ink, #59389c); } .ds-levels .ds-high { background: var(--critical-soft, #ffe8ee); color: var(--critical, #b51a3a); } .ds-levels .ds-refer { background: var(--consult-soft, #eaf0ff); color: var(--consult, #4259a5); }"
     },
     {
-      "name": "Next Step",
-      "kind": "card",
-      "refersTo": "next-step",
-      "description": "A reminder date, a brief explanation and a single booking action.",
-      "html": "<section lang=\"ru\" class=\"ds-next\"><h2>Следующая маммография</h2><div class=\"ds-date\">12 декабря 2027</div><p>В этот день пришлём напоминание.</p><button type=\"button\" class=\"ds-book\">Записаться к врачу</button></section>",
-      "css": ".ds-next { font: 400 1rem/1.5 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); color: var(--ink, #11111f); background: var(--blush, #fff0f4); border: 1px solid var(--blush-line, #f7bdcc); border-radius: var(--r-panel, 16px); padding: 1.375rem 1.25rem; } .ds-next h2 { margin: 0; font-family: var(--display, 'Manrope Variable', 'Golos Text Variable', sans-serif); line-height: 1.2; text-wrap: balance; letter-spacing: -0.025em; overflow-wrap: anywhere; font-size: 1.25rem; font-weight: 760; font-size: 1.375rem; } .ds-date { font: 760 clamp(1.625rem, 1.4rem + 1.8vw, 2.25rem)/1.15 var(--display, 'Manrope Variable', 'Golos Text Variable', sans-serif); letter-spacing: -0.03em; margin-top: 0.625rem; font-variant-numeric: tabular-nums; } .ds-next p { margin: 0; margin-top: 0.625rem; color: var(--ink-2, #4e4d60); text-wrap: pretty; } .ds-book { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: var(--r-ctl, 12px); background: var(--action, #cc244f); color: #fff; font: 650 1rem/1.2 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));  } .ds-book:hover { color: var(--surface, #fff); background: var(--action-hover, #ad143e); } .ds-book:active { transform: scale(0.98); } .ds-book:disabled { background: var(--line, #e4e3eb); color: var(--ink-2, #4e4d60); cursor: not-allowed; transform: none; } .ds-book:focus-visible { outline: 3px solid var(--action, #cc244f); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-book { transition: none; } }.ds-next .ds-book { margin-top: 1.25rem; width: 100%; } @media (min-width: 60rem) { .ds-next { padding: 1.625rem 1.5rem; } .ds-next .ds-book { width: auto; } } @media (max-width: 23rem) { .ds-next { padding: 1rem; } }"
-    },
-    {
-      "name": "Risk Summary",
-      "kind": "card",
-      "refersTo": "risk-value",
-      "description": "A sample five-year estimate beside the age average, with a written comparison.",
-      "html": "<section lang=\"ru\" class=\"ds-risk\"><div class=\"ds-heading\"><h2>Риск на 5 лет</h2><span class=\"ds-level\">высокий</span></div><dl><div><dt>У вас</dt><dd>1,9%</dd></div><div><dt>В среднем</dt><dd>1,3%</dd></div></dl><p>В 1,5 раза выше среднего для вашего возраста</p></section>",
-      "css": ".ds-risk { font: 400 1rem/1.5 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); color: var(--ink, #11111f); min-width: 0; background: var(--surface, #fff); border-radius: var(--r-panel, 16px); padding: 1.25rem; border: 1px solid var(--line, #e4e3eb); } .ds-risk h2 { margin: 0; font-family: var(--display, 'Manrope Variable', 'Golos Text Variable', sans-serif); line-height: 1.2; text-wrap: balance; letter-spacing: -0.025em; overflow-wrap: anywhere; font-size: 1.25rem; font-weight: 760; } .ds-heading { display: flex; align-items: center; gap: 0.625rem 1rem; justify-content: space-between; flex-wrap: wrap; } .ds-level { display: inline-flex; max-width: 100%; text-align: center; line-height: 1.25; align-items: center; gap: 0.375rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 650; font-size: 0.9375rem; font-family: var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); background: var(--critical-soft, #ffe8ee); color: var(--critical, #b51a3a); } .ds-risk dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 1.25rem 0 1rem; } .ds-risk dl dt { font-size: 0.9375rem; font-weight: 550; color: var(--ink-2, #4e4d60); } .ds-risk dl dd { margin: 0.25rem 0 0; font: 780 clamp(1.75rem, 7.75vw, 2.75rem)/1.1 var(--display, 'Manrope Variable', 'Golos Text Variable', sans-serif); font-variant-numeric: tabular-nums; letter-spacing: -0.035em; } .ds-risk dl div + div { border-left: 1px solid var(--line, #e4e3eb); padding-left: clamp(1rem, 4vw, 2rem); color: var(--ink-2, #4e4d60); } .ds-risk p { margin: 0; font-weight: 600; } @media (min-width: 60rem) { .ds-risk { padding: 1.5rem; } } @media (max-width: 23rem) { .ds-risk { padding: 1rem; } }"
-    },
-    {
-      "name": "Capacity Strip and Status Marks",
-      "kind": "custom",
-      "description": "A sample schedule with the occupied count and the status of each slot.",
-      "html": "<section class=\"ds-day\" lang=\"ru\"><span>занято 4 из 5</span><div class=\"ds-capacity\" aria-hidden=\"true\"><i class=\"ds-completed\"></i><i class=\"ds-confirmed\"></i><i class=\"ds-booked\"></i><i class=\"ds-no_show\"></i><i class=\"ds-cancelled\"></i><i class=\"ds-free\"></i></div><div class=\"ds-statuses\"><span class=\"ds-state\"><i class=\"ds-mark ds-done\" aria-hidden=\"true\"></i>приём состоялся</span><span class=\"ds-state\"><i class=\"ds-mark ds-now\" aria-hidden=\"true\"></i>подтверждено</span><span class=\"ds-state\"><i class=\"ds-mark ds-wait\" aria-hidden=\"true\"></i>ждёт подтверждения клиники</span><span class=\"ds-state\"><i class=\"ds-mark ds-urgent\" aria-hidden=\"true\"></i>не пришла</span><span class=\"ds-state\"><i class=\"ds-mark ds-struck\" aria-hidden=\"true\"></i>отменено</span><span class=\"ds-state\"><i class=\"ds-mark ds-idle\" aria-hidden=\"true\"></i>свободно</span></div></section>",
-      "css": ".ds-day { font: 400 0.875rem/1.5 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); color: var(--ink-2, #4e4d60); } .ds-capacity { display: flex; gap: 3px; height: 0.75rem; margin-bottom: 0.75rem; margin-top: 0.5rem; } .ds-capacity i { flex: 1; border-radius: 3px; background: var(--surface, #fff); box-shadow: inset 0 0 0 1.5px var(--line-strong, #918e9f); } .ds-statuses { display: grid; gap: 0.375rem; color: var(--ink, #11111f); font-size: 0.9375rem; } .ds-state { display: inline-flex; align-items: center; gap: 0.5rem; } .ds-mark { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; flex: none; vertical-align: -0.05em; } .ds-capacity .ds-completed { background: var(--positive, #158269); box-shadow: none; } .ds-mark.ds-done { background: var(--positive, #158269); } .ds-capacity .ds-confirmed { background: var(--ink, #11111f); box-shadow: none; } .ds-mark.ds-now { background: var(--action, #cc244f); box-shadow: 0 0 0 3px var(--blush, #fff0f4); } .ds-capacity .ds-booked { background: var(--pending, #7351bd); box-shadow: none; } .ds-mark.ds-wait { box-shadow: inset 0 0 0 2px var(--pending, #7351bd); } .ds-capacity .ds-no_show { background: var(--critical, #b51a3a); box-shadow: none; } .ds-mark.ds-urgent { background: var(--critical, #b51a3a); } .ds-capacity .ds-cancelled { background: repeating-linear-gradient(135deg, var(--line, #e4e3eb) 0 3px, var(--surface, #fff) 3px 6px); box-shadow: none; } .ds-mark.ds-struck { box-shadow: inset 0 0 0 2px var(--ink-3, #69677b); background: linear-gradient(135deg, transparent 44%, var(--ink-3, #69677b) 44% 56%, transparent 56%); } .ds-mark.ds-idle { box-shadow: inset 0 0 0 2px var(--line-strong, #918e9f); }"
-    },
-    {
-      "name": "Staff Rail",
+      "name": "Staff navigation",
       "kind": "nav",
-      "refersTo": "rail-link-active",
-      "description": "The active section uses blush and a rose count badge on a white rail.",
-      "html": "<nav class=\"ds-rail\" lang=\"ru\" aria-label=\"Кабинет врача\"><a href=\"#image\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 3.5h16a.5.5 0 0 1 .5.5v16a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z\"/><path d=\"M9 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z\"/><path d=\"m20.5 15-5-5L4 20.5\"/></svg>Снимки<span class=\"ds-count\">2</span></a><a href=\"#flag\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 21V3.5\"/><path d=\"M5.5 4h12l-2.5 4.5 2.5 4.5h-12\"/></svg>Дообследование<span class=\"ds-count\">2</span></a><a href=\"#users\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z\"/><path d=\"M2.5 20.5a6.5 6.5 0 0 1 13 0\"/><path d=\"M16 4.6a3.5 3.5 0 0 1 0 6.8\"/><path d=\"M18.5 14.6a6.5 6.5 0 0 1 3 5.9\"/></svg>Пациентки</a><a href=\"#clock\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"/><path d=\"M12 7.5V12l3 2\"/></svg>Расписание</a></nav>",
-      "css": ".ds-rail { display: grid; gap: 0.375rem; background: var(--surface, #fff); border-right: 1px solid var(--line, #e4e3eb); padding: 1.5rem 1rem; max-width: 14rem; font: 400 1rem/1.5 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); } .ds-rail a { display: flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.5rem 0.75rem; border-radius: var(--r-ctl, 12px); color: var(--ink-2, #4e4d60); text-decoration: none; font-weight: 550; font-size: 0.9375rem; } .ds-rail a:hover { background: var(--ground, #f8f8fb); color: var(--ink, #11111f); } .ds-rail a[aria-current] { background: var(--blush, #fff0f4); color: var(--action-hover, #ad143e); font-weight: 650; } .ds-count { margin-left: auto; min-width: 1.5rem; padding: 0.1875rem 0.4375rem; border-radius: 2rem; background: var(--ground, #f8f8fb); color: var(--ink, #11111f); font: 650 0.8125rem/1.4 var(--text, 'Golos Text Variable', 'Segoe UI', sans-serif); text-align: center; } .ds-rail a[aria-current] .ds-count { background: var(--action, #cc244f); color: var(--surface, #fff); } .ds-rail a:focus-visible { outline: 3px solid var(--action, #cc244f); outline-offset: 3px; }"
+      "refersTo": "staff-link-active",
+      "description": "The current section uses lavender. Blush badges count items that need attention.",
+      "html": "<nav class=\"ds-staff-nav\" lang=\"ru\" aria-label=\"Кабинет врача\"><a href=\"#ds-studies\">Снимки<span>2</span></a><a href=\"#ds-patients\">Пациентки</a><a href=\"#ds-followups\">Дообследование<span>2</span></a><a href=\"#ds-schedule\" aria-current=\"page\">Расписание</a></nav>",
+      "css": ".ds-staff-nav { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; color: var(--ink, #30152e); background: var(--surface, #fff); font: 450 1rem/1.45 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.015em; } .ds-staff-nav a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; min-height: 2.75rem; color: var(--ink, #30152e); font-weight: 525; border-radius: 2rem; text-decoration: none; white-space: nowrap; box-sizing: border-box; } .ds-staff-nav a:hover { background: var(--ground, #f6f2f8); } .ds-staff-nav a[aria-current] { background: var(--lavender, #ede8fd); color: #492956; } .ds-staff-nav span { min-width: 1.375rem; padding-inline: 0.25rem; border-radius: 1rem; text-align: center; background: var(--blush, #fff0f5); color: var(--action-hover, #a80e47); font: 610 0.875rem/1.375rem var(--text, 'Onest Variable', 'Segoe UI', sans-serif); box-sizing: border-box; } .ds-staff-nav a:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } @media (max-width: 40rem) { .ds-staff-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); } .ds-staff-nav a { font-size: 0.875rem; padding-inline: 0.5rem; justify-content: center; overflow-wrap: anywhere; text-align: center; white-space: normal; } }"
+    },
+    {
+      "name": "Welcome choices",
+      "kind": "custom",
+      "refersTo": "start-choice",
+      "description": "Three whole-row links for the assessment, booking and results.",
+      "html": "<div class=\"ds-tasks\" lang=\"ru\"><a href=\"#ds-risk\"><span class=\"ds-symbol\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 20S2.5 15 2.5 8.5C2.5 3.8 8 1.5 12 6c4-4.5 9.5-2.2 9.5 2.5C21.5 15 12 20 12 20Z\"/><path d=\"M6.5 11.5h3L11 9l2 5 1.5-2.5H17\"/></svg></span><span class=\"ds-copy\"><b>Узнать свой риск</b><small>Короткая анкета на 3 минуты</small></span><span class=\"ds-arrow\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h13.5\"/><path d=\"m13 6 6 6-6 6\"/></svg></span></a><a href=\"#ds-visit\"><span class=\"ds-symbol\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 6.5h16a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1z\"/><path d=\"M8 3.5v5\"/><path d=\"M16 3.5v5\"/><path d=\"M3 11h18\"/><path d=\"M8 15h.2M12 15h.2M16 15h.2\"/></svg></span><span class=\"ds-copy\"><b>Записаться к врачу</b><small>Выбрать клинику и время</small></span><span class=\"ds-arrow\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h13.5\"/><path d=\"m13 6 6 6-6 6\"/></svg></span></a><a href=\"#ds-results\"><span class=\"ds-symbol\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14 3.5H6.5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8z\"/><path d=\"M14 3.5V8h4.5\"/><path d=\"M8 12h8M8 16h5\"/></svg></span><span class=\"ds-copy\"><b>Посмотреть результаты</b><small>Снимки и заключение врача</small></span><span class=\"ds-arrow\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h13.5\"/><path d=\"m13 6 6 6-6 6\"/></svg></span></a></div>",
+      "css": ".ds-tasks { display: grid; gap: 0.875rem; font: 450 1rem/1.45 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.015em; padding: 1rem; max-width: 39rem; background: var(--lavender, #ede8fd); } .ds-tasks a { display: flex; align-items: center; gap: clamp(0.75rem, 1.47vw, 1.1875rem); min-height: 5.875rem; padding: 1rem clamp(1rem, 1.78vw, 1.4375rem); background: var(--surface, #fff); color: var(--ink, #30152e); text-decoration: none; border-radius: 1.25rem; transition: box-shadow 220ms, transform 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); box-sizing: border-box; } .ds-copy { display: grid; gap: 0.1875rem; min-width: 0; overflow-wrap: anywhere; } .ds-copy b { line-height: 1.35; font-size: clamp(1.0625rem, 1.63vw, 1.3125rem); font-weight: 665; letter-spacing: -0.03em; } .ds-copy small { font-size: 1rem; color: var(--ink-3, #6a5871); font-weight: 440; line-height: 1.35; } .ds-symbol, .ds-arrow { flex: none; display: grid; place-items: center; border-radius: 50%; } .ds-symbol { width: 3.25rem; height: 3.25rem; background: var(--blush, #fff0f5); color: #c51c50; } .ds-symbol svg { width: 1.6875rem; height: 1.6875rem; } .ds-tasks a:nth-child(2) .ds-symbol { background: #eee8ff; color: #624899; } .ds-tasks a:last-child .ds-symbol { background: #f9edff; color: #8c3e85; } .ds-arrow { margin-left: auto; background: #f5f1f8; width: 2.6875rem; height: 2.6875rem; } .ds-tasks a:first-child .ds-arrow, .ds-tasks a:is(:hover,:focus-visible) .ds-arrow { background: var(--action, #cf1457); color: white; } .ds-tasks a:is(:hover,:focus-visible) { box-shadow: 0 9px 22px #49325712; transform: translateY(-2px); } .ds-tasks a:active { transform: scale(0.99); } .ds-tasks a:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } .ds-arrow svg { transition: transform 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-tasks a:hover .ds-arrow svg { transform: translateX(0.1875rem); } @media (max-width: 48rem) { .ds-tasks { gap: 0.625rem; } .ds-tasks a { min-height: 5.25rem; padding: 0.875rem; border-radius: 1.125rem; } .ds-symbol { width: 2.75rem; height: 2.75rem; } .ds-symbol svg { width: 1.4375rem; height: 1.4375rem; } .ds-arrow { width: 2.25rem; height: 2.25rem; } .ds-copy small { font-size: 0.875rem; } }@media (prefers-reduced-motion: reduce) { .ds-tasks a, .ds-arrow svg { transition: none; } }"
+    },
+    {
+      "name": "Confirmed visit",
+      "kind": "card",
+      "refersTo": "booked-visit",
+      "description": "A booked appointment with a status, date, clinic and full-width action.",
+      "html": "<section class=\"ds-visit\" lang=\"ru\"><div class=\"ds-status\"><svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg>Визит подтверждён</div><h2>17 марта в 14:00</h2><p>Демо-клиника, Ташкент</p><a class=\"ds-open\" href=\"#ds-visit\">Посмотреть запись<svg width=\"1.375rem\" height=\"1.375rem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h13.5\"/><path d=\"m13 6 6 6-6 6\"/></svg></a></section>",
+      "css": ".ds-visit { background: var(--surface, #fff); border: 1px solid var(--line, #eadfe8); border-radius: 1.5rem; padding: 1.1875rem 1.3125rem 1.3125rem; color: var(--ink, #30152e); font: 450 1rem/1.45 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.015em; } .ds-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #653a77; font-weight: 550; } .ds-status svg { width: 1.375rem; height: 1.375rem; border-radius: 50%; background: #eddef6; padding: 0.2rem; stroke-width: 2.5; box-sizing: border-box; } .ds-visit h2 { font-family: var(--display, 'Unbounded Variable', 'Onest Variable', sans-serif); line-height: 1.2; text-wrap: balance; letter-spacing: -0.025em; overflow-wrap: anywhere; margin: 0.9375rem 0 0; font-size: clamp(1.3125rem, 2.3vw, 1.75rem); font-weight: 555; } .ds-visit p { margin: 0; overflow-wrap: anywhere; margin-top: 0.375rem; font-size: 0.9375rem; color: var(--ink-3, #6a5871); } .ds-open { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.375rem; border: 0; border-radius: 2rem; background: var(--action, #cf1457); color: #fff; font: 570 1rem/1.25 var(--text, 'Onest Variable', 'Segoe UI', sans-serif); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); margin-top: 1.125rem; width: 100%; gap: 1.375rem; box-sizing: border-box; } .ds-open:hover:not(:disabled) { color: var(--surface, #fff); background: var(--action-hover, #a80e47); } .ds-open:active:not(:disabled) { transform: scale(0.98); } .ds-open:focus-visible { outline: 3px solid var(--action, #cf1457); outline-offset: 3px; } .ds-open:disabled { background: var(--line, #eadfe8); color: var(--ink-2, #59445c); cursor: not-allowed; transform: none; } @media (prefers-reduced-motion: reduce) { .ds-open { transition: none; } } .ds-open svg { width: 1.1875rem; } @media (max-width: 59.99rem) { .ds-visit h2 { font-size: 1.3125rem; } }"
     }
   ],
   "narrative": {
-    "northStar": "The Crowned Ribbon",
-    "overview": "Chance pairs a pink ribbon with an ink crown and geometric lettering. The white header carries that mark across the public pages, the patient account and the clinical workspace. The illustration of two women embracing brings the ribbon into the welcome and sign-in screens.\n\nA patient can read her risk estimate alongside the average for her age and see what to do next. A blush panel groups the recommendation with its action. When a report calls for follow-up, the action and the report come first.\n\nStaff see the same colours and type at a higher density. A white navigation rail sits beside queues and schedules. Fine rules align patient details, dates, status labels and actions so staff can scan a row quickly.",
+    "northStar": "The Pink Tulip",
+    "overview": "A woman in a pink embroidered dress leans towards a tulip. The grain of the portrait, the curve of the flower and the open lavender background give Chance a recognisable welcome. The same flower appears beside the patient's name when she returns.\n\nThe largest words ask a question or name the next step. White panels keep the answer close to its action. A patient can read the date of a visit, check the clinic and open the booking in one place. Fine lines connect the steps still to come.\n\nClinical work uses the same plum headings and rounded controls at a higher density. A white header leaves the full width below for a list of visits, a study or a clinic's figures. Staff can scan the times down one column while keeping the selected visit in view.",
     "keyCharacteristics": [
-      "The original vector ribbon, crown and lettering sit on a light background.",
-      "Ribbon pink highlights large type and progress. Deep rose marks actions and focus.",
-      "Manrope sets headings and key figures. Golos Text carries explanations, labels and tables.",
-      "Two labelled percentages show the five-year comparison at equal size.",
-      "Thin lines connect the steps of a journey. Marks and words identify each status."
+      "The crowned pink ribbon and original Chance lettering sit on a light background.",
+      "The welcome and sign-in screens share a portrait. The patient greeting uses a crop of its tulip.",
+      "Unbounded sets questions, headings and key figures. Onest sets instructions, labels and tables.",
+      "A rose action, a bold date or a selected row draws attention to the next decision.",
+      "Rounded white panels overlap the lavender patient header or sit directly on the pale lilac staff page."
     ],
     "rules": [
-      {"name": "The Two Pinks Rule", "body": "Use ribbon pink for the mark, large emphasis and progress. Use action rose for links, primary buttons and keyboard focus.", "section": "colors"},
-      {"name": "The Status Label Rule", "body": "Pair every status colour with a word, a labelled row or a legend that spells out its meaning.", "section": "colors"},
-      {"name": "The Next Step Rule", "body": "Keep the next action beside its reason. Use blush for a recommendation that requires action and white for a routine booked visit or waiting state.", "section": "colors"},
-      {"name": "The Wordmark Rule", "body": "Use the supplied SVG lettering and crowned ribbon together. Preserve their proportions as the header narrows.", "section": "typography"},
-      {"name": "The Comparison Rule", "body": "Give the patient estimate and the age average equal type size. Label each value directly and explain the comparison below when available.", "section": "typography"},
-      {"name": "The One Question Rule", "body": "Show one question per step with a count and segmented progress above it. Completed segments use ink, the current segment uses ribbon pink and future segments use the divider colour.", "section": "layout"},
-      {"name": "The Flat Panel Rule", "body": "Keep panels free of drop shadows. Show selection through the fill, border and control state.", "section": "elevation"}
+      {
+        "name": "The Two Pinks Rule",
+        "body": "Keep the brighter pink for the ribbon and progress. Use the deeper action rose for readable links, patient buttons and focus outlines.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Label Rule",
+        "body": "Pair each status colour with words, a labelled row or a legend that explains its meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wordmark Rule",
+        "body": "Use the supplied vector ribbon and lettering together in headers. Preserve their proportions as the header narrows.",
+        "section": "typography"
+      },
+      {
+        "name": "The Comparison Rule",
+        "body": "Give the patient estimate and age average equal type size. Label each value directly and explain the comparison below when available.",
+        "section": "typography"
+      },
+      {
+        "name": "The Selection Rule",
+        "body": "Keep patient and staff panels flat. Show selection with a change of fill, border or control state.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "Do keep the ribbon pink and the crown and lettering in ink on a light background.",
-      "Do give status marks a label and risk distributions a legend.",
-      "Do keep both five-year figures visible together and explain the comparison in plain language.",
-      "Do put the doctor's report beside the next action when follow-up is needed.",
-      "Do allow Russian and Uzbek labels to wrap and use the local date helpers in `format.ts`.",
-      "Do give primary patient actions at least 3rem of height and answer tiles and time slots at least 3.5rem.",
+      "Do keep the crowned ribbon and original lettering on a light background.",
+      "Do keep the next action close to the date, status or report that explains it.",
+      "Do label risk values and give each status mark or distribution a text equivalent.",
+      "Do let Russian and Uzbek labels wrap and use localised dates and times.",
+      "Do give standard patient actions at least 3rem of height and assessment answers and time slots at least 3.5rem.",
       "Do remove animations and transitions when the user requests reduced motion."
     ],
     "donts": [
       "Don't use yellow in the interface or the logo.",
-      "Don't turn headers, navigation rails or page backgrounds dark.",
+      "Don't turn page backgrounds or navigation bars dark.",
       "Don't typeset the Chance lettering with a UI font.",
       "Don't use bright ribbon pink for small text links or primary button fills.",
-      "Don't turn the risk comparison into a gauge or show a percentage for a referral.",
-      "Don't use a raised panel or a solid warning background to emphasise the next step."
+      "Don't show a risk percentage for a referral or present the estimate as a diagnosis.",
+      "Don't replace the selected appointment's status text with a colour alone."
     ]
   }
 }

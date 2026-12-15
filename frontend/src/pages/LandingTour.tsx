@@ -102,9 +102,8 @@ function ReminderExample({ value }: { value: Booking }) {
   );
 }
 
-export default function LandingTour() {
+export default function LandingTour({ index, setIndex }: { index: number; setIndex: (step: number) => void }) {
   const { t } = useTranslation();
-  const [index, setIndex] = useState(0);
   const [booking, setBooking] = useState<Booking>({ date: dates[1], time: hours[1] });
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 

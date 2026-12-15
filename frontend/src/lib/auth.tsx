@@ -1,5 +1,5 @@
-import { Fragment, createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Fragment, createContext, startTransition, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import { api, tokens, type Role, type User } from "./api";
 import { setLang, type Lang } from "./i18n";
 import { clearQuizDrafts } from "./quizDraft";
@@ -16,6 +16,7 @@ interface AuthState {
 const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(Boolean(tokens.access));
 
@@ -62,7 +63,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     tokens.clear();
-    setUser(null);
+    // Match the router's transition so RequireRole does not redirect a manual sign-out to login.
+    startTransition(() => {
+      setUser(null);
+      navigate("/", { replace: true });
+    });
   };
 
   return (

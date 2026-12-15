@@ -2,23 +2,23 @@
 version: 1
 slug: "frontend-src-app-tsx"
 primary_target: "frontend/src/App.tsx"
-related_targets: ["frontend/src/styles/index.css"]
+related_targets: ["frontend/src/styles/index.css","frontend/src/pages/Landing.tsx","frontend/src/pages/patient/PatientHome.tsx","frontend/src/pages/doctor/Schedule.tsx"]
 ---
 
 ## Scope
 
-Home, sign-in, patient, doctor, clinic and superadmin. Mode: Operate. Code-led. Keep four roles, mobile patient actions, desktop clinical workflows and both languages.
+Chance web app. Mode: Operate. Code-led across the landing task chooser, login, patients, doctors, clinic and platform administration. Use real role-based data and both RU and UZ.
 
 ## Direction contract
 
-THESIS: A woman sees who Chance serves and how to start. In her cabinet the action stays next to the reason for taking it.
+THESIS: A visitor can start with the action she needs, and see the next step on her return.
 
-OWN-WORLD: The supplied ribbon and crown, geometric Chance lettering, ink on white, rose actions and fine lines joining circular steps. The crown takes the ink colour.
+OWN-WORLD: The crowned pink Chance logo, the embroidered woman and tulip on light lilac, plum Unbounded headlines and Onest text. White rounded panels, orchid icon discs, rose actions. No yellow.
 
-STORY: Start the assessment, compare risk with the age reference and reach booking. Staff can scan work states quickly.
+STORY: Choose assessment, book a visit or see results. Preserve that choice through sign-in. An open follow-up takes priority.
 
-FIRST VIEWPORT: On white, brand and language controls lead. Home pairs the assessment action with an illustrated embrace. Patient view prioritises the next action and risk or report, with reachable mobile tabs. Staff keep a light navigation rail next to the active queue.
+FIRST VIEWPORT: On desktop the portrait fills the lower left half, opposite a two-line question and three wide white links. On a phone the patient sees her name beside the tulip, an overlapping appointment or action, a vertical plan and four bottom tabs. Staff use top navigation above a light desk with a daily list and selected visit.
 
-FORM: seed: none (pinned) — “посмотри наш логотип для этого проекта”, “Светлый фон везде, тёмные и розовые акценты”, “желтый цвет не исползуй”. Visual reference: Chance pitch deck, slides 1, 6 and 8.
+FORM: seed: none (pinned) — “вот это рефернс очень понравился, сделай всё такое, выбираю это вариант”. Approved “По шагам”, 3-tulip.png and 3-tulip-doctor.png.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

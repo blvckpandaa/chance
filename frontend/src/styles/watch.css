@@ -1,0 +1,89 @@
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/unbounded";
+
+:root {
+  color-scheme: light;
+  --plum: #311433;
+  --rose: #cf1457;
+  --secondary: #59445c;
+  --line: #eadfe8;
+  font: 500 100%/1.45 "Onest Variable", sans-serif;
+  background: #fffafb;
+  color: var(--plum);
+  scrollbar-color: #927f97 #fffafb;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+::selection { color: var(--plum); background: #ecbcd0; }
+:focus-visible { outline: 3px solid #7351bd; outline-offset: 4px; }
+body { margin: 0 auto; width: min(82rem, 92%); }
+button, a { color: inherit; font: inherit; text-underline-offset: .22em; }
+button { cursor: pointer; padding: 0; background: none; border: 0; }
+button:disabled { cursor: default; opacity: .6; }
+header, footer, .brand, .info, .open, #play { display: flex; align-items: center; }
+header, footer { gap: clamp(1rem, 3vw, 2.25rem); padding-block: 1.3rem; }
+header { border-bottom: 1px solid var(--line); }
+.brand { margin-right: auto; gap: .44rem; }
+.brand img { width: auto; height: clamp(2.2rem, 5vw, 3.2rem); }
+.brand img:last-child { height: clamp(1rem, 2.3vw, 1.48rem); }
+.language, footer a { text-decoration: none; }
+.language:hover, footer a:hover, #download:hover { color: var(--rose); text-decoration: underline; }
+.open, #play {
+  font-weight: 650;
+  color: white;
+  border-radius: 100px;
+  gap: .8em;
+  text-decoration: none;
+}
+.open { background: var(--plum); padding: .76rem 1.3rem; }
+.open:hover { background: #492956; }
+h1, h2 { font-family: "Unbounded Variable", sans-serif; font-weight: 600; letter-spacing: -.03em; }
+h1 { margin: clamp(1.7rem, 3.5vw, 3.4rem) 0 clamp(1rem, 2vw, 1.85rem); font-size: clamp(1.6rem, 3.7vw, 3.3rem); line-height: 1.1; text-wrap: balance; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(19rem, 26vw, 23rem); align-items: start; gap: clamp(1.5rem, 3.2vw, 3rem); }
+.stage { position: relative; border-radius: 1rem; overflow: hidden; background: #ede8fd; }
+.stage:focus-within { outline: 3px solid #7351bd; outline-offset: 4px; }
+video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; }
+video::cue { color: white; background: rgb(49 20 51 / 92%); }
+#play { position: absolute; top: 70%; left: 52%; padding: .68em 1.3em; min-height: 44px; background: var(--rose); font-size: clamp(1rem, 1.53vw, 1.35rem); }
+#play:hover { background: #a80e47; }
+#duration { font-variant-numeric: tabular-nums; font-weight: 450; }
+h2 { font-size: 1.25rem; margin: 0 0 .65rem; }
+ol { padding: 0; margin: 0; list-style: none; }
+li + li { border-top: 1px solid var(--line); }
+li button { width: 100%; min-height: clamp(2.8rem, 4.15vw, 3.65rem); display: flex; align-items: center; gap: 1.05rem; text-align: left; line-height: 1.25; padding: .45rem 0; font-weight: 590; }
+li span { color: var(--secondary); font-variant-numeric: tabular-nums; padding: .24rem .52rem; border-radius: .55rem; font-weight: 500; }
+li button[aria-current], li button:hover:enabled { color: var(--rose); }
+li button[aria-current] span { color: white; background: var(--rose); }
+.info, footer { color: var(--secondary); }
+.info { justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1.5rem 0 2rem; }
+#note { margin: 0; max-width: 68ch; }
+#download { flex-shrink: 0; }
+#error { color: #b51a3a; }
+footer { border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  li span { transition: color .18s ease-out, background-color .18s ease-out; }
+}
+@media (max-width: 66rem) {
+  .layout { display: block; }
+  nav { margin-top: 1.5rem; }
+  ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  li:nth-child(2) { border: none; }
+  .info { flex-wrap: wrap; }
+}
+@media (max-width: 43rem) {
+  header { gap: .85rem; padding-block: .9rem; font-size: .9rem; }
+  .open { padding: .72rem 1rem; }
+  .open svg { display: none; }
+  #play { top: 68%; gap: .5em; font-size: clamp(.875rem, 3.3vw, 1.1rem); padding: .5em .85em; }
+  #play svg { width: 1em; }
+  ol { display: block; }
+  li:nth-child(2) { border-top: 1px solid var(--line); }
+  li button { min-height: 3.12rem; }
+  .info, footer { font-size: .94rem; }
+}
+@media (max-width: 23rem) {
+  header { gap: .6rem; }
+  .open { padding-inline: .7rem; }
+  .brand { gap: .25rem; }
+  #play { left: 50%; gap: .3em; padding-inline: .6em; }
+}

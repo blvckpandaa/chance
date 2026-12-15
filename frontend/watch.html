@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffafb" />
+    <title>Как работает Chance · Видео</title>
+    <meta name="description" content="Посмотрите, как в Chance связаны анкета, запись на маммографию и заключение врача. Видео на русском языке с русскими и узбекскими субтитрами." />
+    <meta property="og:title" content="Chance · От анкеты до заключения врача" />
+    <meta property="og:image" content="https://chance2live.uz/watch.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/watch.css" />
+    <script type="module" src="/src/watch.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Chance">
+        <img src="/favicon.svg" alt="" width="157" height="298" />
+        <img src="/chance.svg" alt="" width="356" height="73" />
+      </a>
+      <a class="language" href="?lang=uz" lang="uz">Oʻzbekcha</a>
+      <a class="open" href="/">
+        <span id="open">На сайт</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a>
+    </header>
+    <main>
+      <h1>Как работает Chance</h1>
+      <div class="layout">
+        <div class="stage">
+          <video controls playsinline poster="/watch.jpg" src="/chance.mp4" preload="metadata"
+            aria-label="Обзор Chance" width="1920" height="1080">
+            <track kind="captions" label="Русский" srclang="ru" src="/chance.ru.vtt" />
+            <track kind="subtitles" label="Oʻzbekcha" srclang="uz" src="/chance.uz.vtt" />
+            <a href="/chance.mp4">Скачать видео</a>
+          </video>
+          <button id="play" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4Q4 1 7 2.7L20 10.3Q23 12 20 13.7L7 21.3Q4 23 4 20Z"/></svg>
+            <span id="start">Смотреть</span>
+            <span id="duration">1:46</span>
+          </button>
+        </div>
+        <nav aria-labelledby="chapters" hidden>
+          <h2 id="chapters">Главы</h2>
+          <ol></ol>
+        </nav>
+      </div>
+      <p id="error" role="alert" hidden>Не удалось открыть видео. Попробуйте скачать файл.</p>
+      <div class="info">
+        <p id="note">Данные вымышлены, снимки синтетические. На сайте вход через Telegram. Анализ снимков с помощью ИИ пока недоступен. Заключение даёт врач.</p>
+        <a href="/chance.mp4" download id="download">Скачать видео · 14 МБ</a>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/blvckpandaa/chance">GitHub</a>
+      <a href="https://t.me/chance_med_bot">Telegram Mini App</a>
+    </footer>
+  </body>
+</html>

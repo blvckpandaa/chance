@@ -8,7 +8,7 @@ import embraceSmall from "../assets/embrace-small.webp";
 
 export function Wordmark({ to = "/" }: { to?: string }) {
   return (
-    <Link to={to} className="wordmark" aria-label="chance">
+    <Link to={to} reloadDocument={to.startsWith("#")} className="wordmark" aria-label="chance">
       <img src="/favicon.svg" alt="" width="157" height="298" />
       <img src="/chance.svg" alt="" width="356" height="73" />
     </Link>

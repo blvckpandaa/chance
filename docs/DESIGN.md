@@ -295,7 +295,9 @@ The two families support Russian and Uzbek Latin. Headings balance across lines.
 
 ## Layout
 
-Public pages use a centred column up to 74rem wide. The welcome text and illustration share a 1.15 to 1 grid. Sign-in uses equal columns. At 62rem the header sheds the steps link. At 48rem the text or form leads a single column and the three public steps run vertically. At 32rem the assessment button fills its row.
+Public pages use a centred column up to 74rem wide. The welcome text and illustration share a 1.16 to 1 grid. Sign-in uses equal columns. The sticky header groups the section links in a menu at 64rem. At 48rem the text or form leads a single column. The assessment button spans up to 23rem.
+
+The three connected tabs show one fictional example. Keep the selected appointment time in the reminder. On wider screens, reserve space for the tallest example so the controls stay in place. On mobile, show the example directly below the tabs, followed by the explanation. The consultation illustration introduces results and follow-up. A list of expandable questions leads to the final action.
 
 Patient pages use a white header and a centred column up to 68rem wide. The questionnaire and risk detail narrow to 42rem. At 60rem and above, the four patient tabs sit in the header and the home and visits grids split 1.1 to 1. Below that width the tabs stay fixed at the bottom. Leave 6.5rem plus the device safe area below the content.
 

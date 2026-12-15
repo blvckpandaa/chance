@@ -61,7 +61,7 @@
     ],
     "breakpoints": [
       {"name": "staff-columns", "value": "70rem"},
-      {"name": "public-header", "value": "62rem"},
+      {"name": "public-header", "value": "64rem"},
       {"name": "patient-header", "value": "60rem"},
       {"name": "staff-header", "value": "59.99rem"},
       {"name": "single-column", "value": "48rem"},

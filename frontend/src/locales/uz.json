@@ -319,23 +319,98 @@
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   },
   "landing": {
-    "how": "Bu qanday ishlaydi?",
-    "duration": "Taxminan 3 daqiqa",
+    "how": "Chance qanday ishlaydi?",
     "cabinet": "Kabinetga oʻtish",
     "motto": "Erta aniqlash. Yaqinlar bilan koʻproq vaqt.",
-    "lead": "Qisqa soʻrovnoma xavfingizni yoshingizdagi oʻrtacha koʻrsatkich bilan yonma-yon koʻrsatadi. Mammografiyani eslatamiz va shifokorga yozilishga yordam beramiz.",
+    "lead": "Sogʻligʻingiz haqida bir nechta savolga javob bering. Chance xavf darajangizni koʻrsatadi, qabul vaqtini tanlashga yordam beradi va mammografiyani eslatadi.",
     "staff": "Shifokorlar va klinikalar uchun kirish",
-    "answer": {
-      "title": "6–7 ta savolga javob bering",
-      "text": "Taxminan 3 daqiqa, telefon yoki kompyuterdan. Javobni bilmasangiz, shuni belgilang."
+    "account": "Kabinet",
+    "menu": "Menyu",
+    "after": "Mammografiyadan soʻng",
+    "questions": "Koʻp soʻraladigan savollar",
+    "see": "Misolni koʻrish",
+    "risk": {
+      "tab": "Xavfni baholash",
+      "title": "Qisqa soʻrovnomadan boshlang",
+      "text": "Odatda 6–7 ta savolga javob berish uchun uch daqiqacha vaqt ketadi. Yoshingiz profildan olinadi. Savollar sogʻligʻingiz, biopsiya va oilangizdagi koʻkrak saratoni holatlari haqida.",
+      "more": "Misolda 5 yillik xavfni shu yoshdagi ayollarning oʻrtacha koʻrsatkichi bilan solishtiring. Har bir nuqta ming ayoldan birini bildiradi.",
+      "note": "Gail modeli AQSH maʼlumotlariga asoslangan. Uning aniqligi Oʻzbekiston ayollarida hali tekshirilmagan.",
+      "sample": "5 yillik xavf"
     },
-    "learn": {
-      "title": "Xavfingizni biling",
-      "text": "Xavfingizni yoshingizdagi ayollar oʻrtachasi bilan yonma-yon koʻrasiz va keyin nima qilishni bilasiz."
+    "booking": {
+      "tab": "Qabulga yozilish",
+      "title": "Qulay vaqtni tanlang",
+      "text": "Kabinetda klinikani tanlang va qaysi shifokorning boʻsh vaqti borligini koʻring. Yozilgach, klinika qabulni tasdiqlaganini shu yerda bilib olasiz.",
+      "more": "Misolda kun va vaqtni tanlab koʻring. Keyingi bosqichda ular eslatmada koʻrinadi.",
+      "sample": "2027-yil mart",
+      "next": "Misolda vaqtni tanlash"
     },
-    "remind": {
-      "title": "Mammografiyani oʻtkazib yubormang",
-      "text": "Telegram yoki SMS orqali eslatamiz. Surat natijasini shifokor tushuntiradi."
+    "reminder": {
+      "tab": "Eslatmalar",
+      "title": "Tekshiruv rejangiz doim yoningizda",
+      "text": "Klinika qabulni tasdiqlagach, Chance sana va vaqtni eslatadi. Oxirgi mammografiya sanasini kiritgan boʻlsangiz, keyingi sana hisoblanganda u ham inobatga olinadi.",
+      "more": "Profilingizda Telegramni ulang yoki kirgan raqamingizga SMS oling. Xabar qanday koʻrinishini bilish uchun misolda kanalni almashtiring.",
+      "sample": "Qabul eslatmasi",
+      "next": "Eslatmani koʻrish"
+    },
+    "example": {
+      "label": "Misol",
+      "personal": "Soʻrovnoma boʻyicha",
+      "cases": "5 yilda 1 000 ayolda taxminan {{n}} ta holat",
+      "channel": "Eslatma kanali",
+      "message": "Qabulingizni eslatamiz. {{date}}, soat {{time}}. Klinika manzilini kabinetda topasiz.",
+      "disclaimer": "Maʼlumotlar namuna uchun. Qabul band qilinmaydi, xabar yuborilmaydi."
+    },
+    "reportTitle": "Mammografiyadan soʻng nima boʻladi?",
+    "reportLead": "Shifokor suratlarni koʻrib chiqadi va xulosa tayyorlaydi. U natijani saqlashi bilan uni shaxsiy kabinetingizda koʻrasiz.",
+    "image": {
+      "title": "Surat va xulosa bir joyda",
+      "text": "«Qabul» boʻlimida suratni ochib, shifokor xulosasini va BI-RADS toifasi izohini oʻqishingiz mumkin."
+    },
+    "followup": {
+      "title": "Qoʻshimcha tekshiruv kerak boʻlsa",
+      "text": "Kabinetda keyingi qadam koʻrsatiladi. Qabulga yozilayotganda shifokorga qaysi yoʻllanma bilan borayotganingizni belgilashingiz mumkin."
+    },
+    "faq": {
+      "start": {
+        "q": "Chance xizmatidan qanday foydalanaman?",
+        "a": "Telefon raqamingizni va SMS orqali kelgan kodni kiriting. Profilingizda tugʻilgan sanangizni koʻrsating va maʼlumotlarga ishlov berishga rozilik bering. Keyin soʻrovnomani toʻldirishingiz mumkin."
+      },
+      "data": {
+        "q": "Kimlar xavf darajasini bilishi mumkin?",
+        "a": "Chance 35 yoshdan 89 yoshgacha boʻlgan ayollar uchun xavfni hisoblaydi. Baʼzan foiz oʻrniga shifokorga murojaat qilish tavsiyasi chiqadi. Masalan, ilgari koʻkrak saratonidan davolangan boʻlsangiz."
+      },
+      "model": {
+        "q": "Natijadagi foiz nimani anglatadi?",
+        "a": "Bu koʻrsatilgan davrda koʻkrak saratoni rivojlanish ehtimolining bahosi. U hozir kasallik bor yoki yoʻqligini aniqlamaydi. Chance AQSH maʼlumotlariga asoslangan Gail modelidan foydalanadi. Uning aniqligi Oʻzbekiston ayollarida hali tekshirilmagan."
+      },
+      "answers": {
+        "q": "Javobni eslay olmasam nima qilaman?",
+        "a": "«Bilmayman» varianti boʻlsa, uni tanlang. Ayrim savollar ostida izohni ochishingiz mumkin. Soʻrovnomada yoshingizni kiritish shart emas, u tugʻilgan sanangizdan hisoblanadi."
+      },
+      "booking": {
+        "q": "Qabul vaqtini oʻzgartirsa boʻladimi?",
+        "a": "«Qabul» boʻlimida avvalgi yozuvni bekor qiling va yangi boʻsh vaqtni tanlang. Klinikadan yangi qabul tasdigʻini kuting."
+      },
+      "reminders": {
+        "q": "Telegramni qanday ulayman?",
+        "a": "Profilingizdagi eslatmalar boʻlimini oching. Ulash imkoniyati mavjud boʻlsa, havola orqali oʻting va botni ishga tushiring. Telegram ulanmaguncha eslatmalar SMS orqali keladi."
+      },
+      "clinic": {
+        "q": "Shifokor yoki administrator qanday kiradi?",
+        "a": "Klinikada vazifangiz uchun roʻyxatga olingan telefon raqamingizdan foydalaning. SMS kodini kiritgach, ish kabinetingiz ochiladi. Hali ruxsat berilmagan boʻlsa, klinika administratoriga murojaat qiling."
+      }
+    },
+    "source": "NCI saytida Gail modeli haqida (inglizcha)",
+    "begin": "Oʻzingizga uch daqiqa ajrating",
+    "beginAction": "Soʻrovnomani boshlash",
+    "returnTitle": "Chance bilan davom eting",
+    "return": "Kabinetga qaytish",
+    "top": "Yuqoriga",
+    "nav": {
+      "how": "Qanday ishlaydi?",
+      "after": "Natijalar",
+      "questions": "Savol-javob"
     }
   },
   "patient": {

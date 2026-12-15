@@ -1,12 +1,12 @@
 const chapters = [
   [0, "Скрининг в Узбекистане", "Oʻzbekistonda skrining"],
-  [24, "Знакомство с Chance", "Chance bilan tanishuv"],
-  [34, "Анкета и оценка риска", "Soʻrovnoma va xavfni baholash"],
-  [51, "Запись и результаты", "Qabulga yozilish va natijalar"],
-  [64, "Кабинет врача", "Shifokor kabineti"],
-  [73, "Анализ снимков и ИИ", "Tasvirlar tahlili va sunʼiy intellekt"],
-  [86, "Статистика клиники", "Klinika statistikasi"],
-  [99, "О проекте", "Loyiha haqida"],
+  [25, "Знакомство с Chance", "Chance bilan tanishuv"],
+  [35, "Анкета и оценка риска", "Soʻrovnoma va xavfni baholash"],
+  [53, "Запись и результаты", "Qabulga yozilish va natijalar"],
+  [65, "Кабинет врача", "Shifokor kabineti"],
+  [75, "Анализ снимков и ИИ", "Tasvirlar tahlili va sunʼiy intellekt"],
+  [87, "Статистика клиники", "Klinika statistikasi"],
+  [100, "О проекте", "Loyiha haqida"],
 ] as const;
 
 const params = new URLSearchParams(location.search);
@@ -28,7 +28,7 @@ if (uz) {
   document.querySelector("#chapters")!.textContent = "Boʻlimlar";
   document.querySelector("#note")!.textContent = "Maʼlumotlar toʻqima, tasvirlar sunʼiy yaratilgan. Saytga Telegram orqali kiriladi. Sunʼiy intellekt yordamida tasvirlarni tahlil qilish hozircha mavjud emas. Xulosani shifokor beradi.";
   document.querySelector("#error")!.textContent = "Video ochilmadi. Faylni yuklab koʻring.";
-  document.querySelector("#download")!.textContent = "Videoni yuklab olish · 14 MB";
+  document.querySelector("#download")!.textContent = "Videoni yuklab olish · 33 MB";
   language.lang = "ru";
   language.textContent = "Русский";
   video.setAttribute("aria-label", "Chance haqida video");

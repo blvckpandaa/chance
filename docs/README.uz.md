@@ -4,7 +4,7 @@
 
 **Chance** ayollarga mammografiyani rejalashtirish, shifokor qabuliga yozilish va tekshiruv natijalarini bir joyda koʻrishga yordam beradi. Sayt va Telegram Mini App oʻzbek hamda rus tillarida ishlaydi.
 
-**[Saytni ochish](https://chance2live.uz/)** · **[Telegramda ochish](https://t.me/chance_med_bot)** · **[Oʻzbekcha subtitrli video · 1:46](https://chance2live.uz/watch.html?lang=uz)**
+**[Saytni ochish](https://chance2live.uz/)** · **[Telegramda ochish](https://t.me/chance_med_bot)** · **[Oʻzbekcha subtitrli video · 1:49](https://chance2live.uz/watch.html?lang=uz)**
 
 ## Telefon raqamisiz sinab koʻring
 

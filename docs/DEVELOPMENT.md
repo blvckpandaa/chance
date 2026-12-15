@@ -12,7 +12,7 @@
 
 ## Видеообзор
 
-[Плеер](https://chance2live.uz/watch.html) собирается отдельной страницей Vite из [watch.html](../frontend/watch.html). Главная страница и кабинеты не запрашивают видео. Для проверки запустите фронтенд и откройте `/watch.html` или `/watch.html?lang=uz&t=64`. Параметр `t` задаёт начало главы в секундах.
+[Плеер](https://chance2live.uz/watch.html) собирается отдельной страницей Vite из [watch.html](../frontend/watch.html). Главная страница и кабинеты не запрашивают видео. Для проверки запустите фронтенд и откройте `/watch.html` или `/watch.html?lang=uz&t=65`. Параметр `t` задаёт начало главы в секундах.
 
 При замене [ролика](../frontend/public/chance.mp4) сверьте длительность, [главы](../frontend/src/watch.ts), обе дорожки субтитров ([RU](../frontend/public/chance.ru.vtt), [UZ](../frontend/public/chance.uz.vtt)) и ссылки в README. Проверьте перемотку по HTTPS и тип ответа `text/vtt` для субтитров.
 

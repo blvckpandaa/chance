@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://chance2live.uz/watch.html"><img src="docs/media/cover.jpg" width="100%" alt="Chance — скрининг рака груди. Смотреть видео от анкеты до заключения врача, 1 минута 46 секунд"></a>
+  <a href="https://chance2live.uz/watch.html"><img src="docs/media/cover.jpg" width="100%" alt="Chance — скрининг рака груди. Смотреть видео от анкеты до заключения врача, 1 минута 49 секунд"></a>
 </p>
 
 <p align="center">
   <strong><a href="https://chance2live.uz/">Открыть сайт</a></strong> &nbsp;·&nbsp;
   <strong><a href="https://t.me/chance_med_bot">Telegram Mini App</a></strong> &nbsp;·&nbsp;
-  <strong><a href="https://chance2live.uz/watch.html">Видео 1:46</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://chance2live.uz/watch.html">Видео 1:49</a></strong> &nbsp;·&nbsp;
   <a href="docs/README.uz.md">Oʻzbekcha</a>
 </p>
 
@@ -15,9 +15,9 @@
 
 ## От анкеты до заключения
 
-[**0:34 · Анкета**](https://chance2live.uz/watch.html?t=34)　 [**0:51 · Запись и результаты**](https://chance2live.uz/watch.html?t=51)　 [**1:04 · Кабинет врача**](https://chance2live.uz/watch.html?t=64)
+[**0:35 · Анкета**](https://chance2live.uz/watch.html?t=35)　 [**0:53 · Запись и результаты**](https://chance2live.uz/watch.html?t=53)　 [**1:05 · Кабинет врача**](https://chance2live.uz/watch.html?t=65)
 
-[![Три экрана Chance. Дилноза отвечает на вопрос анкеты, видит подтверждённую запись на 17 декабря и читает заключение врача](docs/media/patient.jpg)](https://chance2live.uz/watch.html?t=51)
+[![Три экрана Chance. Дилноза отвечает на вопрос анкеты, видит подтверждённую запись на 17 декабря и читает заключение врача](docs/media/patient.jpg)](https://chance2live.uz/watch.html?t=53)
 
 *Дилноза — вымышленная пациентка. В видео и на экранах использованы тестовые данные и синтетические снимки.*
 
@@ -27,7 +27,7 @@
 
 Врач видит Дилнозу в списке направлений. Даже если она уже записалась или пришла на приём, направление остаётся открытым. Его закрывает решение врача или новое исследование в той же клинике, когда врач описал все снимки и не назначил ещё одно дообследование.
 
-[![Вкладка «Дообследование» в кабинете врача с тремя открытыми направлениями. Последнее принадлежит Дилнозе](docs/media/doctor.jpg)](https://chance2live.uz/watch.html?t=64)
+[![Вкладка «Дообследование» в кабинете врача с тремя открытыми направлениями. Последнее принадлежит Дилнозе](docs/media/doctor.jpg)](https://chance2live.uz/watch.html?t=65)
 
 [Одно правило](backend/screening/followups.py) определяет статус в кабинете пациентки, списке врача и [статистике клиники](backend/clinics/stats.py). Администратор клиники управляет врачами и видит показатели своего учреждения. Администратор платформы добавляет клиники и видит сводные данные.
 

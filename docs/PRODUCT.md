@@ -38,7 +38,7 @@ Risk assessment, reminders, booking, doctor's report and AI hint in one place, i
 
 ## Brand Commitments
 
-- Name: **chance** (as written by the owner). No logo yet.
+- **Chance** uses the crowned pink ribbon and geometric lettering from the supplied logo. Use dark ink for the crown and lettering, light backgrounds and rose accents throughout. Keep yellow out of the interface.
 - Interface languages: Uzbek and Russian, equal standing.
 - Wording is calm and plain; never alarming, never implies a diagnosis.
 

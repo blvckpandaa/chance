@@ -2,9 +2,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, errorText } from "../../lib/api";
-import Dial from "../../components/Dial";
+import RiskSummary from "./RiskSummary";
 import Icon from "../../components/Icon";
-import { fmtDate, fmtDateTime, fmtPct, riskRatio } from "../../lib/format";
+import { fmtDate, fmtDateTime, fmtPct } from "../../lib/format";
 import { activeAppointment, type Appointment } from "../../lib/appointments";
 
 export interface Assessment {
@@ -299,7 +299,7 @@ export function Questionnaire() {
         ))}
       </div>
       <p className="quiz-count">{t("quiz.step", { n: at + 1, total: steps.length })}</p>
-      {at === 0 && <p className="muted small" style={{ marginTop: "0.25rem" }}>{t("risk.intro")}</p>}
+      {step.key === "brca" && <p className="muted small" style={{ marginTop: "0.25rem" }}>{t("risk.intro")}</p>}
       <fieldset className="tiles" key={step.key}>
         <legend>
           <h2>{step.question}</h2>
@@ -341,32 +341,6 @@ export function Questionnaire() {
   );
 }
 
-export function Legend({ a }: { a: Assessment }) {
-  const { t } = useTranslation();
-  return (
-    <div className="legend">
-      <div>
-        <i className={a.level} />
-        {t("dial.you", { value: fmtPct(a.five_year_risk) })}
-      </div>
-      <div>
-        <i className="avg" />
-        {t("dial.avg", { value: fmtPct(a.avg_five_year_risk) })}
-      </div>
-    </div>
-  );
-}
-
-/** "In 1,5 times higher than average for your age": the comparison in words, not two decimals. */
-export function Ratio({ a }: { a: Assessment }) {
-  const { t } = useTranslation();
-  const r = riskRatio(a.five_year_risk, a.avg_five_year_risk);
-  if (!r) return null;
-  // Russian: "в 2 раза", "в 8,5 раза", but "в 5 раз" (whole numbers from five up)
-  const many = r.key !== "same" && !/[.,]/.test(r.x) && Number(r.x) >= 5;
-  return <p className="ratio">{t(`dial.ratio.${r.key}${many ? "Many" : ""}`, { x: r.x })}</p>;
-}
-
 /** The patient's upcoming visit, if she has one (or null while unknown / none). */
 function useActiveVisit() {
   const [visit, setVisit] = useState<Appointment | null>(null);
@@ -387,28 +361,9 @@ export function ResultView({ a }: { a: Assessment }) {
     <>
       <section className="stall">
         <div className="risk-top">
-          <Dial
-            level={a.level}
-            value={a.five_year_risk}
-            average={a.avg_five_year_risk}
-            label={numeric ? `${t("risk.fiveYear")}: ${fmtPct(a.five_year_risk)}` : t(`risk.level.${a.level}`)}
-          />
-          <div className="what">
-            <span className="small muted">{fmtDate(a.created_at)}</span>
-            <span className={`chip ${a.level}`}>{t(`risk.level.${a.level}`)}</span>
-            {numeric && (
-              <>
-                <span className="label">{t("risk.fiveYear")}</span>
-                <Legend a={a} />
-              </>
-            )}
-          </div>
+          <span className="small muted">{fmtDate(a.created_at)}</span>
+          <RiskSummary a={a} />
         </div>
-        {numeric && (
-          <div style={{ marginTop: "1.25rem" }}>
-            <Ratio a={a} />
-          </div>
-        )}
         <p className="explain" style={numeric ? { marginTop: "0.5rem" } : undefined}>
           {numeric
             ? t(`risk.explain.${a.level}`, {
@@ -440,7 +395,7 @@ export function ResultView({ a }: { a: Assessment }) {
             </Link>
           </>
         ) : (
-          <Link className="btn ink" to="/patient/visits">
+          <Link className="btn" to="/patient/visits">
             {t("next.book")}
           </Link>
         )}

@@ -45,7 +45,7 @@ function Studies() {
           <p className="empty">{onlyWaiting ? t("doctor.nothingWaiting") : t("common.empty")}</p>
         ) : (
           <div className="table-wrap">
-            <table className="table">
+            <table className="table directory">
               <thead>
                 <tr>
                   <th>{t("doctor.patient")}</th>
@@ -65,11 +65,11 @@ function Studies() {
                       </Link>
                       {m.patient.full_name && <span>{m.patient.phone}</span>}
                     </td>
-                    <td>{fmtNumeric(m.study_date)}</td>
-                    <td>
+                    <td data-label={t("doctor.studyDate")}>{fmtNumeric(m.study_date)}</td>
+                    <td data-label={t("doctor.side")}>
                       {m.laterality === "L" ? t("doctor.left") : t("doctor.right")} · {m.view}
                     </td>
-                    <td>
+                    <td data-label={t("doctor.aiHint")}>
                       {m.ai_result?.status === "done"
                         ? `${Math.round((m.ai_result.probability ?? 0) * 100)}% · ${t(`doctor.ai.${m.ai_result.label}`)}`
                         : "—"}
@@ -113,7 +113,7 @@ function Followups() {
           <p className="empty">{t("common.empty")}</p>
         ) : (
           <div className="table-wrap">
-            <table className="table">
+            <table className="table directory">
               <thead>
                 <tr>
                   <th>BI-RADS</th>
@@ -128,7 +128,7 @@ function Followups() {
               <tbody>
                 {items.map((f) => (
                   <tr key={f.mammogram_id}>
-                    <td>
+                    <td data-label="BI-RADS">
                       <span className={`birads ${biradsTone(f.birads)}`}>{f.birads}</span>
                     </td>
                     <td className="who">
@@ -137,10 +137,10 @@ function Followups() {
                       </Link>
                       <span>{f.patient.phone}</span>
                     </td>
-                    <td>{fmtNumeric(f.study_date)}</td>
-                    <td>{fmtNumeric(f.report_date)}</td>
-                    <td className="num">{t("doctor.days", { count: daysSince(f.report_date) })}</td>
-                    <td>{f.patient.journey_stage ? t(`journey.${f.patient.journey_stage}`) : "—"}</td>
+                    <td data-label={t("doctor.studyDate")}>{fmtNumeric(f.study_date)}</td>
+                    <td data-label={t("doctor.reportDate")}>{fmtNumeric(f.report_date)}</td>
+                    <td className="num" data-label={t("doctor.waited")}>{t("doctor.days", { count: daysSince(f.report_date) })}</td>
+                    <td data-label={t("doctor.stage")}>{f.patient.journey_stage ? t(`journey.${f.patient.journey_stage}`) : "—"}</td>
                     <td className="muted">
                       <Icon name="chevron" />
                     </td>
@@ -207,7 +207,7 @@ function Patients() {
             <p className="empty">{t("common.empty")}</p>
           ) : (
             <div className="table-wrap" style={{ marginTop: "0.75rem" }}>
-              <table className="table">
+              <table className="table directory">
                 <thead>
                   <tr>
                     <th>{t("doctor.patient")}</th>
@@ -222,7 +222,7 @@ function Patients() {
                         <b>{p.full_name || "—"}</b>
                         <span>{p.phone}</span>
                       </td>
-                      <td>{fmtNumeric(p.birth_date)}</td>
+                      <td data-label={t("profile.birthDate")}>{fmtNumeric(p.birth_date)}</td>
                       <td>
                         <div className="actions">
                           <Link className="btn ghost sm" to={`/doctor/upload?phone=${encodeURIComponent(p.phone)}`}>

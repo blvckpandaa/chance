@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "chance",
-    "tagline": "Koʻkrak saratoni xavfingizni biling va mammografiyani oʻtkazib yubormang",
+    "demo": "Demo · Maʼlumotlar namunaviy",
+    "tagline": "Koʻkrak saratoni xavfingizni biling va <strong>mammografiyani</strong> oʻtkazib yubormang",
     "disclaimer": "Platforma tashxis qoʻymaydi. Yakuniy xulosani har doim shifokor beradi."
   },
   "nav": {
@@ -314,6 +315,10 @@
     "placeholder": "Boʻlim ishlab chiqilmoqda"
   },
   "landing": {
+    "how": "Bu qanday ishlaydi?",
+    "duration": "Taxminan 3 daqiqa",
+    "cabinet": "Kabinetga oʻtish",
+    "motto": "Erta aniqlash. Yaqinlar bilan koʻproq vaqt.",
     "lead": "Qisqa soʻrovnoma xavfingizni yoshingizdagi oʻrtacha koʻrsatkich bilan yonma-yon koʻrsatadi. Mammografiyani eslatamiz va shifokorga yozilishga yordam beramiz.",
     "staff": "Shifokorlar va klinikalar uchun kirish",
     "answer": {
@@ -368,11 +373,11 @@
       "due": "Rejadagi mammografiya: {{date}}"
     }
   },
-  "dial": {
+  "riskSummary": {
     "title": "Xavfingiz",
     "empty": "Bu yerda xavfingiz yoshingizdagi oʻrtacha koʻrsatkich bilan yonma-yon chiqadi.",
-    "you": "sizda {{value}}",
-    "avg": "oʻrtacha {{value}}",
+    "you": "Sizda",
+    "avg": "Oʻrtacha",
     "details": "Batafsil",
     "ratio": {
       "same": "Yoshingizdagi ayollar oʻrtachasiga yaqin",

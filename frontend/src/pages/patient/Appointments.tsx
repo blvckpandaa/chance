@@ -226,7 +226,7 @@ export default function AppointmentsCard() {
                 {picked.clinic_name}
                 {picked.doctor_name && ` · ${picked.doctor_name}`}
               </p>
-              <button className="btn ink" disabled={busy} onClick={book}>
+              <button className="btn" disabled={busy} onClick={book}>
                 {t("appointments.confirm")}
               </button>
             </div>

@@ -29,10 +29,16 @@ test("shows numbers, level, plain-language explanation and recommendation", () =
   // decimals the local way, with a comma
   expect(screen.getByText("1,2%")).toBeInTheDocument();
   expect(screen.getByText("16,5%")).toBeInTheDocument();
-  expect(screen.getByText("в среднем 0,9%")).toBeInTheDocument();
+  expect(screen.getByText("В среднем").nextElementSibling).toHaveTextContent("0,9%");
   expect(screen.getByText("В 1,5 раза выше среднего для вашего возраста")).toBeInTheDocument();
   expect(screen.getByText(/примерно 12 женщин из 1000/)).toBeInTheDocument();
   expect(screen.getByText("Маммография каждый год.")).toBeInTheDocument();
+});
+
+test("the five-year comparison labels both values even above 3%", () => {
+  renderAt(<ResultView a={{ ...base, level: "high", five_year_risk: 13.7, avg_five_year_risk: 1.6 }} />);
+  expect(screen.getByText("У вас").nextElementSibling).toHaveTextContent("13,7%");
+  expect(screen.getByText("В среднем").nextElementSibling).toHaveTextContent("1,6%");
 });
 
 test("refer result shows 'see a doctor' instead of a number", () => {
@@ -67,9 +73,12 @@ test("questionnaire goes one question at a time and sends the answers", async ()
   );
   const next = () => screen.getByRole("button", { name: "Далее" });
   expect(screen.getByText("Вопрос 1 из 6")).toBeInTheDocument();
+  expect(screen.queryByText(/Не знаю/)).not.toBeInTheDocument();
   expect(next()).toBeDisabled();
   fireEvent.click(screen.getByLabelText("Нет"));
   fireEvent.click(next());
+  expect(screen.getByLabelText("Не знаю")).toBeInTheDocument();
+  expect(screen.getByText(/Отвечайте как знаете/)).toBeInTheDocument();
   fireEvent.click(screen.getByLabelText("Нет"));
   fireEvent.click(next());
   // menarche: number with a stepper

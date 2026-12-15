@@ -1,66 +1,72 @@
 ---
 name: chance
-description: Breast-cancer screening for Uzbekistan, laid out like the covered market under the Chorsu dome.
+description: Breast cancer screening in Uzbekistan, with the Chance ribbon, dark lettering and rose actions on light backgrounds.
 colors:
-  dome: "#0f5e6e"
-  dome-deep: "#0a4855"
-  dome-ink: "#d9eff1"
-  glaze: "#2aa3b3"
-  glaze-soft: "#d3ecef"
-  ground: "#eef4f3"
-  stall: "#ffffff"
-  line: "#d3e2e0"
-  line-strong: "#b5cbc8"
-  ink: "#1c2a2e"
-  ink-2: "#47585c"
-  ink-3: "#5f7073"
-  pomegranate: "#c4314b"
-  pomegranate-soft: "#f9e3e7"
-  apricot: "#e8933a"
-  apricot-ink: "#8f4c0c"
-  apricot-soft: "#fcecd9"
-  herb: "#4f8a3c"
-  herb-ink: "#3a6a2b"
-  herb-soft: "#e3f0dc"
-  saffron: "#f2c14e"
-  saffron-ink: "#4d3a08"
-  plum: "#5b4a8a"
-  plum-soft: "#ebe7f5"
+  ribbon: "#f65275"
+  action: "#cc244f"
+  action-hover: "#ad143e"
+  blush: "#fff0f4"
+  blush-line: "#f7bdcc"
+  ground: "#f8f8fb"
+  surface: "#fff"
+  line: "#e4e3eb"
+  line-strong: "#918e9f"
+  ink: "#11111f"
+  ink-2: "#4e4d60"
+  ink-3: "#69677b"
+  positive: "#158269"
+  positive-ink: "#10644f"
+  positive-soft: "#e5f7f0"
+  pending: "#7351bd"
+  pending-ink: "#59389c"
+  pending-soft: "#f1ecff"
+  critical: "#b51a3a"
+  critical-soft: "#ffe8ee"
+  consult: "#4259a5"
+  consult-soft: "#eaf0ff"
 typography:
   display:
-    fontFamily: "Unbounded Variable, Golos Text Variable, sans-serif"
-    fontSize: "clamp(2rem, 1.4rem + 3vw, 3.25rem)"
-    fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.035em"
+    fontFamily: "Manrope Variable, Golos Text Variable, sans-serif"
+    fontSize: "clamp(2.125rem, 4.25vw, 3.625rem)"
+    fontWeight: 800
+    lineHeight: 1.09
+    letterSpacing: "-0.038em"
   numeral:
-    fontFamily: "Unbounded Variable, Golos Text Variable, sans-serif"
-    fontSize: "clamp(1.75rem, 1.4rem + 1.8vw, 2.5rem)"
-    fontWeight: 700
-    lineHeight: 1.05
+    fontFamily: "Manrope Variable, Golos Text Variable, sans-serif"
+    fontSize: "clamp(1.75rem, 7.75vw, 2.75rem)"
+    fontWeight: 780
+    lineHeight: 1.1
     letterSpacing: "-0.035em"
-  wordmark:
-    fontFamily: "Unbounded Variable, Golos Text Variable, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 750
+  date:
+    fontFamily: "Manrope Variable, Golos Text Variable, sans-serif"
+    fontSize: "clamp(1.625rem, 1.4rem + 1.8vw, 2.25rem)"
+    fontWeight: 760
+    lineHeight: 1.15
+    letterSpacing: "-0.03em"
+  ledger:
+    fontFamily: "Manrope Variable, Golos Text Variable, sans-serif"
+    fontSize: "clamp(2rem, 1.6rem + 1.6vw, 2.75rem)"
+    fontWeight: 700
+    lineHeight: 1
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
-    fontSize: "clamp(1.5rem, 1.2rem + 1.4vw, 2rem)"
-    fontWeight: 700
+    fontFamily: "Manrope Variable, Golos Text Variable, sans-serif"
+    fontSize: "clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem)"
+    fontWeight: 800
     lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
+    fontFamily: "Manrope Variable, Golos Text Variable, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 700
+    fontWeight: 760
     lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.025em"
   subtitle:
-    fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
+    fontFamily: "Manrope Variable, Golos Text Variable, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 650
+    fontWeight: 730
     lineHeight: 1.2
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
     fontSize: "1rem"
@@ -76,13 +82,33 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
+  button:
+    fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 650
+    lineHeight: 1.2
+  field:
+    fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  chip:
+    fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 650
+    lineHeight: 1.25
+  tab-active:
+    fontFamily: "Golos Text Variable, Segoe UI, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 680
+    lineHeight: 1.15
 rounded:
   mark: "3px"
   ctl-sm: "10px"
   ctl: "12px"
   tile: "14px"
-  figure: "16px"
-  stall: "20px"
+  panel: "16px"
+  capsule: "2rem"
   pill: "999px"
 spacing:
   xs: "0.25rem"
@@ -92,246 +118,272 @@ spacing:
   lg: "1.25rem"
   xl: "1.5rem"
   2xl: "2rem"
+  gutter: "clamp(1rem, 5vw, 4.5rem)"
 components:
   button-primary:
-    backgroundColor: "{colors.dome}"
-    textColor: "{colors.stall}"
-    typography: "{typography.label}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.surface}"
+    typography: "{typography.button}"
     rounded: "{rounded.ctl}"
     padding: "0.75rem 1.375rem"
     height: "3rem"
   button-primary-hover:
-    backgroundColor: "{colors.dome-deep}"
-  button-ink:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.stall}"
-    rounded: "{rounded.ctl}"
+    backgroundColor: "{colors.action-hover}"
+  button-quiet:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.ctl-sm}"
+    padding: "0.375rem 0.875rem"
+    height: "2.25rem"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.dome}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
     rounded: "{rounded.ctl}"
     padding: "0.75rem 1.375rem"
+    height: "3rem"
   button-danger:
     backgroundColor: "transparent"
-    textColor: "{colors.pomegranate}"
+    textColor: "{colors.critical}"
+    typography: "{typography.button}"
     rounded: "{rounded.ctl}"
+    padding: "0.75rem 1.375rem"
+    height: "3rem"
   button-sm:
     rounded: "{rounded.ctl-sm}"
     padding: "0.375rem 0.875rem"
     height: "2.25rem"
   input:
-    backgroundColor: "{colors.stall}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    typography: "{typography.body}"
+    typography: "{typography.field}"
     rounded: "{rounded.ctl}"
     padding: "0.625rem 0.875rem"
     height: "3rem"
   tile:
-    backgroundColor: "{colors.stall}"
+    backgroundColor: "{colors.surface}"
     rounded: "{rounded.tile}"
     padding: "0.75rem 1rem"
     height: "3.5rem"
-  stall:
-    backgroundColor: "{colors.stall}"
-    rounded: "{rounded.stall}"
-    padding: "1.25rem"
+  tile-selected:
+    backgroundColor: "{colors.blush}"
+  panel:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.panel}"
+    padding: "{spacing.lg}"
   next-step:
-    backgroundColor: "{colors.saffron}"
+    backgroundColor: "{colors.blush}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.stall}"
-    padding: "1.375rem 1.25rem 1.25rem"
-  next-step-urgent:
-    backgroundColor: "{colors.pomegranate}"
-    textColor: "{colors.stall}"
+    rounded: "{rounded.panel}"
+    padding: "1.375rem 1.25rem"
+  next-step-calm:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+  risk-value:
+    textColor: "{colors.ink}"
+    typography: "{typography.numeral}"
+  risk-average:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.numeral}"
   chip-low:
-    backgroundColor: "{colors.herb-soft}"
-    textColor: "{colors.herb-ink}"
+    backgroundColor: "{colors.positive-soft}"
+    textColor: "{colors.positive-ink}"
+    typography: "{typography.chip}"
     rounded: "{rounded.pill}"
     padding: "0.25rem 0.75rem"
   chip-medium:
-    backgroundColor: "{colors.apricot-soft}"
-    textColor: "{colors.apricot-ink}"
+    backgroundColor: "{colors.pending-soft}"
+    textColor: "{colors.pending-ink}"
+    typography: "{typography.chip}"
     rounded: "{rounded.pill}"
+    padding: "0.25rem 0.75rem"
   chip-high:
-    backgroundColor: "{colors.pomegranate-soft}"
-    textColor: "#9b1f36"
+    backgroundColor: "{colors.critical-soft}"
+    textColor: "{colors.critical}"
+    typography: "{typography.chip}"
     rounded: "{rounded.pill}"
+    padding: "0.25rem 0.75rem"
   chip-refer:
-    backgroundColor: "{colors.plum-soft}"
-    textColor: "{colors.plum}"
+    backgroundColor: "{colors.consult-soft}"
+    textColor: "{colors.consult}"
+    typography: "{typography.chip}"
     rounded: "{rounded.pill}"
+    padding: "0.25rem 0.75rem"
   rail-link-active:
-    textColor: "{colors.stall}"
+    backgroundColor: "{colors.blush}"
+    textColor: "{colors.action-hover}"
     rounded: "{rounded.ctl}"
     padding: "0.5rem 0.75rem"
-    height: "2.75rem"
+    height: "3rem"
   tabbar-link-active:
-    textColor: "{colors.dome}"
-    typography: "{typography.small}"
-    height: "4rem"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.action}"
+    typography: "{typography.tab-active}"
+    padding: "0.375rem 0.125rem"
+    height: "3.75rem"
 ---
 
-# Design System: chance
+# Design System: Chance
 
 ## Overview
 
-**Creative North Star: "The Chorsu Dome"**
+**Creative North Star: "The Crowned Ribbon"**
 
-chance is the covered market under the Chorsu dome: every thing laid out on its own stall, the next step always at the centre. A deep dome teal owns the shell (the patient's curved header, the staff rail); a pale limestone ground sits underneath; white stalls with generous corners hold the goods. The produce of the market (pomegranate, apricot, herb, saffron, plum) does the state work and nothing else, so colour on a page always means something.
+Chance pairs a pink ribbon with an ink crown and geometric lettering. The white header carries that mark across the public pages, the patient account and the clinical workspace. The illustration of two women embracing brings the ribbon into the welcome and sign-in screens.
 
-Hierarchy comes from scale, not decoration. Figures that matter (a risk percentage, the next appointment date, a clinic's three numbers) are set large in Unbounded; everything else is Golos Text, which carries Cyrillic and Uzbek Latin equally. Every figure is followed by what it means and what to do. Comparisons are honest: one fixed scale for every risk dial, one capacity strip for every doctor's day, one mark vocabulary for every state.
+A patient can read her risk estimate alongside the average for her age and see what to do next. A blush panel groups the recommendation with its action. When a report calls for follow-up, the action and the report come first.
 
-The density splits by audience. Patients get one question per screen, big tap targets (3–3.5rem), and a single saffron "next step" per view. Staff get a teal rail, tables with state marks, and compact segmented controls on the same tokens. The world refuses the pink-ribbon medical app of white cards, grey text and one pink accent.
+Staff see the same colours and type at a higher density. A white navigation rail sits beside queues and schedules. Fine rules align patient details, dates, status labels and actions so staff can scan a row quickly.
 
 **Key Characteristics:**
-- Dome teal shell, limestone ground, white stalls; produce colours carry state only.
-- Unbounded for the wordmark and display numerals; Golos Text for everything else.
-- The dome dial: concentric rings comparing her 5-year risk with her age's average on a fixed 0–3% scale.
-- One state-mark vocabulary: filled = done, hollow = waiting, struck = cancelled.
-- Ring and dome geometry repeats: dial, journey stops, landing step rings, the header's curved edge and faint concentric pattern.
+- The original vector ribbon, crown and lettering sit on a light background.
+- Ribbon pink highlights large type and progress. Deep rose marks actions and focus.
+- Manrope sets headings and key figures. Golos Text carries explanations, labels and tables.
+- Two labelled percentages show the five-year comparison at equal size.
+- Thin lines connect the steps of a journey. Marks and words identify each status.
 
 ## Colors
 
-A shaded market palette: one deep teal architecture, a limestone floor, white counters, and five produce colours that only ever speak about state.
+White and cool grey make up the large surfaces. Dark ink, two pinks and a pale blush carry the Chance identity.
 
 ### Primary
-- **Dome Teal** (dome): the shell. Patient dome header, staff rail, primary buttons, links, the selected day, the current journey stop, confirmed capacity cells, display figures in the clinic ledger. **Dome Deep** (dome-deep) is its hover.
-- **Glazed Turquoise** (glaze): the reference. The dial's inner "average" ring, the focus ring, the "now" step of the questionnaire progress, the wordmark's dot. **Glaze Soft** (glaze-soft) is the focus halo on inputs, the halo around the current mark, and the selection colour. **Dome Ink** (dome-ink) is secondary text on teal.
+- **Ribbon pink** (ribbon) colours the ribbon, emphasis in the public headline, step numbers and current progress.
+- **Action rose** (action) identifies primary buttons, links, focus outlines and selected days. **Deep rose** (action-hover) darkens buttons on hover and labels the active staff section.
+- **Blush** (blush) groups the next step, booking confirmation and selected choices. **Blush line** (blush-line) outlines these panels and danger buttons.
 
-### Secondary (state produce)
-- **Pomegranate** (pomegranate): high risk, urgent, no-show, BI-RADS needing action, errors. Soft tint behind the high chip and danger hover.
-- **Apricot** (apricot): caution and waiting, as fills only (medium dial ring, booked capacity cells, hollow waiting marks). As text it becomes **Apricot Ink** (apricot-ink); apricot on white is never text.
-- **Herb** (herb): done and low. Done marks, completed cells, done journey stops; **Herb Ink** for text.
-- **Saffron** (saffron): the next step. The next-step card, the booking confirm bar, the rail's primary call to action and its counts. **Saffron Ink** for body text on it.
-- **Plum** (plum): "see a doctor" (refer). The refer chip and the icon at the centre of a refer dial.
+### Secondary (status)
+- **Green** (positive) marks completion and low risk. Low chips use positive-ink on positive-soft.
+- **Violet** (pending) marks waiting, booked slots and medium risk. Medium chips use pending-ink on pending-soft.
+- **Crimson** (critical) marks high risk, missed appointments, errors and urgent report badges. High chips use crimson on critical-soft.
+- **Blue** (consult) marks the consultation state and the icons for a summary without a percentage. Consultation chips sit on consult-soft.
 
 ### Neutral
-- **Limestone** (ground): page background, inset notes, figure wells, day badges, disabled input fill.
-- **Stall White** (stall): every card, input, tile and table surface.
-- **Line / Line Strong** (line, line-strong): dividers and table rules / input, tile and stepper borders, dial track, hollow idle marks.
-- **Ink / Ink 2 / Ink 3** (ink, ink-2, ink-3): text, secondary text, tertiary text and placeholders.
+- **White** (surface) fills public pages, headers, the staff rail, panels and fields.
+- **Cool grey** (ground) sits behind account pages and fills inset notes, date blocks and disabled fields.
+- **Line** (line) separates rows and outlines panels. **Strong line** (line-strong) defines interactive boundaries and empty marks.
+- **Ink** (ink) colours the crown, lettering, headings, main text and selected language. Secondary ink (ink-2) carries explanations and the age average. Muted ink (ink-3) carries captions, placeholders and future journey labels.
 
 ### Named Rules
-**The Produce Rule.** Pomegranate, apricot, herb, saffron and plum carry state, never decoration. If a produce colour appears, it answers "what state is this in?"
+**The Two Pinks Rule.** Use ribbon pink for the mark, large emphasis and progress. Use action rose for links, primary buttons and keyboard focus.
 
-**The Colour-Plus-Words Rule.** A level is never colour alone: chips always carry the level's word, dials carry an aria-label and a legend, marks sit next to a status label.
+**The Status Label Rule.** Pair every status colour with a word, a labelled row or a legend that spells out its meaning.
 
-**The One Saffron Rule.** Saffron marks the single next step on a view (next-step card, confirm bar, rail call to action). Two saffron surfaces compete; demote one.
+**The Next Step Rule.** Keep the next action beside its reason. Use blush for a recommendation that requires action and white for a routine booked visit or waiting state.
 
 ## Typography
 
-**Display Font:** Unbounded Variable (with Golos Text Variable, sans-serif)
-**Body Font:** Golos Text Variable (with Segoe UI, sans-serif)
+**Display font** Manrope Variable, with Golos Text Variable and sans-serif as fallbacks.
 
-**Character:** Unbounded is the dome: wide, round and confident, used only for the wordmark and the numbers people act on. Golos Text is the market's plain speech, legible in Cyrillic and Uzbek Latin at every size.
+**Body font** Golos Text Variable, with Segoe UI and sans-serif as fallbacks.
+
+The two families support Russian and Uzbek Latin. Headings balance across lines. Labels can wrap, and tabular figures align in tables, dates and risk summaries.
 
 ### Hierarchy
-- **Display** (Unbounded 700, clamp(2rem, 1.4rem + 3vw, 3.25rem), 1.08, -0.035em): the landing headline only, white on teal.
-- **Numeral** (Unbounded 700, 1.375rem–2.75rem, ~1.05, -0.03 to -0.04em): dial centre figure (19% of dial size), next-step date, risk figures, ledger figures, day and time buttons, BI-RADS badges, code and stepper inputs.
-- **Headline** (Golos 700, clamp(1.5rem, 1.2rem + 1.4vw, 2rem), 1.2, -0.01em): page h1; the dome greeting runs slightly larger (to 2.125rem).
-- **Title** (Golos 700, 1.25rem): card h2 and next-step heading. Questionnaire questions use clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem).
-- **Subtitle** (Golos 650, 1.0625rem): h3 inside stalls, visit titles.
-- **Body** (Golos 400, 1rem, 1.5): all running text; explanations cap at 40rem.
-- **Label** (Golos 600, 0.9375rem): form labels, chips (650), table body, rail links (550).
-- **Small** (Golos 400–600, 0.75–0.875rem): hints, table headers, tab bar labels, captions.
-
-Tabular numerals are on for tables and `.num`. Headings use `text-wrap: balance`.
+- **Display** (Manrope 800, 2.125–3.625rem, line height 1.09) sets the public headline. At 48rem and below it uses 1.75–2.875rem and 1.12.
+- **Numeral** (Manrope 780, 1.75–2.75rem, 1.1) sets both five-year percentages. Appointment dates use 760 at 1.625–2.25rem. Clinic statistics use 700 at 2–2.75rem on wide screens.
+- **Headline** (Manrope 800, 1.625–2.25rem, 1.2) introduces a page or greets a patient.
+- **Title** (Manrope 760, 1.25rem) heads a panel. Next steps use 1.375rem and questionnaire prompts use 1.25–1.5rem.
+- **Subtitle** (Manrope 730, 1.0625rem) identifies a visit, study or subsection.
+- **Body** (Golos Text 400, 1rem, 1.5) carries running text. Risk explanations use 1.0625rem and a maximum width of 40rem.
+- **Label** (Golos Text 600, 0.9375rem) names a field. Risk labels use 550 and chips use 650. Standard button text uses 650 at 1rem.
+- **Small** (Golos Text 400, 0.875rem) carries hints and notes. Table headers and mobile tabs use 0.8125rem.
 
 ### Named Rules
-**The Numbers-In-Unbounded Rule.** Unbounded is reserved for the wordmark and for figures a person acts on. Words never set in Unbounded, apart from the landing headline.
+**The Wordmark Rule.** Use the supplied SVG lettering and crowned ribbon together. Preserve their proportions as the header narrows.
 
-**The Meaning-After-Figure Rule.** Every display figure is followed, in Golos, by what it means and what to do next.
+**The Comparison Rule.** Give the patient estimate and the age average equal type size. Label each value directly and explain the comparison below when available.
 
 ## Layout
 
-The patient shell is a dome header band (teal, max 68rem inner width) whose curved bottom edge is overlapped by the first stall (`margin-top: -3.5rem` on the main column). Below 56.25rem the patient navigation is a fixed four-item bottom tab bar (4rem tall, translucent white with blur, safe-area aware); at 56.25rem and wider the same links move inline into the dome bar as pills and the home grid becomes two columns (1.15fr / 1fr: dial and next step left, results and booking right).
+Public pages use a centred column up to 74rem wide. The welcome text and illustration share a 1.15 to 1 grid. Sign-in uses equal columns. At 62rem the header sheds the steps link. At 48rem the text or form leads a single column and the three public steps run vertically. At 32rem the assessment button fills its row.
 
-The staff shell is a 16rem sticky teal rail plus a work column (max 84rem, padding clamp(1rem, 3vw, 2.5rem)). Below 56.25rem the rail collapses into a top bar: wordmark, call to action and language/logout on one row, sections as a horizontally scrolling row beneath. Staff two-column layouts (1.6fr / min 19rem) stack to one column at the same breakpoint.
+Patient pages use a white header and a centred column up to 68rem wide. The questionnaire and risk detail narrow to 42rem. At 60rem and above, the four patient tabs sit in the header and the home and visits grids split 1.1 to 1. Below that width the tabs stay fixed at the bottom. Leave 6.5rem plus the device safe area below the content.
 
-Breakpoints: 56.25rem (shell switch), 30rem (figure pairs and questionnaire nav stack), 22rem (dial card and risk header centre and stack). The spacing rhythm is 0.25 / 0.5 / 0.75 / 1 / 1.25 / 1.5 / 2rem; stalls pad 1.25rem, 1.5rem on wide screens; grids gap 1–1.25rem.
+Staff pages pair a sticky 16rem rail with a work area up to 84rem wide. Two work columns stack at 70rem. Below 60rem the rail moves above the work area. At 48rem directory rows become labelled groups. At 40rem multiple navigation links form two columns and schedules group status and actions under the patient name.
 
-**The One-Question Rule.** The risk questionnaire shows one question per step (max 40rem column), a segmented progress bar above (done = dome, now = glaze, ahead = line), and Back / Next below.
+Public and patient gutters range from 1rem to 4.5rem. Most grids use a 1.25rem gap. At 30rem patient home gaps shrink to 1rem and the questionnaire puts Next above Back. At 23rem panels use 1rem padding.
+
+**The One Question Rule.** Show one question per step with a count and segmented progress above it. Completed segments use ink, the current segment uses ribbon pink and future segments use the divider colour.
 
 ## Elevation & Depth
 
-Mostly tonal: limestone ground, white stalls, teal shell. A single soft teal-tinted lift separates stalls from the ground; nothing else floats except the tab bar's blur. Selection and borders use inset rings rather than outer shadows.
+Panels sit flat on a cool grey page. A thin border separates white panels from their surroundings. Blush draws attention to a decision, and grey insets group notes and report text.
 
 ### Shadow Vocabulary
-- **Stall Lift** (`box-shadow: 0 1px 2px rgb(15 94 110 / 0.06), 0 10px 28px -16px rgb(15 94 110 / 0.28)`): every stall, next-step card and landing step card. The only resting shadow.
-- **Inset Ring** (`box-shadow: inset 0 0 0 1.5px <line-strong | dome>`): ghost buttons, selected tiles and time slots (plus 1px dome), hollow marks and empty capacity cells.
-- **Focus Halo** (`box-shadow: 0 0 0 3px glaze-soft`): inputs on focus; keyboard focus elsewhere is a 3px glaze outline with 2px offset.
+- **Inset borders** outline ghost buttons (1px), free schedule slots (1.5px) and hollow status marks (2px). A selected tile or time gains a 1px rose inset.
+- **Focus halo** surrounds a focused field with 3px of blush and a rose border. The default keyboard outline is 3px rose with a 3px offset. Choice tiles and file targets use a 2px offset.
 
 ### Named Rules
-**The One Lift Rule.** Only stalls lift, and they all lift the same amount. State is shown by fill and inset ring, never by raising an element.
+**The Flat Panel Rule.** Keep panels free of drop shadows. Show selection through the fill, border and control state.
 
 ## Shapes
 
-Generous, market-stall curves on surfaces (20px), friendlier-than-default controls (12px), slightly rounder choice tiles and slots (14px), full pills for chips, language switches and counts. Circles carry meaning: dial rings, journey stops, state marks, landing step rings, the wordmark dot, the dome's curved edge (an ellipse 180% wide) and the faint concentric ring pattern in the header and rail (white at 4–6% opacity). Strips (capacity cells, progress segments, legend swatches) use a small 3px radius. Borders are 1.5px wherever a control is outlined.
+Use 16px corners for panels, 14px for answer tiles, notes and booking choices, 12px for controls and 10px for small buttons. Chips, counts, language options and the public assessment button have fully rounded ends. Fine lines connect circular steps. Short progress segments and schedule cells have 3px corners.
 
 ## Components
 
 ### Buttons
-Solid, calm, tactile.
-- **Shape:** gently rounded (12px); small variant 10px.
-- **Primary:** dome teal, white Golos 650 text, min-height 3rem, padding 0.75rem 1.375rem; icon gap 0.5rem.
-- **Hover / Active:** dome-deep on hover; scale(0.98) on press; 160ms ease-out (cubic-bezier(0.16, 1, 0.3, 1)).
-- **Ink:** ink fill for neutral heavy actions. **Ghost:** transparent with a 1.5px line-strong inset ring, dome text; ring turns dome on hover. On the teal hero, ghost goes white. **Danger:** transparent, pomegranate text and pale pomegranate ring; pomegranate-soft on hover.
-- **Disabled:** line fill, ink-3 text, no press.
+- **Primary** uses white text on action rose, a 3rem minimum height, 0.75rem by 1.375rem padding and a 0.5rem icon gap. The public assessment button is taller with rounded ends.
+- **Hover and press** darken the primary fill and scale a pressed button to 0.98. Transitions take 160ms with the shared ease-out curve.
+- **Ghost** uses an ink label on a transparent background. Hover adds blush and a rose outline. **Danger** uses crimson text and a blush border. Hover adds a pale crimson fill.
+- **Quiet** removes the border and uses secondary ink for minor schedule actions. Small buttons use 0.875rem text and a 2.25rem minimum height.
+- **Disabled primary** uses the divider colour with secondary ink and skips the press effect. Control heights in the tokens are minimums.
 
 ### Chips and Marks
-- **Level chips:** full pills, soft produce tint with produce-ink text and the level word (low herb, medium apricot, high pomegranate, refer plum, neutral ground).
-- **BI-RADS badge:** a 2rem Unbounded pill; herb/apricot tints for benign and waiting, solid pomegranate with white for urgent.
-- **State marks:** 0.75rem circles. Done = herb filled; now = dome filled with glaze halo; waiting = apricot hollow ring; urgent = pomegranate filled; idle = line-strong hollow; cancelled = ink-3 ring with a diagonal strike.
+- **Level chips** pair the localised level with its status tint. Neutral chips use secondary ink on cool grey.
+- **BI-RADS badges** are 2rem tall. Categories 1 and 2 use green, 0 and 3 use violet, and 4–6 use white text on crimson.
+- **Status marks** are 0.75rem circles. A green dot means complete, rose with a blush halo means confirmed, hollow violet means waiting, crimson means missed, hollow grey means idle and a diagonal strike means cancelled.
 
 ### Cards / Containers
-- **Stall:** white, 20px radius, Stall Lift, 1.25rem padding (1.5rem wide).
-- **Next-step card:** saffron stall with the date in Unbounded, one line in saffron-ink, and a full-width primary button (auto width on desktop). Calm variant is white; urgent variant is pomegranate with white text.
-- **Note:** limestone inset, 14px radius, small ink-2 text.
+- **Panel** uses a white surface, a 1px divider border and 1.25rem padding, increasing to 1.5rem from 60rem.
+- **Next step** groups a heading, date when relevant, explanation and action inside a blush border. The button spans the panel below 60rem. The white variant can show a booked visit with an outlined action.
+- **Note** uses small secondary text on a grey inset. Alert and confirmation variants use dark ink on pale crimson or pale green.
+- **Demo notice** appears above the authenticated page content only when `VITE_DEMO=1`. Its localised text identifies fictional data in deep rose (0.875rem, weight 600).
 
 ### Inputs / Fields
-- **Style:** white, 1.5px line-strong border, 12px radius, min-height 3rem, Golos 1rem.
-- **Hover / Focus:** border goes ink-3 on hover; dome border plus 3px glaze-soft halo on focus.
-- **Choice tiles:** radio answers as 3.5rem tiles; selected tile gets a dome border, pale teal fill and inner ring.
-- **Stepper:** minus / number / plus, 3.5rem square buttons, the number in Unbounded.
-- **Error:** pomegranate text, weight 500.
+- **Fields** use white, a 1.5px strong border, 12px corners, 1rem text and a 3rem minimum height. The border darkens on hover and changes to rose on focus over 140ms.
+- **Choice tiles** make the whole answer a target at least 3.5rem tall. Selection adds blush, a rose border and an inset ring. The radio remains visible.
+- **Stepper** places a centred Manrope number between two 3.5rem square buttons.
+- **Errors** use crimson text at weight 500. Disabled text fields use a cool grey fill and muted ink.
 
 ### Navigation
-- **Patient tab bar:** four icon-over-label links, ink-3 at rest, dome when active (icon stroke thickens to 2.25). From 56.25rem: inline pills in the dome bar, dome-ink at rest, white stall pill with dome text when active.
-- **Staff rail:** teal with faint concentric rings; links dome-ink, 12px radius, white at 8% on hover, 14% and bold when active; saffron count pills; saffron call-to-action button at the top.
-- **Language switch:** UZ/RU pill pair; active is white on teal, dome on light.
-- **Segmented control:** white track with a 1px line ring; the pressed segment is dome.
+- **Patient tabs** place an icon above each label on mobile. The active tab uses rose and a thicker icon stroke (2.25). Desktop tabs place the icon beside the label and add a blush background to the active tab.
+- **Staff rail** uses a white background and a fine right border. Hover adds cool grey. The active link pairs deep rose with blush and a rose count badge. The upload action uses a primary button.
+- **Language switch** presents UZ and RU on a grey track. The selected language uses white on ink.
+- **Segmented control** uses a white track with a fine border and a white label on the selected ink segment.
 
-### The Dome Dial (signature)
-The dome seen from above. Outer ring (stroke 13 of 120) is her own 5-year risk, coloured by level (herb, apricot, pomegranate; line-strong for refer or none). Inner ring (stroke 8) is the average for her age, always glaze. Both draw on one fixed 0–3% scale so any two dials compare honestly; 3% and above fill the ring; a non-zero value shows at least a 2% sliver. The centre shows the figure in Unbounded, or a plum doctor-visit icon for refer and a question icon when empty. Size via `--dial` (9rem, 11rem from 56.25rem). One draw animation on mount, 1100ms ease-out, inner ring 120ms behind. A legend with short bars sits beside it.
+### Risk Summary (signature)
+Place the five-year heading and level chip above a two-column definition list. The patient's percentage appears on the left in ink and the average for her age on the right in secondary ink. A fine vertical rule separates them. Keep both columns on phones. State the comparison in words underneath when the average permits it. Show lifetime risk separately on the detail page.
+
+For an empty assessment, show a question icon and an explanation. For a referral, show the consultation icon and the level chip. Both use a 2.5rem blue icon and omit percentages.
 
 ### Journey Strip
-Four stops on a line: done stops herb-filled, current dome-filled with a glaze halo, future hollow; labels under each.
+Four labelled stops sit on a fine line. Completed stops are solid green. The current stop has a ribbon pink centre, a white gap and a pink outline. Future stops are hollow grey circles.
 
 ### Capacity Strip (staff schedule)
-A doctor's day as a row of equal 0.75rem cells: empty = hollow ring, booked = apricot, confirmed = dome, completed = herb, no-show = pomegranate, cancelled = hatched. Paired with a "busy of total" count.
+One equal-width cell represents each appointment slot. Free slots are outlined, booked slots violet, confirmed slots ink, completed slots green and missed slots crimson. Cancelled slots use diagonal hatching. The occupied count excludes cancelled slots from the total. Label each status in the schedule below.
 
 ### Booking
-Horizontal day buttons (4.5rem, Unbounded day number; selected = dome fill) above a grid of time slots (Unbounded time; selected = dome ring and pale teal fill), then a saffron confirm bar.
+A horizontal row of 4.5rem day buttons sits above a flexible time grid. The selected day uses white on rose. The selected time uses a rose border and blush fill. A blush confirmation panel repeats the details above the booking button.
 
 ### Icons
-One inline stroke set: 24px grid, 1.75 stroke, round caps and joins, `currentColor`, 1.375rem default.
+Draw inline SVG icons on a 24px grid with 1.75 strokes, round caps and joins, and `currentColor`. The usual size is 1.375rem. The logo pairs `favicon.svg` (1.75em wide) and `chance.svg` (7.25em wide) with a 0.5em gap.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put the shell in dome teal and every unit of content on a white stall over limestone.
-- **Do** use produce colours only for state, and always with words (chip text, status label, legend, aria-label).
-- **Do** draw every risk on the dial's fixed 0–3% scale, with the glaze average ring beside it.
-- **Do** use the mark vocabulary for any status: filled = done, hollow = waiting, struck = cancelled.
-- **Do** set the numbers people act on in Unbounded 700, followed by one Golos sentence of meaning.
-- **Do** keep patient tap targets at 3rem minimum (choice tiles and slots 3.5rem) and one question per step.
-- **Do** write Uzbek dates with the spelled-out month and weekday names in `format.ts` ("14-dekabr, 2026"); browsers lack Uzbek calendar data and print "2026 M12 14".
-- **Do** respect reduced motion: all animation and transition is removed under `prefers-reduced-motion: reduce`.
+- **Do** keep the ribbon pink and the crown and lettering in ink on a light background.
+- **Do** give status marks a label and risk distributions a legend.
+- **Do** keep both five-year figures visible together and explain the comparison in plain language.
+- **Do** put the doctor's report beside the next action when follow-up is needed.
+- **Do** allow Russian and Uzbek labels to wrap and use the local date helpers in `format.ts`.
+- **Do** give primary patient actions at least 3rem of height and answer tiles and time slots at least 3.5rem.
+- **Do** remove animations and transitions when the user requests reduced motion.
 
 ### Don't:
-- **Don't** build the pink-ribbon medical app: white cards on white, grey text and one pink accent.
-- **Don't** use apricot as text on white; use apricot-ink.
-- **Don't** rescale a dial to its own data or add a second risk scale.
-- **Don't** add resting shadows beyond the Stall Lift, or lift elements to show state.
-- **Don't** set body words in Unbounded or numbers that matter in anything else.
-- **Don't** place more than one saffron next-step surface on a view.
+- **Don't** use yellow in the interface or the logo.
+- **Don't** turn headers, navigation rails or page backgrounds dark.
+- **Don't** typeset the Chance lettering with a UI font.
+- **Don't** use bright ribbon pink for small text links or primary button fills.
+- **Don't** turn the risk comparison into a gauge or show a percentage for a referral.
+- **Don't** use a raised panel or a solid warning background to emphasise the next step.

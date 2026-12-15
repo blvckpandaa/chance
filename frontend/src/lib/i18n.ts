@@ -7,10 +7,12 @@ export const LANGS = ["uz", "ru"] as const;
 export type Lang = (typeof LANGS)[number];
 
 const saved = typeof localStorage !== "undefined" ? localStorage.getItem("lang") : null;
+const initialLang = saved === "uz" ? "uz" : "ru";
+document.documentElement.lang = initialLang;
 
 i18n.use(initReactI18next).init({
   resources: { ru: { translation: ru }, uz: { translation: uz } },
-  lng: saved === "uz" || saved === "ru" ? saved : "ru",
+  lng: initialLang,
   fallbackLng: "ru",
   interpolation: { escapeValue: false },
 });

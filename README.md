@@ -104,6 +104,9 @@ cd backend && python manage.py migrate && python manage.py seed_demo
 снимки, заключения и слоты записи. Снимки **синтетические** (нарисованы программой),
 результатов AI нет: без обученной модели подсказка показывается как «AI недоступен».
 
+Для демонстрационной базы задайте `VITE_DEMO=1` при запуске или сборке фронтенда.
+В кабинетах появится пометка о вымышленных данных. По умолчанию пометка скрыта.
+
 Без Docker (SQLite, задачи Celery выполняются сразу):
 
 ```
@@ -111,7 +114,7 @@ cd backend
 set DJANGO_ENV=dev& set DEV_OTP_CODE=111111& set CELERY_TASK_ALWAYS_EAGER=1
 python manage.py migrate && python manage.py seed_demo --content
 python manage.py runserver
-cd ..\frontend && npm run dev      # http://localhost:5173
+cd ..\frontend && set VITE_DEMO=1& npm run dev      # http://localhost:5173
 ```
 
 ## Безопасность (этап 8)

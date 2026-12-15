@@ -1,35 +1,68 @@
-/* Breakpoints for every screen; keep this file last. */
-
-/* ---------- breakpoints ---------- */
-@media (min-width: 56.25rem) {
-  .tabbar {
-    position: static; display: flex; gap: 0.25rem; background: transparent; border: 0; padding: 0; backdrop-filter: none;
-  }
-  .tabbar a { flex-direction: row; min-height: 2.75rem; padding: 0.5rem 0.875rem; border-radius: 999px; font-size: 0.9375rem; color: var(--dome-ink); gap: 0.5rem; }
+/* Wide screens keep the patient tabs in the header. */
+@media (min-width: 60rem) {
+  .tabbar { position: static; display: flex; gap: 0.25rem; border: 0; padding: 0; }
+  .tabbar a { flex-direction: row; min-height: 2.875rem; padding: 0.5rem 0.75rem; border-radius: var(--r-ctl); font-size: 0.9375rem; gap: 0.5rem; }
   .tabbar a .icon { width: 1.25rem; height: 1.25rem; }
-  .tabbar a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
-  .tabbar a.active { background: var(--stall); color: var(--dome); }
+  .tabbar a:hover { background: var(--ground); }
+  .tabbar a.active { background: var(--blush); }
   .p-main { padding-bottom: 3rem; }
-  .p-home { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .p-home, .visits-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
   .stall { padding: 1.5rem; }
-  .dial-card { --dial: 11rem; }
-  .risk-top { --dial: 11rem; gap: 2rem; }
-  .next { padding: 1.75rem 1.5rem 1.5rem; }
+  .next { padding: 1.625rem 1.5rem; }
   .next .btn { width: auto; }
 }
-@media (max-width: 56.24rem) {
+@media (max-width: 70rem) {
+  .s-cols, .s-cols.side { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 59.99rem) {
+  html:has(.tabbar) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .patient-bar { min-height: 4.5rem; }
   .s-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .rail { position: relative; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.75rem 1rem 0.5rem; overflow: visible; }
-  .rail-brand p { display: none; }
-  .rail nav { order: 3; width: 100%; display: flex; overflow-x: auto; gap: 0.25rem; padding-bottom: 0.25rem; scrollbar-width: none; }
+  .rail {
+    position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center;
+    gap: 0.625rem 0.875rem; padding: 0.75rem 1rem 0.5rem; border: 0; border-bottom: 1px solid var(--line); overflow: visible;
+  }
+  .rail-brand { padding: 0; }
+  .rail-brand p, .rail-foot .who { display: none; }
+  .rail nav { order: 3; width: 100%; display: flex; overflow-x: auto; gap: 0.25rem; padding-bottom: 0.25rem; }
   .rail nav a { flex: none; min-height: 2.75rem; }
-  .rail .rail-cta { order: 2; margin: 0 0 0 auto; min-height: 2.75rem; padding: 0.5rem 0.875rem; font-size: 0.875rem; }
-  .rail-foot { margin: 0; padding: 0; order: 1; display: flex; gap: 0.5rem; }
-  .rail-foot .who { display: none; }
-  .s-cols, .s-cols.side { grid-template-columns: 1fr; }
+  .rail .rail-cta { order: 1; margin-top: 0; margin-left: auto; min-height: 2.75rem; padding: 0.5rem 0.875rem; font-size: 0.9375rem; }
+  .rail-foot { margin: 0 0 0 auto; padding: 0; border: 0; order: 2; }
   .s-main { padding-top: 1.25rem; }
 }
+/* Keep each patient's identity and report status together on a small screen. */
+@media (max-width: 48rem) {
+  .directory, .directory tbody { display: block; }
+  .directory thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .directory tr { display: grid; gap: 0.5rem; grid-template-columns: minmax(0, 1fr); }
+  .directory tr + tr { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .directory td { display: block; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .directory .who { order: -1; padding-right: 1.5rem; font-size: 1rem; }
+  .directory td.muted { position: absolute; right: 0; top: 0.375rem; color: var(--action); pointer-events: none; }
+  .directory tr + tr td.muted { top: 1.375rem; }
+  .directory td[data-label] { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; text-align: right; }
+  .directory td[data-label]::before { content: attr(data-label); color: var(--ink-3); font-size: 0.875rem; text-align: left; }
+  .directory .actions { justify-content: flex-start; }
+  .directory .state { color: var(--ink-2); margin-top: 0.25rem; }
+  .directory .stretch::after { z-index: 1; }
+}
 @media (max-width: 40rem) {
+  .rail nav:has(a + a) { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .rail nav a { font-size: 0.875rem; gap: 0.375rem; padding-inline: 0.5rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .rail nav .icon { width: 1.125rem; height: 1.125rem; }
+  .rail nav .count { min-width: 1.25rem; padding: 0.125rem 0.25rem; }
+  .rail .rail-cta { order: 2; width: 100%; }
+  .rail-foot { order: 1; }
+  .wordmark { font-size: 0.8125rem; }
+  .greeting { padding: 1.5rem 0 1.125rem; }
+  .patient-tools { gap: 0.5rem; }
+  .time-btn { align-content: start; }
+  .period { margin-top: 0.75rem; }
+  .period .field { flex: 1 1 7.25rem; }
+  .ledger { column-gap: 1rem; }
+  .ledger .figure { font-size: 1.75rem; }
+  .s-head .segmented button { padding-inline: 0.625rem; }
+  .day-block header { flex-wrap: wrap; gap: 0.5rem; }
   /* a day's slots as stacked rows: time | who, then state and actions under the name */
   .day-block .table, .day-block .table tbody, .day-block .table td { display: block; }
   .day-block .table tr { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 0.75rem; row-gap: 0.375rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
@@ -38,16 +71,28 @@
   .day-block .table-wrap { overflow: visible; }
   .day-block .actions { justify-content: flex-start; flex-wrap: wrap; }
 }
-@media (max-width: 22rem) {
-  .dial-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .dial-card .what { justify-items: center; }
-  .dial-card .legend div { justify-content: center; }
-  .risk-top { grid-template-columns: 1fr; justify-items: center; }
-}
 @media (max-width: 30rem) {
+  .p-home, .p-home > .col { gap: 1rem; }
   .figures { grid-template-columns: 1fr; }
   .quiz-nav { grid-template-columns: 1fr; }
   .quiz-nav .btn.ghost { order: 2; }
+  .people li { flex-wrap: wrap; }
+  .history a { gap: 0.5rem; }
+  .history .chip { max-width: 8.5rem; white-space: normal; }
+  .journey li { font-size: 0.8125rem; }
+  .state { white-space: normal; }
+}
+@media (max-width: 23rem) {
+  .wordmark { font-size: 0.71875rem; }
+  .rail nav a { font-size: 0.8125rem; padding-inline: 0.25rem; }
+  .hero-copy .start { padding-inline: 0.875rem; gap: 0.5rem; font-size: 1rem; }
+  .patient-bar, .rail { column-gap: 0.375rem; }
+  .rail-foot .row, .patient-tools { gap: 0.25rem; }
+  .stall, .next { padding: 1rem; }
+  .journey li { font-size: 0.75rem; }
+  .ledger { column-gap: 0.75rem; }
+  .ledger .figure { font-size: 1.375rem; }
+  .history .chip { max-width: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

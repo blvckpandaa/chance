@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../lib/auth";
-import { LangSwitch, Wordmark } from "./Brand";
+import { DemoNotice, LangSwitch, Wordmark } from "./Brand";
 import Icon, { type IconName } from "./Icon";
 
 export interface RailItem {
@@ -13,7 +13,7 @@ export interface RailItem {
   count?: number;
 }
 
-/** The dome rail for clinic staff: sections on the left, the work on the right. */
+/** Navigation rail for clinic staff: sections on the left, the work on the right. */
 export default function StaffShell({
   home,
   subtitle,
@@ -76,8 +76,10 @@ export default function StaffShell({
         </div>
       </aside>
       <main className="s-main">
+        <DemoNotice />
         {children}
-        <p className="small muted" style={{ marginTop: "2.5rem" }}>
+        <p className="p-foot">
+          <Icon name="info" />
           {t("app.disclaimer")}
         </p>
       </main>

@@ -28,7 +28,9 @@ beforeEach(() => {
 test("home page renders in Russian by default and links to login", () => {
   renderAt(<App />);
   expect(screen.getByRole("link", { name: "chance" })).toBeInTheDocument();
-  expect(screen.getByText("Узнайте свой риск рака груди и не пропустите маммографию")).toBeInTheDocument();
+  expect(screen.getByRole("heading", {
+    level: 1, name: "Узнайте свой риск рака груди и не пропустите маммографию",
+  })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Пройти оценку риска" })).toHaveAttribute(
     "href",
     "/login",
@@ -69,6 +71,6 @@ test("doctor cannot open the patient cabinet", async () => {
   mockFetch(() => ({ body: { ...patient, role: "doctor", profile: null } }));
   renderAt(<App />, "/patient");
   await waitFor(() =>
-    expect(screen.getByRole("link", { name: "Пройти оценку риска" })).toBeInTheDocument(),
+    expect(screen.getByRole("link", { name: "Открыть кабинет" })).toHaveAttribute("href", "/doctor"),
   );
 });

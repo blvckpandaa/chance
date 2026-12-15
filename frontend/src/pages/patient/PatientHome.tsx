@@ -3,15 +3,15 @@ import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
-import { LangSwitch, Wordmark } from "../../components/Brand";
-import Dial from "../../components/Dial";
+import { DemoNotice, LangSwitch, Wordmark } from "../../components/Brand";
+import RiskSummary from "./RiskSummary";
 import Icon, { type IconName } from "../../components/Icon";
-import { fmtBig, fmtDate, fmtPct } from "../../lib/format";
+import { fmtBig, fmtDate } from "../../lib/format";
 import { activeAppointment, type Appointment } from "../../lib/appointments";
 import AppointmentsCard, { JourneyBar, VisitSummary } from "./Appointments";
 import MyResults, { ResultItem, type MyMammogram } from "./MyResults";
 import ProfileForm from "./ProfileForm";
-import { History, Legend, Questionnaire, Ratio, ResultPage, ResultView, type Assessment } from "./Risk";
+import { History, Questionnaire, ResultPage, ResultView, type Assessment } from "./Risk";
 import Reminders, { type Screening } from "./Screening";
 
 const TABS: { to: string; key: string; icon: IconName; end?: boolean }[] = [
@@ -27,43 +27,42 @@ function Shell({ title, lead, children }: { title: string; lead?: string; childr
   const navigate = useNavigate();
   return (
     <>
-      <header className="dome">
-        <div className="dome-inner">
-          <div className="dome-bar">
-            <Wordmark to="/patient" />
-            <nav className="tabbar" aria-label={t("nav.patient")}>
-              {TABS.map((tab) => (
-                <NavLink key={tab.key} to={tab.to} end={tab.end}>
-                  <Icon name={tab.icon} />
-                  {t(`nav.${tab.key}`)}
-                </NavLink>
-              ))}
-            </nav>
-            <div className="right">
-              <LangSwitch />
-              <button
-                type="button"
-                className="icon-btn"
-                aria-label={t("nav.logout")}
-                title={t("nav.logout")}
-                onClick={() => {
-                  logout();
-                  navigate("/");
-                }}
-              >
-                <Icon name="logout" />
-              </button>
-            </div>
-          </div>
-          <div className="greeting">
-            <h1>{title}</h1>
-            {lead && <p>{lead}</p>}
+      <header className="patient-head">
+        <div className="patient-bar">
+          <Wordmark to="/patient" />
+          <nav className="tabbar" aria-label={t("nav.patient")}>
+            {TABS.map((tab) => (
+              <NavLink key={tab.key} to={tab.to} end={tab.end}>
+                <Icon name={tab.icon} />
+                {t(`nav.${tab.key}`)}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="patient-tools">
+            <LangSwitch />
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={t("nav.logout")}
+              title={t("nav.logout")}
+              onClick={() => {
+                logout();
+                navigate("/");
+              }}
+            >
+              <Icon name="logout" />
+            </button>
           </div>
         </div>
       </header>
       <main className="p-main">
+        <div className="greeting">
+          <DemoNotice />
+          <h1>{title}</h1>
+          {lead && <p>{lead}</p>}
+        </div>
         {children}
-        <p className="p-foot">{t("app.disclaimer")}</p>
+        <p className="p-foot"><Icon name="info" />{t("app.disclaimer")}</p>
       </main>
     </>
   );
@@ -133,7 +132,7 @@ function NextStep({ next }: { next: Next }) {
         <section className="next">
           <h2>{t("next.profile.title")}</h2>
           <p>{t("profile.fillFirst")}</p>
-          <Link className="btn ink" to="/patient/profile">
+          <Link className="btn" to="/patient/profile">
             {t("next.profile.action")}
           </Link>
         </section>
@@ -143,7 +142,7 @@ function NextStep({ next }: { next: Next }) {
         <section className="next">
           <h2>{t("next.risk.title")}</h2>
           <p>{t("next.risk.text")}</p>
-          <Link className="btn ink" to="/patient/risk/new">
+          <Link className="btn" to="/patient/risk/new">
             {t("home.cta")}
           </Link>
         </section>
@@ -156,7 +155,7 @@ function NextStep({ next }: { next: Next }) {
           <div className="date">{fmtBig(next.visit.starts_at)}</div>
           <VisitSummary a={next.visit} noDay />
           <p>{t("next.followup.bring")}</p>
-          <Link className="btn ink" to="/patient/visits">
+          <Link className="btn" to="/patient/visits">
             {t("next.visit.action")}
           </Link>
         </section>
@@ -164,7 +163,7 @@ function NextStep({ next }: { next: Next }) {
         <section className="next">
           <h2>{t("next.followup.title")}</h2>
           <p>{t("next.followup.text")}</p>
-          <Link className="btn ink" to="/patient/visits">
+          <Link className="btn" to="/patient/visits">
             {t("next.book")}
           </Link>
         </section>
@@ -186,7 +185,7 @@ function NextStep({ next }: { next: Next }) {
           <h2>{t("next.talk.title")}</h2>
           <p>{t("next.talk.text")}</p>
           {next.date && <p className="small">{t("next.talk.due", { date: fmtBig(next.date) })}</p>}
-          <Link className="btn ink" to="/patient/visits">
+          <Link className="btn" to="/patient/visits">
             {t("next.book")}
           </Link>
         </section>
@@ -196,7 +195,7 @@ function NextStep({ next }: { next: Next }) {
         <section className="next">
           <h2>{t("next.refer.title")}</h2>
           <p>{t(`risk.rec.${next.rec}`)}</p>
-          <Link className="btn ink" to="/patient/visits">
+          <Link className="btn" to="/patient/visits">
             {t("next.book")}
           </Link>
         </section>
@@ -207,7 +206,7 @@ function NextStep({ next }: { next: Next }) {
           <h2>{t("next.due.title")}</h2>
           <div className="date">{fmtBig(next.date)}</div>
           <p>{t("next.due.text")}</p>
-          <Link className="btn ink" to="/patient/visits">
+          <Link className="btn" to="/patient/visits">
             {t("next.book")}
           </Link>
         </section>
@@ -222,46 +221,17 @@ function NextStep({ next }: { next: Next }) {
   }
 }
 
-function DialCard({ a }: { a: Assessment | null }) {
+function RiskCard({ a }: { a: Assessment | null }) {
   const { t } = useTranslation();
-  if (!a) {
-    return (
-      <section className="stall dial-card">
-        <Dial level="none" value={null} average={null} label={t("dial.empty")} />
-        <div className="what">
-          <h2>{t("dial.title")}</h2>
-          <p className="muted">{t("dial.empty")}</p>
-        </div>
-      </section>
-    );
-  }
-  const numeric = a.level !== "refer" && a.five_year_risk !== null;
   return (
-    <section className="stall dial-card">
-      <Dial
-        level={a.level}
-        value={a.five_year_risk}
-        average={a.avg_five_year_risk}
-        label={
-          numeric
-            ? `${t("risk.fiveYear")}: ${fmtPct(a.five_year_risk)}. ${t("dial.avg", { value: fmtPct(a.avg_five_year_risk) })}`
-            : t(`risk.level.${a.level}`)
-        }
-      />
-      <div className="what">
-        <span className="label">{numeric ? t("risk.fiveYear") : t("dial.title")}</span>
-        <span className={`chip ${a.level}`}>{t(`risk.level.${a.level}`)}</span>
-        {numeric && <Legend a={a} />}
-      </div>
-      {numeric && (
-        <div className="ratio-row">
-          <Ratio a={a} />
+    <section className="stall risk-card">
+      <RiskSummary a={a} />
+      {a && (
+        <div className="more">
+          <span className="small muted">{fmtDate(a.created_at)}</span>
+          <Link to={`/patient/risk/${a.id}`}>{t("riskSummary.details")}</Link>
         </div>
       )}
-      <div className="more">
-        <span className="small muted">{fmtDate(a.created_at)}</span>
-        <Link to={`/patient/risk/${a.id}`}>{t("dial.details")}</Link>
-      </div>
     </section>
   );
 }
@@ -301,7 +271,7 @@ function Home() {
       <JourneyBar />
     </section>
   );
-  const dial = ready && <DialCard a={data.latest} />;
+  const risk = ready && <RiskCard a={data.latest} />;
 
   // After a doctor's finding, her result and what to do about it lead; the risk estimate steps back.
   if (next.kind === "followup") {
@@ -314,7 +284,7 @@ function Home() {
           </div>
           <div className="col">
             {journey}
-            {dial}
+            {risk}
           </div>
         </div>
       </Shell>
@@ -324,7 +294,7 @@ function Home() {
     <Shell title={title}>
       <div className="p-home">
         <div className="col">
-          {dial}
+          {risk}
           <NextStep next={next} />
         </div>
         <div className="col">
@@ -385,7 +355,7 @@ function Visits() {
   const { t } = useTranslation();
   return (
     <Shell title={t("nav.visitsTitle")}>
-      <div className="stack">
+      <div className="visits-layout">
         <AppointmentsCard />
         <MyResults />
       </div>
@@ -407,7 +377,7 @@ function Profile() {
         {ready && !wasReady && (
           <section className="next">
             <h2>{t("profile.nextStep")}</h2>
-            <Link className="btn ink" to="/patient/risk/new">
+            <Link className="btn" to="/patient/risk/new">
               {t("home.cta")}
             </Link>
           </section>

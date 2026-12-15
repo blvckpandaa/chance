@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://chance2live.uz/watch.html"><img src="docs/media/chance.jpg" width="100%" alt="Chance — скрининг рака груди. Смотреть видео от анкеты до заключения врача, 1 минута 46 секунд"></a>
+  <a href="https://chance2live.uz/watch.html"><img src="docs/media/cover.jpg" width="100%" alt="Chance — скрининг рака груди. Смотреть видео от анкеты до заключения врача, 1 минута 46 секунд"></a>
 </p>
 
 <p align="center">
